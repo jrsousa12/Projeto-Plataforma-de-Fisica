@@ -57,6 +57,8 @@ Todo arquivo novo do app entra em: `index.html` (`<script>`, na ordem certa), `s
   - Pente-fino do banco (`novas.py teoria`): 105 avisos, quase todos "certa bem mais longa" (94) e "sempre/nunca só nas erradas" (10). Corrigir aos poucos, com o dono, olhando `build/novas/teoria.md`.
   - Ampliar as fichas quando surgir erro típico novo (ex.: graus × radianos, séries × paralelo).
 
+- **Antigravity / Gemini (09/12/2026):** o dono vai desenvolver parte do projeto na Antigravity. Decisão: o `CLAUDE.md` continua sendo o original e `build/gerar_gemini.py` gera os `GEMINI.md` (raiz e `build/`), trocando só o que é do Claude Code (`/clear`, `/compact`, travas); o CI confere se estão em dia. `/protocolo-token` na Antigravity: `.agents/workflows/protocolo-token.md`, que aponta para as receitas de `.claude/skills/`. `NOTAS.md`, `build/IDEIAS.md`, `build/NOVAS.md` e `build/CENAS.md` servem aos dois agentes e não são copiados, para o histórico não se dividir. As travas de `.claude/hooks/` não funcionam lá. Pendência: anotar aqui o que for feito na Antigravity, como em qualquer sessão.
+
 - **Economia de tokens (15/11/2026):** feito `.claude/settings.json`: trava que impede ler os bancos (`perguntas-*.js`, `figuras-animq-auto-dados.js`) com Read/Grep ou `cat`/`grep`/`sed` (`.claude/hooks/bloquear-bancos.sh`) e barra de status com o uso do contexto (`.claude/hooks/barra-contexto.sh`; avisa em 50% e 80%). Próximos passos:
   1. Rodar `/fewer-permission-prompts` (só o dono; já listado abaixo).
   2. Usar `/model` com Sonnet ou Haiku em tarefas simples (corrigir questão, trocar texto); Opus para planos e animações.

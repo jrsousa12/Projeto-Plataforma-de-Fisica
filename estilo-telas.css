@@ -124,7 +124,7 @@ details.sum .eq{max-width:100%;flex-wrap:wrap}
 .seg.hidden{display:none}
 /* ---- Celular deitado, tablet e computador ---- */
 @media (orientation:landscape) and (max-height:540px){
- body{padding-left:calc(84px + env(safe-area-inset-left,0px))}
+ body:has(.bnav){padding-left:calc(84px + env(safe-area-inset-left,0px))}
  body.pre,body:has(#quiz:not(.hidden)),body:has(#exitq:not(.hidden)){padding-left:0}
  .topbar{padding:4px 16px 4px;position:static}
  .hero{padding:8px 16px 40px}.hero h1{font-size:1.35rem}.hero p{font-size:.85rem}

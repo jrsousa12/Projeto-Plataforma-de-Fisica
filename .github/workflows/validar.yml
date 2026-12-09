@@ -12,6 +12,8 @@ jobs:
         run: for f in *.js; do node --check "$f" || exit 1; done
       - name: Validar bancos de perguntas
         run: node validar-banco.js
+      - name: GEMINI.md em dia com o CLAUDE.md
+        run: python3 build/gerar_gemini.py --verificar
       - name: Conferir a tabela de arquivos do README
         run: python3 build/gerar_readme.py --verificar
 
