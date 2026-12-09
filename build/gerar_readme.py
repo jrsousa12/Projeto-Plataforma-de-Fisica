@@ -58,6 +58,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["validar-banco.js"], "Confere os bancos de perguntas (ids repetidos, gabarito, alternativas, áreas) e a lista quizzes.js"),
  ([".claude/settings.json", ".claude/hooks/*.sh"], "Configuração do Claude Code: trava que impede ler os bancos direto, barra com o uso do contexto e conferência das ferramentas ao abrir uma sessão na nuvem"),
  ([".claude/skills/protocolo-token/*.md"], "Comando /protocolo-token: regras de economia de tokens e receitas (motores, travas) para aplicar em qualquer projeto"),
+ ([".agents/workflows/*.md"], "Comandos da Antigravity (Gemini): /protocolo-token; as regras do projeto ficam em GEMINI.md, gerado do CLAUDE.md por build/gerar_gemini.py"),
  ([".github/workflows/*.yml"], "Fluxos automáticos do GitHub: a cada envio validam os bancos, rodam os testes de navegador e atualizam a versão do app"),
  (["firebase-config.js", "nuvem.js"], "Nuvem opcional (Firebase): login por código e sincronização do histórico do aluno"),
  (["perfil.js"], "Desempenho do aluno, treino adaptativo (tudo guardado no aparelho)"),
@@ -71,7 +72,7 @@ def arquivos():
         ds[:] = [d for d in ds if d not in (".git", "__pycache__") and not (raiz == APP and d == "build")]  # build/ são ferramentas, não o app
         for f in fs:
             rel = os.path.relpath(os.path.join(raiz, f), APP).replace(os.sep, "/")
-            if rel not in ("README.md", ".gitignore", "CLAUDE.md", "NOTAS.md") and not f.startswith("_") and not f.endswith(".pyc"): r.append(rel)
+            if rel not in ("README.md", ".gitignore", "CLAUDE.md", "GEMINI.md", "NOTAS.md") and not f.startswith("_") and not f.endswith(".pyc"): r.append(rel)
     return sorted(r)
 def montar():
     grupos = {}; sem = []
