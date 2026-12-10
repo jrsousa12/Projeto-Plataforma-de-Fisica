@@ -29,9 +29,9 @@ with sync_playwright() as p:
     pg.click('#mnu');pg.click('body',position={'x':200,'y':600});pg.wait_for_timeout(100)
     ck(not pg.locator('#fz').is_visible(),'clique fora fecha')
     # resumo
-    pg.click('details.sum summary');pg.wait_for_timeout(200)
-    ck(pg.locator('details.sum .fr').count()>=4,'frações no resumo')
-    pg.locator('details.sum').scroll_into_view_if_needed();pg.screenshot(path='/tmp/m3.png')
+    pg.click('details.sum:not(#ler) summary');pg.wait_for_timeout(200)
+    ck(pg.locator('details.sum:not(#ler) .fr').count()>=4,'frações no resumo')
+    pg.locator('details.sum:not(#ler)').scroll_into_view_if_needed();pg.screenshot(path='/tmp/m3.png')
     ck(pg.locator('#ler').is_hidden(),'quiz sem textos: bloco de leitura oculto')
     # cartões
     pg.locator('#bnav [data-v=cards]').click();pg.wait_for_timeout(200)
