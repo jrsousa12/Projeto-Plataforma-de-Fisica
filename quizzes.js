@@ -84,6 +84,7 @@
       arquivos: [
         "perguntas-onda.js",
         "quiz-onda.js",
+        "leitura-onda.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",

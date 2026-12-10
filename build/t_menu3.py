@@ -32,6 +32,7 @@ with sync_playwright() as p:
     pg.click('details.sum summary');pg.wait_for_timeout(200)
     ck(pg.locator('details.sum .fr').count()>=4,'frações no resumo')
     pg.locator('details.sum').scroll_into_view_if_needed();pg.screenshot(path='/tmp/m3.png')
+    ck(pg.locator('#ler').is_hidden(),'quiz sem textos: bloco de leitura oculto')
     # cartões
     pg.locator('#bnav [data-v=cards]').click();pg.wait_for_timeout(200)
     t0=pg.inner_text('#cc');pg.click('#cflip');pg.wait_for_timeout(250)
@@ -47,4 +48,9 @@ with sync_playwright() as p:
     pg.locator('#bnav [data-v=hist]').click();pg.wait_for_timeout(900)
     ck(pg.locator('#histbody .gr svg').count()>=2,'gráficos '+str(pg.locator('#histbody .gr svg').count()))
     pg.screenshot(path='/tmp/m5.png',full_page=True)
+    # textos para ler (leitura-onda.js)
+    pg.goto(B+'index.html?q=onda');pg.wait_for_timeout(900)
+    ck(pg.locator('#ler').is_visible() and pg.locator('#ler > details.rs').count()==6,'onda: 6 textos para ler')
+    pg.click('#ler > summary');pg.click('#ler > details.rs >> nth=0 >> summary');pg.wait_for_timeout(200)
+    ck('ola' in pg.inner_text('#ler'),'onda: texto da 1ª leitura aparece')
     print('erros',errs,'falhas',bad)

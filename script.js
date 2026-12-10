@@ -686,6 +686,7 @@ window.__boot = function (id) {
   document.querySelector(".hero h1").textContent = QZ.nome;
   document.querySelector(".hero p").textContent = QZ.subt;
   document.querySelector("details.sum").innerHTML = QZ.resumo;
+  $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");

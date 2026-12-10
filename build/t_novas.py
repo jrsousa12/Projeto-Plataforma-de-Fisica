@@ -88,6 +88,10 @@ ck("importar: V/F vira Verdadeiro/Falso com v:1", _vf["o"] == ["Verdadeiro", "Fa
 ck("importar: fração ganha espaços e fonte vem conferida", "v / f" in _vf["e"] and _vf["fonte"]["url"].startswith("https://"))
 ck("importar: todo subtema tem fonte conhecida", all(_D["fonte"][_D["fonte_sub"].get(s, a)] in _F for s, a in _D["area"].items()))
 
+import importar_leitura as IL
+_h = IL.trilha_html(2, {"titulo": "A <b>", "secoes": [{"titulo": "S", "texto": ["x < y"]}], "perguntasCompreensao": [{"pergunta": "P?", "alternativas": ["n", "s"], "correta": 1}]})
+ck("leitura: escapa HTML, numera e mostra a resposta certa", "A &lt;b&gt;" in _h and "x &lt; y" in _h and "2. " in _h and "<b>s.</b>" in _h)
+
 # comandos: verificar (sem gravar relatório) e auditar --estrito
 arqs = sorted(glob.glob("novas/*.json"))
 with contextlib.redirect_stdout(io.StringIO()): R, _ = novas.verificar(arqs[:1], salvar=False)
