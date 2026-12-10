@@ -43,6 +43,8 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["perguntas-mec.js"], "**Banco de perguntas** de Mecânica (cinemática e dinâmica)"),
  (["perguntas-edin.js"], "**Banco de perguntas** de Eletrodinâmica"),
  (["leitura-*.js"], "Textos para ler de cada quiz (gerados por `build/importar_leitura.py`)"),
+ (["lab-*.js"], "Laboratório de ondas do quiz Ondas (painel em `lab-ondas.js`, som em `lab-audio.js`, uma aba por arquivo)"),
+ (["estilo-lab.css"], "Visual do laboratório de ondas"),
  (["quiz-*.js"], "Configuração de cada quiz: nome, áreas, cartões, resumo, mensagens e questões numéricas"),
  (["figuras.js", "figuras-fluidos.js", "figuras-termo.js"], "Figuras (SVG) usadas nas perguntas e retratos ilustrados dos cientistas (desenhos próprios)"),
  (["figuras-anim.js"], "Kit de animação (cenas, legendas, linha do tempo)"),

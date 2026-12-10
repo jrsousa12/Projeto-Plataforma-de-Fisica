@@ -21,6 +21,7 @@ REGRAS = [
     (r'^fontes\.js', ['t_fonte.py']),
     (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py']),
     (r'^(leitura-|build/importar_leitura)', ['t_menu3.py', 't_novas.py']),
+    (r'^(lab-|estilo-lab\.css)', ['t_lab.py', 't_estilo.py']),
 ]
 
 

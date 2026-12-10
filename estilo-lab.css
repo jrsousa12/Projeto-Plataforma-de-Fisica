@@ -1,0 +1,33 @@
+/* Laboratório de ondas (lab-*.js): cores dos desenhos e telas das abas. */
+:root{--lab-onda:#0891b2;--lab-suave:rgba(8,145,178,.4);--lab-ponto:#ea580c;--lab-ventre:#dc2626;--lab-ar:#0ea5e9;--lab-agua:#2563eb;--lab-aco:#64748b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lab-onda:#22d3ee;--lab-suave:rgba(34,211,238,.4);--lab-ponto:#fb923c;--lab-ventre:#f87171;--lab-ar:#7dd3fc;--lab-agua:#60a5fa;--lab-aco:#cbd5e1}}
+:root[data-theme="dark"]{--lab-onda:#22d3ee;--lab-suave:rgba(34,211,238,.4);--lab-ponto:#fb923c;--lab-ventre:#f87171;--lab-ar:#7dd3fc;--lab-agua:#60a5fa;--lab-aco:#cbd5e1}
+.lab-abas{flex-wrap:wrap}
+.lab-abas button{flex:1 1 auto;font-size:.88rem;padding:8px 6px}
+.lab-txt{margin:4px 0 10px;line-height:1.5}
+.lab-cv{display:block;width:100%;height:140px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.lab-cv.baixo{height:100px}.lab-cv.alto{height:180px}.lab-cv.fino{height:64px}
+.lab-leg{margin:4px 0 12px;font-size:.85rem;color:var(--muted)}
+.lab-ctl{display:grid;gap:4px;margin:12px 0}
+.lab-ctl input[type=range]{width:100%;min-height:36px;accent-color:var(--lab-onda)}
+.lab-val{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.lab-val div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface)}
+.lab-val span{display:block;font-size:.8rem;color:var(--muted)}
+.lab-val b{font-size:1.1rem}
+.lab-bts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
+.lab-bts .btn{width:auto;flex:1 1 200px;margin:0}
+.lab-mudo{display:flex;align-items:center;gap:6px;min-height:44px}
+.lab-aviso{font-size:.85rem;color:var(--muted);border-left:3px solid var(--lab-ponto);padding:4px 10px;margin:12px 0}
+.lab-meio{margin:0 0 10px}
+.lab-meio-t{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;margin:0 0 4px}
+.lab-meio-t span{color:var(--muted)}
+.lab-sub{margin:16px 0 8px}
+.lab-barra{display:grid;grid-template-columns:48px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:.88rem}
+.lab-barra span:last-child{text-align:right;color:var(--muted)}
+.lab-trilho{height:18px;border-radius:6px;background:var(--line);overflow:hidden}
+.lab-trilho i{display:block;height:100%;width:0}
+.lab-ar{background:var(--lab-ar)}.lab-agua{background:var(--lab-agua)}.lab-aco{background:var(--lab-aco)}
+.lab-cor-ar{color:var(--lab-ar)}.lab-cor-agua{color:var(--lab-agua)}.lab-cor-aco{color:var(--lab-aco)}
+.lab-cor-no{color:var(--lab-ponto)}.lab-cor-ventre{color:var(--lab-ventre)}
+.lab-modos{flex-wrap:wrap}.lab-modos button{font-size:.85rem}
+.lab-entrar{margin-top:10px}.lab-entrar small{display:block;font-weight:400;font-size:.8rem;opacity:.8;margin-top:2px}

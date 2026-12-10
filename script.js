@@ -360,7 +360,7 @@ window.__boot = function (id) {
   function goHome() {
     RL.parar();
     if (!parked) ST.del("sess");
-    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes"].forEach(function (id) {
+    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "lab"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("home").classList.remove("hidden");
@@ -492,7 +492,7 @@ window.__boot = function (id) {
   }).perfilUI;
   function openOnly(id) {
     if (id !== "quiz" && !parked) ST.del("sess");
-    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes"].forEach(function (x) {
+    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "lab"].forEach(function (x) {
       $(x).classList.add("hidden");
     });
     ["bar", "dots"].forEach(function (x) {
@@ -687,6 +687,12 @@ window.__boot = function (id) {
   document.querySelector(".hero p").textContent = QZ.subt;
   document.querySelector("details.sum").innerHTML = QZ.resumo;
   $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */
+  $("labopen").hidden = !(QZ.lab && window.LabOndas); /* laboratório de ondas (lab-*.js) */
+  $("labopen").onclick = function () {
+    openOnly("lab");
+    window.LabOndas.abrir($("labbody"));
+  };
+  $("labback").onclick = goHome;
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");
