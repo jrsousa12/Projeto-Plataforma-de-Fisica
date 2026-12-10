@@ -15,8 +15,8 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
   - Melhorias planejadas (lista numerada): `build/IDEIAS.md`; o que vem depois de cada uma: `NOTAS.md` (Pendências).
   - **Próximas tarefas (fazer nesta ordem; ao concluir, riscar aqui e anotar em `NOTAS.md`):**
     1. ~~Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço~~ (10/12/2026).
-    2. Exportar questões para o Kahoot (`build/IDEIAS.md`); combinar os termos com o dono antes de começar.
-    3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.
+    2. **Em pausa** (pedido do dono, 10/12/2026): exportar questões para o Kahoot (`build/IDEIAS.md`); combinar os termos com o dono antes de começar.
+    3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2 (com o item 2 em pausa, a seleção nasce aqui).
     4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); lembrar o dono a partir de 20/11/2026, ao mostrar o projeto; plano aprovado antes de codar.
     5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4.
     6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório `lab-*.js` com 6 abas, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
