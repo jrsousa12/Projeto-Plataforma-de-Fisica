@@ -22,12 +22,14 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.
     4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); lembrar o dono a partir de 20/11/2026, ao mostrar o projeto; plano aprovado antes de codar.
     5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4.
+    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapa 1, questões MC e V/F~~ (10/12/2026); próximas etapas 2 a 5 em `NOTAS.md`, cada uma com o "sim" do dono.
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e, no Claude Code, rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/GEMINI.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
   - `GEMINI.md` (raiz e `build/`, para a Antigravity) é gerado do `CLAUDE.md` por `build/gerar_gemini.py`: não editar à mão; mudar o `CLAUDE.md` e rodar o script (o CI confere).
   - Público: o dono é professor e não programa; explicar em português simples.
   - Protocolo de tokens reutilizável: `/protocolo-token` (`.agents/workflows/protocolo-token.md`; receitas em `.claude/skills/protocolo-token/`); em outros projetos, buscar daqui.
+  - **Sempre atualizar este `GEMINI.md`** (pedido do dono) ao concluir uma tarefa, criar motor, arquivo ou regra nova; depois rodar `build/gerar_gemini.py`.
   - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit.
 
 > Mantenha esta seção curta. Regras específicas de domínio vão nos `GEMINI.md` dos subdiretórios.

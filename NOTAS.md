@@ -46,7 +46,7 @@ Todo arquivo novo do app entra em: `index.html` (`<script>`, na ordem certa), `s
 
 - **Sequência oficial das próximas tarefas (14/11/2026):** ver `CLAUDE.md`, seção 0, "Próximas tarefas".
 
-- **Absorver o app Ondulatória (10/12/2026), etapa 1 feita:** 97 questões de múltipla escolha e V/F das 6 trilhas do app `jrsousa12/App-Ondulat-ria` entraram no quiz Ondas (`o069`–`o165`, banco com 165). Motor: `build/importar_app.py` + `build/importar_app_dados.json` (área, fonte já conferida, dica e comentário das erradas; teste em `t_novas.py`). Puladas 11 (repetidas, e a "regra 80/90" dos fones, sem fonte). Próximos passos, nesta ordem, cada um com o "sim" do dono:
+- **Absorver o app Ondulatória (10/12/2026), etapa 1 feita (item 6 do `CLAUDE.md`):** 97 questões de múltipla escolha e V/F das 6 trilhas do app `jrsousa12/App-Ondulat-ria` entraram no quiz Ondas (`o069`–`o165`, banco com 165). Motor: `build/importar_app.py` + `build/importar_app_dados.json` (área, fonte já conferida, dica e comentário das erradas; teste em `t_novas.py`). Puladas 11 (repetidas, e a "regra 80/90" dos fones, sem fonte). Próximos passos, nesta ordem, cada um com o "sim" do dono:
   1. Revisar os 24 avisos "certa bem mais longa" dessas questões (`build/novas/relatorio.md`) e as fontes genéricas de saúde auditiva (rede bloqueou Toda Matéria/InfoEscola nesta sessão).
   2. Textos de leitura das 6 trilhas como teoria do quiz Ondas.
   3. Tipos novos de questão (associação, ordenação, cálculo guiado, previsão, análise de erro, aberta; ~30 questões).
