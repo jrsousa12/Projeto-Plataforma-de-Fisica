@@ -10,16 +10,36 @@ var I={
  "is":{n:"InfoEscola · Física",u:"https://www.infoescola.com/fisica/",d:"Artigos de Física em português",s:"InfoEscola"},
  "gr":{n:"GREF/USP · Leituras de Física",u:"https://fep.if.usp.br/~profis/gref.html",d:"Leituras de Física para o aluno",s:"GREF, Instituto de Física da USP"},
  "lt":{n:"LibreTexts · Física",u:"https://phys.libretexts.org/",d:"Livros abertos de Física",s:"LibreTexts"},
+ "tm-eletro":{n:"Toda Matéria · Eletrostática",u:"https://www.todamateria.com.br/eletrostatica/",d:"Resumo, fórmulas e exercícios com gabarito",s:"Toda Matéria"},
+ "tm-fluidos":{n:"Toda Matéria · Hidrostática",u:"https://www.todamateria.com.br/hidrostatica/",d:"Densidade, pressão, empuxo e exercícios",s:"Toda Matéria"},
+ "tm-termo":{n:"Toda Matéria · Termologia",u:"https://www.todamateria.com.br/fisica/termologia/",d:"Temperatura, calor e dilatação, com exercícios",s:"Toda Matéria"},
+ "tm-onda":{n:"Toda Matéria · Ondas sonoras",u:"https://www.todamateria.com.br/ondas-sonoras/",d:"O som como onda: propriedades e exercícios",s:"Toda Matéria"},
+ "tm-optica":{n:"Toda Matéria · Luz",u:"https://www.todamateria.com.br/luz-refracao-reflexao-e-meios-de-propagacao/",d:"Fontes de luz, propagação, reflexão e refração",s:"Toda Matéria"},
+ "tm-mec":{n:"Toda Matéria · Cinemática",u:"https://www.todamateria.com.br/cinematica/",d:"Conceitos e fórmulas do movimento",s:"Toda Matéria"},
+ "tm-newton":{n:"Toda Matéria · Leis de Newton",u:"https://www.todamateria.com.br/leis-de-newton/",d:"As três leis de Newton, com exercícios",s:"Toda Matéria"},
+ "tm-edin":{n:"Toda Matéria · Eletrodinâmica",u:"https://www.todamateria.com.br/eletrodinamica/",d:"Corrente, resistência e circuitos, com exercícios",s:"Toda Matéria"},
+ "is-eletro":{n:"InfoEscola · Eletrostática",u:"https://www.infoescola.com/fisica/eletrostatica/",d:"Artigo em português",s:"InfoEscola"},
+ "is-fluidos":{n:"InfoEscola · Hidrostática",u:"https://www.infoescola.com/fisica/hidrostatica/",d:"Conceitos, fórmulas e exercícios",s:"InfoEscola"},
+ "is-termo":{n:"InfoEscola · Termologia",u:"https://www.infoescola.com/fisica/termologia/",d:"Artigo em português",s:"InfoEscola"},
+ "is-onda":{n:"InfoEscola · Acústica",u:"https://www.infoescola.com/fisica/acustica/",d:"Estudo do som, em português",s:"InfoEscola"},
+ "is-optica":{n:"InfoEscola · Óptica",u:"https://www.infoescola.com/optica/",d:"Artigos de óptica em português",s:"InfoEscola"},
+ "is-mec":{n:"InfoEscola · Cinemática",u:"https://www.infoescola.com/mecanica/cinematica/",d:"Artigos de cinemática em português",s:"InfoEscola"},
+ "is-dinamica":{n:"InfoEscola · Dinâmica",u:"https://www.infoescola.com/fisica/dinamica/",d:"Forças e leis de Newton, em português",s:"InfoEscola"},
+ "is-edin":{n:"InfoEscola · Corrente elétrica",u:"https://www.infoescola.com/fisica/corrente-eletrica/",d:"Artigo em português",s:"InfoEscola"},
+ "gr-mec":{n:"GREF/USP · Leituras de Mecânica",u:"https://fep.if.usp.br/~profis/gref.html",d:"Na página, aba “Leituras de Mecânica”",s:"GREF, Instituto de Física da USP"},
+ "gr-termo":{n:"GREF/USP · Leituras de Física Térmica",u:"https://fep.if.usp.br/~profis/gref.html",d:"Na página, aba “Leituras de Física Térmica”",s:"GREF, Instituto de Física da USP"},
+ "gr-optica":{n:"GREF/USP · Leituras de Óptica",u:"https://fep.if.usp.br/~profis/gref.html",d:"Na página, aba “Leituras de Óptica”",s:"GREF, Instituto de Física da USP"},
+ "gr-eletro":{n:"GREF/USP · Leituras de Eletromagnetismo",u:"https://fep.if.usp.br/~profis/gref.html",d:"Na página, aba “Leituras de Eletromagnetismo”",s:"GREF, Instituto de Física da USP"},
  "x-3cae83":{n:"PrePara Enem",u:"https://www.preparaenem.com/",d:"",s:"PrePara Enem"}
 };
 var A={
- eletro:{nome:"Eletrostática",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt","x-3cae83"]},
- fluidos:{nome:"Mecânica dos Fluidos",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt"]},
- termo:{nome:"Termologia",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt"]},
- onda:{nome:"Ondulatória: Som",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt","x-3cae83"]},
- optica:{nome:"Óptica Geométrica",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt"]},
- mec:{nome:"Mecânica: Cinemática e Dinâmica",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt","x-3cae83"]},
- edin:{nome:"Eletrodinâmica",p:["tm","os","ph","hp"],t:["tm","os","ph","hp","is","gr","lt","x-3cae83"]}
+ eletro:{nome:"Eletrostática",p:["tm-eletro","os","ph","hp"],t:["tm-eletro","os","ph","hp","is-eletro","gr-eletro","lt","x-3cae83"]},
+ fluidos:{nome:"Mecânica dos Fluidos",p:["tm-fluidos","os","ph","hp"],t:["tm-fluidos","os","ph","hp","is-fluidos","gr","lt"]},
+ termo:{nome:"Termologia",p:["tm-termo","os","ph","hp"],t:["tm-termo","os","ph","hp","is-termo","gr-termo","lt"]},
+ onda:{nome:"Ondulatória: Som",p:["tm-onda","os","ph","hp"],t:["tm-onda","os","ph","hp","is-onda","gr","lt","x-3cae83"]},
+ optica:{nome:"Óptica Geométrica",p:["tm-optica","os","ph","hp"],t:["tm-optica","os","ph","hp","is-optica","gr-optica","lt"]},
+ mec:{nome:"Mecânica: Cinemática e Dinâmica",p:["tm-mec","os","ph","hp"],t:["tm-mec","tm-newton","os","ph","hp","is-mec","is-dinamica","gr-mec","lt","x-3cae83"]},
+ edin:{nome:"Eletrodinâmica",p:["tm-edin","os","ph","hp"],t:["tm-edin","os","ph","hp","is-edin","gr-eletro","lt","x-3cae83"]}
 };
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function link(id,full){var f=I[id],a=el("a","flk");a.href=f.u;a.target="_blank";a.rel="noopener noreferrer";

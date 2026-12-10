@@ -10,7 +10,7 @@ Hoje criar um Kahoot a partir do banco é um passo manual (o Claude monta pelo c
 - extra: gerar junto o gabarito em PDF e registrar em `build/novas/kahoot.jsonl` o que já foi exportado, para não repetir questões entre turmas.
 
 ## Outras
-- Fontes em português do Brasil na lista FONTE (Toda Matéria, InfoEscola, GREF) depois de conferir cada endereço.
+- ~~Fontes em português do Brasil na lista FONTE (Toda Matéria, InfoEscola, GREF) depois de conferir cada endereço.~~ Feito (10/12/2026; `NOTAS.md`).
 
 ## Dica: atividade em sala (simulado em PDF ou Kahoot)
 Gerar a partir do banco um simulado em PDF com gabarito, ou exportar uma seleção de questões para um Kahoot (o conector Kahoot já funciona). Não implementado; fica como ideia.
