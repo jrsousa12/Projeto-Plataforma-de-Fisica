@@ -31,3 +31,8 @@
 .lab-cor-no{color:var(--lab-ponto)}.lab-cor-ventre{color:var(--lab-ventre)}
 .lab-modos{flex-wrap:wrap}.lab-modos button{font-size:.85rem}
 .lab-entrar{margin-top:10px}.lab-entrar small{display:block;font-weight:400;font-size:.8rem;opacity:.8;margin-top:2px}
+.lab-cv.graf{height:150px;margin-top:8px}
+.lab-form{display:grid;gap:4px;margin:8px 0}.lab-form .nl{margin:6px 0 0}.lab-form .btn{margin-top:10px}
+.lab-reg{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:var(--surface);font-size:.9rem}
+.lab-reg span{color:var(--muted)}
+.lab-apagar{justify-self:end;font:inherit;font-size:.82rem;background:none;border:0;color:var(--bad);min-height:36px;cursor:pointer}

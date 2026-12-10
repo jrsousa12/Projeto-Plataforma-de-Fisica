@@ -19,7 +19,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.
     4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); lembrar o dono a partir de 20/11/2026, ao mostrar o projeto; plano aprovado antes de codar.
     5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4.
-    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 (questões MC e V/F), 2 (textos para ler) e 3 (tipos novos como múltipla escolha)~~ (10/12/2026); etapa 4 parte 1 (laboratório: Osciloscópio, Meios, Ressonância, `lab-*.js`) feita; falta a parte 2 (Fenômeno, Meu som, Diário sonoro) e rodar `build/t_lab.py`; detalhes em `NOTAS.md`.
+    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório `lab-*.js` com 6 abas, opcionais decididos)~~ (10/12/2026); falta só rodar `build/t_lab.py` com Playwright do Python e revisar os avisos da etapa 1 (`NOTAS.md`).
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/CLAUDE.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
