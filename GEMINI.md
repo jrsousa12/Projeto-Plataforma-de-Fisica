@@ -111,6 +111,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Moldes e kit**: `figuras-anim-kit.js` + moldes (`build/GEMINI.md`); nunca recopiar peças.
 - **Catálogo**: `build/CENAS.md` (gerado por `build/catalogo_cenas.js`): achar cena sem abrir `figuras-animq-*.js`.
 - **Questão única**: `build/questao.py` (mostrar, buscar e alterar uma questão sem abrir o banco).
+- **Importar de outro app** (formato trilhas): `build/importar_app.py` + `build/importar_app_dados.json`.
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
 - **Correção em lote**: `build/eqaudit.js`, `build/eqcheck.js`, `build/corrigir_eq.py` (frações).
 - **Gerados**: `build/versao.py` (`sw.js`) e `build/gerar_readme.py` (README); não editar à mão.

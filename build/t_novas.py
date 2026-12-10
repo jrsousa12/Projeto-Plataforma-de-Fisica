@@ -80,6 +80,14 @@ ck("teoria: questão de cálculo fica de fora", av(dict(base, c=1, o=["A", "B", 
 _, R = av(dict(base, q="Um navio pesado de aço flutua?", o=["Sim, pela densidade média", "Não", "Só no mar", "Depende"]), "fluidos")
 ck("teoria: sugere ideia errada da ficha", any("densidade" in i for i in R.infos))
 
+# importar_app.py: converte questão de outro app (V/F e múltipla escolha)
+import importar_app as IA
+_D = json.load(open("importar_app_dados.json", encoding="utf-8")); _F = IA.fontes_conferidas()
+_vf = IA.converter({"id": "t9", "subtema": "meio", "tipo": "verdadeiro_falso", "dificuldade": "medio", "enunciado": "O som anda no vácuo.", "correta": False, "explicacao": "λ = v/f."}, _D, _F)
+ck("importar: V/F vira Verdadeiro/Falso com v:1", _vf["o"] == ["Verdadeiro", "Falso"] and _vf["a"] == 1 and _vf["v"] == 1 and _vf["n"] == 2)
+ck("importar: fração ganha espaços e fonte vem conferida", "v / f" in _vf["e"] and _vf["fonte"]["url"].startswith("https://"))
+ck("importar: todo subtema tem fonte conhecida", all(_D["fonte"][_D["fonte_sub"].get(s, a)] in _F for s, a in _D["area"].items()))
+
 # comandos: verificar (sem gravar relatório) e auditar --estrito
 arqs = sorted(glob.glob("novas/*.json"))
 with contextlib.redirect_stdout(io.StringIO()): R, _ = novas.verificar(arqs[:1], salvar=False)

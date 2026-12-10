@@ -1,0 +1,3367 @@
+{
+ "quiz": "onda",
+ "questoes": [
+  {
+   "t": "on",
+   "q": "Uma onda se propaga da extremidade A para a extremidade B de um meio. O que, de fato, vai de A até B?",
+   "h": "Pense numa ola no estádio: quem sai do lugar?",
+   "e": "A onda transporta energia, não matéria. Na 'ola' do estádio, cada pessoa sobe e desce no mesmo lugar — a 'ola' percorre o estádio, mas as pessoas não. A (a) e a (c) confundem onda com correnteza.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: definicao (questão do app de origem, t1-q01)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t1-q01",
+   "o": [
+    "A matéria do meio, que se desloca",
+    "Apenas a energia, sem transporte de matéria",
+    "A matéria e a energia, juntas",
+    "Nem a matéria nem a energia"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A matéria só oscila em torno da posição de equilíbrio; não viaja com a onda.",
+    "2": "Só a energia viaja; a matéria fica oscilando no lugar.",
+    "3": "A onda transporta energia; por isso ela pode, por exemplo, mover um barco distante."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Qual das ondas abaixo é uma onda MECÂNICA?",
+   "h": "Onda mecânica precisa de um meio material.",
+   "e": "O som precisa de um meio material (ar, água, etc.) — é mecânico. Luz, rádio e raios X são eletromagnéticos e viajam no vácuo.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: mecanica eletromagnetica (questão do app de origem, t1-q02)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t1-q02",
+   "o": [
+    "A luz do Sol",
+    "As ondas de rádio",
+    "O som de uma buzina",
+    "Os raios X"
+   ],
+   "a": 2,
+   "x": {
+    "0": "A luz é eletromagnética: chega do Sol pelo vácuo.",
+    "1": "Rádio é onda eletromagnética, não precisa de meio.",
+    "3": "Raios X são eletromagnéticos."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Qual das ondas abaixo é uma onda ELETROMAGNÉTICA?",
+   "h": "Qual delas atravessa o vácuo?",
+   "e": "A luz é eletromagnética — viaja no vácuo. Som e ondas na água são mecânicos.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: mecanica eletromagnetica (questão do app de origem, t1-q03)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t1-q03",
+   "o": [
+    "O som do trovão",
+    "A onda na superfície de um lago",
+    "A luz de uma lâmpada",
+    "O som de um violão"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Trovão é som: onda mecânica.",
+    "1": "A onda na água é mecânica: precisa da água.",
+    "3": "O som do violão é onda mecânica."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda em que a vibração acontece PERPENDICULARMENTE à direção de propagação é chamada de:",
+   "h": "Perpendicular = formando um ângulo reto.",
+   "e": "Transversal: vibração perpendicular à propagação (ex.: corda de violão — vibra na vertical, onda caminha na horizontal). Longitudinal é a vibração na mesma direção (ex.: som).",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: transversal longitudinal (questão do app de origem, t1-q04)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q04",
+   "o": [
+    "Longitudinal",
+    "Transversal",
+    "Mecânica",
+    "Eletromagnética"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Na longitudinal, a vibração é na mesma direção da propagação.",
+    "2": "Mecânica diz respeito ao meio, não à direção da vibração.",
+    "3": "Eletromagnética diz respeito à natureza da onda, não à direção da vibração."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda se propaga ao longo de uma corda de violão. A vibração da corda é vertical, mas a onda caminha horizontalmente. Essa onda é:",
+   "h": "Compare a direção da vibração com a da propagação.",
+   "e": "A vibração é perpendicular à propagação — é transversal. Cordas vibrantes produzem ondas transversais.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: transversal longitudinal (questão do app de origem, t1-q05)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q05",
+   "o": [
+    "Longitudinal",
+    "Transversal",
+    "Eletromagnética",
+    "Estacionária"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Seria longitudinal se a corda vibrasse na mesma direção em que a onda anda.",
+    "2": "A onda na corda precisa da corda: é mecânica.",
+    "3": "A pergunta é sobre a direção da vibração; a onda descrita está caminhando."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "O som é uma onda longitudinal. Isso significa que:",
+   "h": "Longitudinal: vibração e propagação na mesma direção.",
+   "e": "Longitudinal: a vibração (compressões e rarefações do ar) acontece na mesma direção da propagação. É como uma mola (slinky) sendo empurrada e puxada numa ponta.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: longitudinal (questão do app de origem, t1-q06)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t1-q06",
+   "o": [
+    "As moléculas do ar se movem perpendicularmente à direção do som",
+    "As moléculas do ar se aproximam e se afastam na mesma direção em que o som caminha",
+    "O som só se propaga em uma única direção",
+    "O som não vibra"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Vibração perpendicular é a da onda transversal.",
+    "2": "O som se espalha em todas as direções a partir da fonte.",
+    "3": "Todo som é vibração."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "vs",
+   "q": "Qual é o valor APROXIMADO da velocidade do som no ar, a 20 °C?",
+   "h": "Em 1 s o som percorre cerca de três quarteirões e meio.",
+   "e": "O som se propaga no ar a aproximadamente 340 m / s (valor real: ~343 m / s a 20 °C). É por isso que vemos o relâmpago antes de ouvir o trovão: o som é lento comparado à luz.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: velocidade (questão do app de origem, t1-q07)",
+    "verificar": [
+     "velocidade do som",
+     "temperatura"
+    ]
+   },
+   "origem": "t1-q07",
+   "o": [
+    "34 m/s",
+    "340 m/s",
+    "3.400 m/s",
+    "340.000 m/s"
+   ],
+   "a": 1,
+   "x": {
+    "0": "34 m/s é dez vezes menor que o valor real.",
+    "2": "3.400 m/s é próximo da velocidade do som em alguns sólidos, não no ar.",
+    "3": "Esse valor é absurdo para o som; fica perto da velocidade da luz dividida por mil."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "A unidade de frequência no Sistema Internacional é:",
+   "h": "A unidade homenageia Heinrich Hertz.",
+   "e": "Frequência é medida em Hertz (Hz) — número de oscilações por segundo. Metro mede comprimento de onda, segundo mede tempo (período), m / s mede velocidade.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: frequencia (questão do app de origem, t1-q08)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q08",
+   "o": [
+    "Metro (m)",
+    "Segundo (s)",
+    "Hertz (Hz)",
+    "Metro por segundo (m/s)"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Metro mede comprimento, como o comprimento de onda.",
+    "1": "Segundo mede tempo, como o período.",
+    "3": "Metro por segundo mede velocidade."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "O comprimento de onda (λ) representa:",
+   "h": "É uma distância ao longo da direção em que a onda anda.",
+   "e": "λ é a distância entre dois pontos iguais consecutivos da onda (crista a crista, ventre a ventre, etc.). A altura é a amplitude. O tempo de uma oscilação é o período. O número por segundo é a frequência.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: comprimento onda (questão do app de origem, t1-q09)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q09",
+   "o": [
+    "A altura da onda, do repouso até a crista",
+    "A distância entre duas cristas consecutivas",
+    "O tempo de uma oscilação completa",
+    "O número de oscilações por segundo"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Do repouso até a crista é a amplitude.",
+    "2": "O tempo de uma oscilação é o período.",
+    "3": "Oscilações por segundo é a frequência."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Período (T) e frequência (f) de uma onda se relacionam por:",
+   "h": "Se a onda faz 2 oscilações por segundo, quanto dura cada uma?",
+   "e": "T = 1 / f. Se a frequência é 10 Hz (10 oscilações por segundo), cada oscilação dura 0,1 s (período). São grandezas inversas.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: periodo (questão do app de origem, t1-q10)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q10",
+   "o": [
+    "T = f",
+    "T = 1 / f",
+    "T = f / 2",
+    "T = 2 · f"
+   ],
+   "a": 1,
+   "x": {
+    "0": "T e f têm unidades diferentes (s e Hz), não podem ser iguais.",
+    "2": "Não há fator 2: uma é o inverso da outra.",
+    "3": "Quanto maior a frequência, menor o período; multiplicar daria o contrário."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "As ondas que se formam na superfície da água (como quando jogamos uma pedra) são, predominantemente:",
+   "h": "Observe uma rolha boiando: ela sobe e desce enquanto a onda passa.",
+   "e": "As ondas na superfície da água são predominantemente transversais (a água sobe e desce, enquanto a onda caminha horizontalmente). São também mecânicas — precisam do meio (água).",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: transversal longitudinal (questão do app de origem, t1-q13)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q13",
+   "o": [
+    "Longitudinais",
+    "Transversais",
+    "Eletromagnéticas",
+    "Não são ondas"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A superfície da água sobe e desce, perpendicular ao avanço da onda.",
+    "2": "A onda na água precisa da água: é mecânica.",
+    "3": "São ondas: levam energia sem levar a água junto."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Verdadeiro ou falso: a luz é uma onda mecânica, pois se propaga no ar.",
+   "h": "A luz do Sol chega até nós atravessando o espaço vazio.",
+   "e": "FALSO. A luz é uma onda eletromagnética — viaja no vácuo e não precisa de meio. O fato de se propagar no ar não a torna mecânica.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: mecanica eletromagnetica (questão do app de origem, t1-q14)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t1-q14",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "v": 1,
+   "x": {
+    "0": "A luz é eletromagnética: se propaga no ar, mas também no vácuo, sem precisar de meio."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "No Sistema Internacional, o comprimento de onda (λ) é medido em:",
+   "h": "λ é uma distância.",
+   "e": "λ é uma distância — mede-se em metros (m). Hertz mede frequência. Segundo mede período. m / s mede velocidade.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: comprimento onda (questão do app de origem, t1-q15)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q15",
+   "o": [
+    "Hertz (Hz)",
+    "Metro (m)",
+    "Segundo (s)",
+    "Metro por segundo (m/s)"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Hertz é a unidade de frequência.",
+    "2": "Segundo é a unidade de tempo (período).",
+    "3": "Metro por segundo é a unidade de velocidade."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem velocidade de 20 m/s e frequência de 4 Hz. Qual é o comprimento de onda?",
+   "h": "Use v = λ · f e isole λ.",
+   "e": "λ = v / f = 20 / 4 = 5 m. Sempre confira: m / s ÷ Hz = m. A (d) é v · f — erro comum de multiplicar em vez de dividir.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t1-q16)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q16",
+   "o": [
+    "0,2 m",
+    "5 m",
+    "16 m",
+    "80 m"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Dividiu a frequência pela velocidade (4 / 20).",
+    "2": "Subtraiu os valores (20 − 4).",
+    "3": "Multiplicou em vez de dividir (20 · 4)."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda sonora tem frequência de 170 Hz e se propaga no ar a 340 m/s. Qual é o comprimento de onda?",
+   "h": "λ = v / f.",
+   "e": "λ = v / f = 340 / 170 = 2 m. A (d) é a velocidade — erro de não dividir. A (a) é o inverso (f / v).",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t1-q17)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q17",
+   "o": [
+    "0,5 m",
+    "1 m",
+    "2 m",
+    "340 m"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Dividiu a frequência pela velocidade (170 / 340).",
+    "1": "Confira a divisão: 340 / 170 = 2.",
+    "3": "Usou a velocidade como se fosse o comprimento de onda."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem frequência de 50 Hz. Qual é o seu período?",
+   "h": "T = 1 / f.",
+   "e": "T = 1 / f = 1/50 = 0,02 s. A (b) é 1 / 0,5 — erro de inverter duas vezes. A (a) é o próprio valor da frequência sem calcular.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: periodo (questão do app de origem, t1-q18)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q18",
+   "o": [
+    "50 s",
+    "2 s",
+    "0,02 s",
+    "0,5 s"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Usou a frequência como se fosse o período.",
+    "1": "Errou a vírgula: 1 / 50 = 0,02, não 2.",
+    "3": "Errou a conta: 1 / 50 = 0,02, não 0,5."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Verdadeiro ou falso: o som transporta as moléculas do ar da boca de quem fala até o ouvido de quem escuta.",
+   "h": "Pense numa ola no estádio: os torcedores mudam de lugar?",
+   "e": "FALSO. As moléculas do ar vibram no lugar e transmitem energia para as vizinhas, mas não viajam da boca ao ouvido. O som transporta energia, não matéria.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: definicao (questão do app de origem, t1-q22)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t1-q22",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "v": 1,
+   "x": {
+    "0": "As moléculas só oscilam perto de onde estão; o que chega ao ouvido é a energia da vibração."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "vs",
+   "q": "Em uma tempestade, vemos o relâmpago e só depois ouvimos o trovão. A explicação correta é:",
+   "h": "Raio e trovão nascem juntos. Qual dos dois sinais é mais rápido?",
+   "e": "A luz (~300.000 km/s) é MUITO mais rápida que o som (~340 m / s). Vemos o relâmpago quase instantaneamente e o som leva alguns segundos para chegar. A (a) inverte a relação.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: velocidade (questão do app de origem, t1-q23)",
+    "verificar": [
+     "velocidade do som",
+     "temperatura"
+    ]
+   },
+   "origem": "t1-q23",
+   "o": [
+    "O som é mais rápido que a luz",
+    "A luz é mais rápida que o som, então chega primeiro",
+    "O trovão é produzido depois do relâmpago",
+    "O som viaja no vácuo e a luz não"
+   ],
+   "a": 1,
+   "x": {
+    "0": "É o contrário: a luz é quase um milhão de vezes mais rápida que o som.",
+    "2": "Os dois são produzidos ao mesmo tempo, pela mesma descarga.",
+    "3": "O som não viaja no vácuo; e o trovão chega pelo ar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem período de 0,5 s e velocidade de 20 m/s. Qual é o comprimento de onda?",
+   "h": "Ache f = 1 / T e use λ = v / f (ou λ = v · T).",
+   "e": "Primeiro ache f: f = 1 / T = 1 / 0,5 = 2 Hz. Depois λ = v / f = 20/2 = 10 m. A (b) é 20·2 — erro de multiplicar em vez de dividir.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t1-q25)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t1-q25",
+   "o": [
+    "10 m",
+    "40 m",
+    "0,1 m",
+    "2 m"
+   ],
+   "a": 0,
+   "x": {
+    "1": "Dividiu a velocidade pelo período (20 / 0,5).",
+    "2": "Dividiu o período pela velocidade (0,5 / 20).",
+    "3": "Usou a frequência (2 Hz) no lugar do comprimento de onda."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "vs",
+   "q": "Por que, em geral, o som se propaga MAIS RÁPIDO em sólidos do que em gases?",
+   "h": "Pense em como as partículas estão ligadas em cada estado.",
+   "e": "Em sólidos, as partículas estão fortemente ligadas (o material é rígido) — a vibração passa de uma para a outra quase de imediato. Em gases, as partículas estão distantes e soltas, e a transmissão é mais lenta. Atenção: não é a densidade que explica isso.",
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: velocidade (questão do app de origem, t1-q29)",
+    "verificar": [
+     "velocidade do som",
+     "temperatura"
+    ]
+   },
+   "origem": "t1-q29",
+   "o": [
+    "Porque os sólidos são mais frios",
+    "Porque as partículas do sólido estão fortemente ligadas e passam a vibração adiante mais rapidamente",
+    "Porque os sólidos são mais leves",
+    "Porque os sólidos não têm partículas"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A temperatura não é o motivo; no ar, o som é até mais rápido quando está quente.",
+    "2": "Os sólidos costumam ser mais densos, não mais leves.",
+    "3": "Todo material tem partículas; sem elas o som nem se propagaria."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "A amplitude de uma onda está relacionada com:",
+   "h": "Uma onda mais alta no mar derruba mais que uma baixa.",
+   "e": "A amplitude representa a quantidade de energia da onda. Amplitude maior = mais energia. No som, amplitude maior = som mais intenso (mais alto).",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: amplitude (questão do app de origem, t2-q02)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q02",
+   "o": [
+    "O comprimento de onda",
+    "A energia que a onda transporta",
+    "A velocidade da onda",
+    "O período da onda"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O comprimento de onda mede distância entre cristas, não a energia.",
+    "2": "A velocidade depende do meio, não da amplitude.",
+    "3": "O período é o tempo de uma oscilação; não muda com a amplitude."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem frequência de 60 Hz. Isso significa que ela realiza:",
+   "h": "1 Hz = 1 oscilação por segundo.",
+   "e": "Hertz (Hz) significa 'oscilações por segundo'. 60 Hz = 60 oscilações completas em cada segundo.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: frequencia (questão do app de origem, t2-q03)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q03",
+   "o": [
+    "60 oscilações por minuto",
+    "1 oscilação a cada 60 segundos",
+    "60 oscilações por segundo",
+    "60 metros por segundo"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Hertz conta oscilações por segundo, não por minuto.",
+    "1": "Isso seria um período de 60 s (frequência de 1/60 Hz).",
+    "3": "Metro por segundo é unidade de velocidade."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem frequência de 25 Hz. Qual é o seu período?",
+   "h": "T = 1 / f.",
+   "e": "T = 1 / f = 1/25 = 0,04 s. Frequência alta = período curto.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: periodo (questão do app de origem, t2-q04)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q04",
+   "o": [
+    "25 s",
+    "0,04 s",
+    "4 s",
+    "0,25 s"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Usou a frequência como se fosse o período.",
+    "2": "Errou a vírgula: 1 / 25 = 0,04.",
+    "3": "Fez 25 / 100 em vez de 1 / 25."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem velocidade de 30 m/s e frequência de 6 Hz. Qual o comprimento de onda?",
+   "h": "λ = v / f.",
+   "e": "λ = v / f = 30/6 = 5 m. A (a) é v·f (erro comum de multiplicar); a (b) é f / v.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t2-q05)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q05",
+   "o": [
+    "180 m",
+    "0,2 m",
+    "5 m",
+    "36 m"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Multiplicou em vez de dividir (30 · 6).",
+    "1": "Dividiu a frequência pela velocidade (6 / 30).",
+    "3": "Somou os valores (30 + 6)."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Um som tem frequência de 340 Hz e viaja no ar a 340 m/s. Qual é o comprimento de onda?",
+   "h": "λ = v / f; os dois números são iguais.",
+   "e": "λ = 340/340 = 1 m. Quando a velocidade (em m / s) tem o mesmo número da frequência (em Hz), o comprimento de onda é 1 m.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t2-q06)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q06",
+   "o": [
+    "1 m",
+    "340 m",
+    "0,5 m",
+    "0,001 m"
+   ],
+   "a": 0,
+   "x": {
+    "1": "Usou a velocidade como se fosse o comprimento de onda.",
+    "2": "Confira: 340 / 340 = 1.",
+    "3": "Dividiu e ainda trocou a ordem de grandeza."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Verdadeiro ou falso: aumentar a amplitude de uma onda aumenta sua energia.",
+   "h": "Mais amplitude = vibração mais forte.",
+   "e": "VERDADEIRO. Amplitude e energia caminham juntas: quanto mais alta a onda, mais energia ela transporta.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: amplitude (questão do app de origem, t2-q08)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q08",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "v": 1,
+   "x": {
+    "1": "É verdadeiro: a energia cresce com a amplitude."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem período de 0,5 s. Qual é a frequência?",
+   "h": "f = 1 / T.",
+   "e": "f = 1 / T = 1 / 0,5 = 2 Hz. Duas oscilações por segundo — cada uma dura meio segundo.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: periodo (questão do app de origem, t2-q09)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q09",
+   "o": [
+    "0,5 Hz",
+    "2 Hz",
+    "5 Hz",
+    "50 Hz"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Usou o período como se fosse a frequência.",
+    "2": "Confira: 1 / 0,5 = 2.",
+    "3": "Errou a vírgula: 1 / 0,5 = 2."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Verdadeiro ou falso: quanto maior a frequência de uma onda, mantendo a mesma velocidade, maior será seu comprimento de onda.",
+   "h": "Com v fixa, λ = v / f.",
+   "e": "FALSO. É o contrário: v = λ·f. Se v é constante e f aumenta, λ diminui. Frequência alta = comprimento de onda curto.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: frequencia (questão do app de origem, t2-q10)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q10",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "v": 1,
+   "x": {
+    "0": "É o contrário: frequência maior dá comprimento de onda menor."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem período de 0,004 s. Qual é a frequência?",
+   "h": "f = 1 / T.",
+   "e": "f = 1 / T = 1 / 0,004 = 250 Hz. Cuidado com vírgulas e zeros — 0,004 é 4 milésimos.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: periodo (questão do app de origem, t2-q13)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q13",
+   "o": [
+    "250 Hz",
+    "4 Hz",
+    "40 Hz",
+    "2.500 Hz"
+   ],
+   "a": 0,
+   "x": {
+    "1": "Usou o período sem inverter (0,004 → 4).",
+    "2": "Errou a vírgula: 1 / 0,004 = 250.",
+    "3": "Errou a vírgula: 1 / 0,004 = 250."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Numa onda, a distância entre um vale e o vale seguinte é:",
+   "h": "De vale a vale é como de crista a crista.",
+   "e": "Vale a vale é uma oscilação completa — exatamente um comprimento de onda (λ).",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: comprimento onda (questão do app de origem, t2-q15)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q15",
+   "o": [
+    "Meio comprimento de onda",
+    "Um comprimento de onda",
+    "Dois comprimentos de onda",
+    "Impossível determinar"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Meio comprimento de onda é a distância de uma crista ao vale vizinho.",
+    "2": "Dois comprimentos de onda seriam do vale ao segundo vale seguinte.",
+    "3": "Dá para determinar: é a definição de λ."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem comprimento de 8 m e frequência de 4 Hz. Qual é a sua velocidade?",
+   "h": "v = λ · f.",
+   "e": "v = λ·f = 8 · 4 = 32 m / s. A (c) é 8+4 (soma); a (a) é 4 / 8.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t2-q16)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q16",
+   "o": [
+    "0,5 m/s",
+    "2 m/s",
+    "12 m/s",
+    "32 m/s"
+   ],
+   "a": 3,
+   "x": {
+    "0": "Dividiu a frequência pelo comprimento (4 / 8).",
+    "1": "Dividiu o comprimento pela frequência (8 / 4).",
+    "2": "Somou os valores (8 + 4)."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda sonora de 200 Hz viaja no ar (v=340 m/s). Se ela passar para a água (v=1500 m/s), o que muda?",
+   "h": "Quem fixa a frequência é a fonte; quem fixa a velocidade é o meio.",
+   "e": "A fonte continua vibrando na mesma frequência — f não muda. Mas v muda com o meio, e como v = λ·f, λ também muda para manter a equação. No ar: λ=1,7m. Na água: λ=7,5m.",
+   "n": 3,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: equacao fundamental (questão do app de origem, t2-q19)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t2-q19",
+   "o": [
+    "Só a frequência",
+    "Só a velocidade",
+    "A velocidade e o comprimento de onda, mas não a frequência",
+    "Todas as três grandezas"
+   ],
+   "a": 2,
+   "x": {
+    "0": "A frequência é da fonte e não muda ao trocar de meio.",
+    "1": "Se a velocidade muda e f fica, λ = v / f também muda.",
+    "3": "A frequência não muda: depende só da fonte."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Todo som tem origem em:",
+   "h": "Encoste a mão na garganta enquanto fala.",
+   "e": "Todo som nasce de vibração. Cordas vocais, cordas de violão, pele de tambor, membrana de alto-falante — todos vibram para produzir som.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: producao som (questão do app de origem, t3-q01)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t3-q01",
+   "o": [
+    "Uma vibração de algum material",
+    "Uma corrente elétrica",
+    "Uma mudança de temperatura",
+    "Uma reação química"
+   ],
+   "a": 0,
+   "x": {
+    "1": "Corrente elétrica pode fazer um alto-falante vibrar, mas o som vem da vibração.",
+    "2": "Mudar a temperatura não gera som sozinho.",
+    "3": "Uma explosão química faz som porque faz o ar vibrar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Em qual destes locais o som NÃO pode se propagar?",
+   "h": "O som precisa de partículas para passar a vibração adiante.",
+   "e": "O som é mecânico — precisa de meio. No vácuo não há matéria, portanto o som não se propaga.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: meio (questão do app de origem, t3-q02)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t3-q02",
+   "o": [
+    "Dentro de uma piscina",
+    "No ar da sala de aula",
+    "No vácuo do espaço",
+    "Dentro de uma mina"
+   ],
+   "a": 2,
+   "x": {
+    "0": "O som se propaga na água, até mais rápido que no ar.",
+    "1": "O ar é o meio mais comum para o som.",
+    "3": "Dentro da mina há ar e rocha: o som se propaga."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "A propagação do som no ar acontece por meio de:",
+   "h": "O ar fica ora mais apertado, ora mais espaçado.",
+   "e": "O som no ar é uma onda de pressão: zonas de compressão (moléculas mais juntas) e rarefação (mais afastadas). As moléculas vibram no lugar — não viajam.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: compressao (questão do app de origem, t3-q06)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t3-q06",
+   "o": [
+    "Correntes de ar que viajam da fonte ao ouvido",
+    "Compressões e rarefações do ar",
+    "Fótons de luz",
+    "Moléculas que viajam até o ouvido"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O ar não viaja da fonte ao ouvido; só oscila no lugar.",
+    "2": "Fótons são da luz, não do som.",
+    "3": "As moléculas só oscilam; quem viaja é a energia."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Verdadeiro ou falso: o som se propaga mais rápido no vácuo, porque não há obstáculos.",
+   "h": "Sem partículas, quem passaria a vibração adiante?",
+   "e": "FALSO. No vácuo não há meio, então o som NÃO se propaga.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: meio (questão do app de origem, t3-q07)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t3-q07",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "v": 1,
+   "x": {
+    "0": "No vácuo não há meio: o som simplesmente não se propaga."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "vs",
+   "q": "Verdadeiro ou falso: em geral, o som viaja mais rápido em sólidos do que em gases.",
+   "h": "Lembre: aço > água > ar.",
+   "e": "VERDADEIRO. Sólidos têm moléculas mais próximas e ligadas — a vibração se transmite mais rapidamente.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: velocidade (questão do app de origem, t3-q08)",
+    "verificar": [
+     "velocidade do som",
+     "temperatura"
+    ]
+   },
+   "origem": "t3-q08",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "v": 1,
+   "x": {
+    "1": "É verdadeiro: nos sólidos as partículas estão bem ligadas e passam a vibração mais depressa."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Numa onda sonora no ar, uma 'compressão' é uma região onde:",
+   "h": "Comprimir = apertar.",
+   "e": "Compressão = moléculas mais juntas (alta pressão). Rarefação = moléculas mais afastadas (baixa pressão). Juntas formam a onda sonora.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: compressao (questão do app de origem, t3-q09)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t3-q09",
+   "o": [
+    "As moléculas estão mais afastadas",
+    "As moléculas estão mais próximas",
+    "Não há moléculas",
+    "A temperatura é zero"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Moléculas mais afastadas formam uma rarefação.",
+    "2": "Sempre há moléculas; elas só ficam mais ou menos juntas.",
+    "3": "A temperatura não vai a zero; a pressão é que aumenta um pouco."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Quando você fala, o som é produzido pela vibração:",
+   "h": "Elas ficam na laringe.",
+   "e": "As cordas vocais vibram quando o ar passa por elas, produzindo o som que depois é moldado pela boca e língua.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: producao som (questão do app de origem, t3-q10)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t3-q10",
+   "o": [
+    "Dos pulmões",
+    "Das cordas vocais",
+    "Da língua",
+    "Dos dentes"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Os pulmões fornecem o ar, mas não vibram para formar o som.",
+    "2": "A língua modela as palavras, mas não é a fonte da vibração.",
+    "3": "Os dentes ajudam a articular, não produzem a vibração."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Ao se propagar no ar, o som NÃO transporta:",
+   "h": "O ar oscila, mas fica no lugar.",
+   "e": "O som transporta energia e informação, mas as moléculas vibram no lugar — não viajam da fonte ao ouvido.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: compressao (questão do app de origem, t3-q14)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t3-q14",
+   "o": [
+    "Energia",
+    "Informação",
+    "Moléculas de ar da fonte ao ouvinte",
+    "Variações de pressão"
+   ],
+   "a": 2,
+   "x": {
+    "0": "O som transporta energia: por isso consegue fazer o tímpano vibrar.",
+    "1": "A fala transmite informação pelo som.",
+    "3": "O som é justamente uma variação de pressão que se propaga."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "vs",
+   "q": "Por que o som viaja mais rápido em dias quentes?",
+   "h": "Pense na agitação das moléculas.",
+   "e": "Moléculas mais rápidas transmitem a vibração mais rapidamente. Em dias quentes, o ar tem mais energia térmica, e o som viaja um pouco mais rápido (cerca de 0,6 m / s mais rápido por °C).",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: velocidade (questão do app de origem, t3-q15)",
+    "verificar": [
+     "velocidade do som",
+     "temperatura"
+    ]
+   },
+   "origem": "t3-q15",
+   "o": [
+    "Porque o ar quente é mais denso",
+    "Porque as moléculas do ar quente se movem mais rápido e transmitem a vibração com mais facilidade",
+    "Porque o Sol puxa o som",
+    "Não há relação entre temperatura e velocidade do som"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O ar quente é menos denso, não mais.",
+    "2": "O Sol não 'puxa' o som.",
+    "3": "Há relação: no ar, cerca de +0,6 m/s a cada °C."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Num alto-falante, o som é produzido pela vibração:",
+   "h": "É a parte que você vê tremer quando o grave está alto.",
+   "e": "A membrana (cone) do alto-falante vibra empurrando o ar, produzindo as ondas sonoras.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: producao som (questão do app de origem, t3-q16)",
+    "verificar": [
+     "ondas sonoras",
+     "longitudinais"
+    ]
+   },
+   "origem": "t3-q16",
+   "o": [
+    "Do ímã",
+    "Da membrana (cone)",
+    "Dos fios internos",
+    "Do ar ao redor"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O ímã ajuda a mover a membrana, mas não é ele que vibra.",
+    "2": "Os fios levam a corrente; não vibram para formar o som.",
+    "3": "O ar vibra porque a membrana o empurra; a fonte é a membrana."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "on",
+   "q": "Se você estiver dentro de uma campânula de vidro e o ar for retirado aos poucos, o som de um despertador tocando dentro dela:",
+   "h": "Sem ar, o som perde o meio para viajar.",
+   "e": "Ao retirar o ar, o meio material vai desaparecendo — o som tem cada vez menos meio para se propagar. No vácuo, silêncio total. Esse experimento foi feito historicamente por Robert Boyle no século XVII.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
+    "titulo": "Ondas: Introdução",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: meio (questão do app de origem, t3-q17)",
+    "verificar": [
+     "ondas",
+     "frequência"
+    ]
+   },
+   "origem": "t3-q17",
+   "o": [
+    "Fica mais alto",
+    "Fica mais baixo, até parar de ser ouvido",
+    "Não muda",
+    "Fica mais agudo"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Com menos ar há menos meio; o som enfraquece.",
+    "2": "Muda: sem ar, o som deixa de chegar até você.",
+    "3": "A frequência é do despertador; o que muda é a intensidade."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "vs",
+   "q": "Num dia de tempestade, você vê o relâmpago e ouve o trovão 5 segundos depois. Sabendo que o som viaja a ~340 m/s, aproximadamente a que distância caiu o raio?",
+   "h": "d = v · t.",
+   "e": "d = v · t = 340 m / s × 5 s = 1.700 m (1,7 km). O tempo entre ver o relâmpago e ouvir o trovão é uma forma prática de estimar a distância da tempestade.",
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: velocidade (questão do app de origem, t3-q18)",
+    "verificar": [
+     "velocidade do som",
+     "temperatura"
+    ]
+   },
+   "origem": "t3-q18",
+   "o": [
+    "68 m",
+    "340 m",
+    "1.700 m",
+    "5.000 m"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Dividiu a velocidade pelo tempo (340 / 5).",
+    "1": "Usou só a velocidade, esquecendo os 5 s.",
+    "3": "Arredondou demais: 340 · 5 = 1.700 m."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "A altura de um som está diretamente relacionada à:",
+   "h": "Grave ou agudo depende de quantas vibrações por segundo.",
+   "e": "Altura = frequência. Frequências altas produzem sons agudos; frequências baixas, sons graves.",
+   "n": 1,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: altura (questão do app de origem, t4-q01)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q01",
+   "o": [
+    "Amplitude da onda",
+    "Frequência da onda",
+    "Velocidade da onda",
+    "Cor da fonte"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A amplitude define a intensidade (forte ou fraco).",
+    "2": "A velocidade depende do meio, não da altura.",
+    "3": "Som não tem cor."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "A intensidade de um som está relacionada à:",
+   "h": "Forte ou fraco depende do tamanho da vibração.",
+   "e": "Intensidade = amplitude. Maior amplitude = som mais forte (volume maior).",
+   "n": 1,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: intensidade (questão do app de origem, t4-q02)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q02",
+   "o": [
+    "Amplitude da onda",
+    "Frequência da onda",
+    "Duração do som",
+    "Cor da fonte"
+   ],
+   "a": 0,
+   "x": {
+    "1": "A frequência define a altura (grave ou agudo).",
+    "2": "Durar mais não deixa o som mais forte.",
+    "3": "Som não tem cor."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "O timbre permite distinguir:",
+   "h": "Mesma nota, mesmo volume, instrumentos diferentes.",
+   "e": "O timbre é a 'personalidade' do som — diferença entre fontes sonoras mesmo na mesma altura e intensidade.",
+   "n": 1,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: timbre (questão do app de origem, t4-q03)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q03",
+   "o": [
+    "Um som agudo de um som grave",
+    "Um som forte de um som fraco",
+    "Um violão de um piano tocando a mesma nota",
+    "Uma onda mecânica de uma eletromagnética"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Grave ou agudo é a altura.",
+    "1": "Forte ou fraco é a intensidade.",
+    "3": "Isso é a natureza da onda, não uma qualidade do som."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "A faixa audível humana (aproximada) vai de:",
+   "h": "Vinte ... vinte mil.",
+   "e": "20 Hz a 20.000 Hz. Abaixo = infrassom. Acima = ultrassom. A faixa diminui com a idade.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: audivel (questão do app de origem, t4-q04)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q04",
+   "o": [
+    "0 Hz a 100 Hz",
+    "20 Hz a 20.000 Hz",
+    "100 Hz a 1.000 Hz",
+    "1.000 Hz a 100.000 Hz"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Ouvimos muito acima de 100 Hz.",
+    "2": "Ouvimos sons graves abaixo de 100 Hz e agudos acima de 1.000 Hz.",
+    "3": "Acima de 20.000 Hz já é ultrassom para nós."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Morcegos usam para se orientar no escuro:",
+   "h": "Eles emitem sons agudíssimos e escutam o eco.",
+   "e": "Morcegos emitem ultrassom e escutam o eco — ecolocalização. O ultrassom fica acima de 20.000 Hz.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: infrassom ultrassom (questão do app de origem, t4-q05)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q05",
+   "o": [
+    "Infrassom",
+    "Ultrassom",
+    "Luz ultravioleta",
+    "Ondas de rádio"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Infrassom é usado por elefantes e baleias, não por morcegos.",
+    "2": "Ultravioleta é luz; no escuro não ajudaria.",
+    "3": "Morcegos não emitem ondas de rádio."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Um som agudo tem, comparado a um som grave:",
+   "h": "Agudo = mais vibrações por segundo.",
+   "e": "Agudo = alta frequência. Grave = baixa frequência. A amplitude determina intensidade, não altura.",
+   "n": 1,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: altura (questão do app de origem, t4-q06)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q06",
+   "o": [
+    "Maior frequência",
+    "Maior amplitude",
+    "Maior comprimento de onda",
+    "Maior velocidade"
+   ],
+   "a": 0,
+   "x": {
+    "1": "A amplitude muda o volume, não a altura.",
+    "2": "Com frequência maior, o comprimento de onda é menor.",
+    "3": "No mesmo meio, sons graves e agudos têm a mesma velocidade."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "A intensidade sonora é medida em:",
+   "h": "É a unidade usada nos medidores de ruído.",
+   "e": "Intensidade em decibéis (dB). Hz é frequência; m é comprimento; m / s é velocidade.",
+   "n": 1,
+   "fonte": {
+    "site": "HyperPhysics",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/Sound/db.html",
+    "titulo": "Decibel Level Comparison Chart",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: intensidade (questão do app de origem, t4-q07)",
+    "verificar": [
+     "decibel",
+     "intensity"
+    ]
+   },
+   "origem": "t4-q07",
+   "o": [
+    "Hertz (Hz)",
+    "Metro (m)",
+    "Decibel (dB)",
+    "Metro por segundo (m/s)"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Hertz mede frequência.",
+    "1": "Metro mede comprimento.",
+    "3": "Metro por segundo mede velocidade."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Verdadeiro ou falso: uma voz masculina costuma ser mais grave que uma voz feminina.",
+   "h": "Compare as notas mais comuns de cada voz.",
+   "e": "VERDADEIRO em geral — vozes masculinas tendem a ter frequências mais baixas (~100-150 Hz) que as femininas (~180-250 Hz). Mas há enorme variação individual.",
+   "n": 1,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: altura (questão do app de origem, t4-q08)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q08",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "v": 1,
+   "x": {
+    "1": "É verdadeiro: as pregas vocais masculinas costumam ser maiores e vibram com frequência menor."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Frequências abaixo de 20 Hz são chamadas de:",
+   "h": "'Infra' quer dizer abaixo.",
+   "e": "Infrassom (< 20 Hz). Ultrassom é acima de 20.000 Hz.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: infrassom ultrassom (questão do app de origem, t4-q09)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q09",
+   "o": [
+    "Ultrassom",
+    "Infrassom",
+    "Som audível",
+    "Rádio"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Ultrassom fica acima de 20.000 Hz.",
+    "2": "A faixa audível começa em 20 Hz.",
+    "3": "Rádio é onda eletromagnética."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Verdadeiro ou falso: dois instrumentos tocando a mesma nota, no mesmo volume, produzem exatamente a mesma onda sonora.",
+   "h": "Por que você distingue um violão de um piano?",
+   "e": "FALSO. Cada instrumento produz uma mistura diferente de harmônicos, resultando em timbres diferentes — mesmo com a mesma altura e intensidade.",
+   "n": 1,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: timbre (questão do app de origem, t4-q10)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q10",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "v": 1,
+   "x": {
+    "0": "Se fossem iguais, não haveria timbre: as ondas têm formas diferentes."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "cv",
+   "q": "Ao afinar uma corda de violão, você aperta mais a corda (aumenta a tensão). O som produzido fica:",
+   "h": "Corda mais esticada vibra mais depressa.",
+   "e": "Aumentar a tensão aumenta a frequência de vibração → som mais agudo. Afrouxar a corda diminui a frequência → som mais grave.",
+   "n": 2,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/harmonica/",
+    "titulo": "Harmônica (harmônicos em cordas e tubos)",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: altura (questão do app de origem, t4-q12)",
+    "verificar": [
+     "harmônicos",
+     "cordas"
+    ]
+   },
+   "origem": "t4-q12",
+   "o": [
+    "Mais grave",
+    "Mais agudo",
+    "Mais intenso",
+    "Mais longo"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Mais tensão aumenta a frequência, não diminui.",
+    "2": "Intensidade depende da força da batida, não da tensão.",
+    "3": "A duração não é o que muda ao afinar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Bater mais forte num tambor produz som:",
+   "h": "Batida mais forte = vibração maior.",
+   "e": "Bater mais forte aumenta a amplitude da vibração → som mais intenso. A frequência (altura) permanece praticamente a mesma.",
+   "n": 2,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: intensidade (questão do app de origem, t4-q13)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q13",
+   "o": [
+    "Mais agudo",
+    "Mais grave",
+    "Mais intenso (mais alto em volume)",
+    "Com outro timbre"
+   ],
+   "a": 2,
+   "x": {
+    "0": "A altura depende da frequência do tambor, não da força.",
+    "1": "A altura não muda com a força da batida.",
+    "3": "O timbre é do instrumento; continua o mesmo tambor."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Com o passar da idade, o ouvido humano costuma:",
+   "h": "Os idosos costumam ter mais dificuldade com sons agudos.",
+   "e": "Com a idade, perdemos principalmente a sensibilidade às frequências altas (presbiacusia). Por isso adolescentes às vezes ouvem apitos que adultos não escutam.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: audivel (questão do app de origem, t4-q14)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q14",
+   "o": [
+    "Aumentar a faixa audível",
+    "Perder sensibilidade às frequências altas",
+    "Perder sensibilidade às frequências baixas",
+    "Não ter alteração"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A faixa audível diminui com a idade.",
+    "2": "A perda começa pelos agudos, não pelos graves.",
+    "3": "Com a idade, a audição costuma piorar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Exames de ultrassom na medicina usam ondas com frequência:",
+   "h": "'Ultra' quer dizer além.",
+   "e": "Ultrassom: acima de 20.000 Hz — inaudível ao ouvido humano, mas capaz de gerar imagens por eco. Por isso 'ultra' + 'som'.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: infrassom ultrassom (questão do app de origem, t4-q15)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q15",
+   "o": [
+    "Abaixo de 20 Hz",
+    "Na faixa audível humana",
+    "Acima de 20.000 Hz",
+    "Exatamente 440 Hz"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Abaixo de 20 Hz é infrassom.",
+    "1": "Na faixa audível ouviríamos o exame.",
+    "3": "440 Hz é a nota lá, audível."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "cv",
+   "q": "Uma corda vibra a 220 Hz. Se você tocar a metade dela (mesma tensão e mesma densidade), a frequência será:",
+   "h": "Metade do comprimento: a frequência dobra.",
+   "e": "Ao reduzir o comprimento à metade, a frequência dobra. Isso é a base dos instrumentos de corda: encurtar a corda (apertar uma casa) produz notas mais agudas.",
+   "n": 3,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/harmonica/",
+    "titulo": "Harmônica (harmônicos em cordas e tubos)",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: altura (questão do app de origem, t4-q17)",
+    "verificar": [
+     "harmônicos",
+     "cordas"
+    ]
+   },
+   "origem": "t4-q17",
+   "o": [
+    "110 Hz",
+    "220 Hz (não muda)",
+    "440 Hz",
+    "660 Hz"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Dividiu a frequência por 2 em vez de multiplicar.",
+    "1": "Muda: a frequência é inversamente proporcional ao comprimento.",
+    "3": "Triplicou em vez de dobrar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Um cantor canta a mesma nota em volume baixo e depois em volume alto. O que NÃO muda?",
+   "h": "Mesma nota quer dizer mesma altura.",
+   "e": "Frequência determina a nota (altura). Se é a mesma nota, a frequência é a mesma. Volume alto/baixo altera amplitude (intensidade) e energia — não a nota.",
+   "n": 3,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: qualidades (questão do app de origem, t4-q18)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q18",
+   "o": [
+    "A amplitude da onda",
+    "A intensidade do som",
+    "A frequência da nota",
+    "A energia transportada"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Volume maior = amplitude maior.",
+    "1": "Volume maior = intensidade maior.",
+    "3": "Som mais forte transporta mais energia."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Um apito para cães produz som que nós não ouvimos, mas o cão ouve. Isso significa que o som está:",
+   "h": "Nós ouvimos até uns 20.000 Hz.",
+   "e": "Cães ouvem até ~45.000 Hz, bem acima do limite humano. O apito produz ultrassom (acima de 20.000 Hz) — inaudível para nós, audível para eles.",
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: audivel (questão do app de origem, t4-q19)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q19",
+   "o": [
+    "Abaixo de 20 Hz",
+    "Entre 20 e 20.000 Hz",
+    "Acima de 20.000 Hz",
+    "Fora do ar"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Abaixo de 20 Hz é infrassom; o apito é agudíssimo.",
+    "1": "Nessa faixa nós ouviríamos o apito.",
+    "3": "O apito faz o ar vibrar; o som está no ar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "O timbre de um som depende principalmente de:",
+   "h": "Uma nota real é uma mistura de várias frequências.",
+   "e": "O timbre vem da mistura de harmônicos que acompanham a frequência fundamental. Essa mistura forma a 'onda completa' que chega ao ouvido.",
+   "n": 2,
+   "fonte": {
+    "site": "PrePara Enem",
+    "url": "https://www.preparaenem.com/fisica/qualidades-fisiologicas-do-som.htm",
+    "titulo": "Qualidades fisiológicas do som",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: timbre (questão do app de origem, t4-q22)",
+    "verificar": [
+     "altura",
+     "timbre"
+    ]
+   },
+   "origem": "t4-q22",
+   "o": [
+    "Sua frequência fundamental",
+    "Sua amplitude",
+    "Da mistura de frequências (harmônicos)",
+    "Sua duração"
+   ],
+   "a": 2,
+   "x": {
+    "0": "A fundamental define a nota (altura), não o timbre.",
+    "1": "A amplitude define a intensidade.",
+    "3": "A duração não distingue um instrumento do outro."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Qual destes animais usa infrassom para se comunicar a longas distâncias?",
+   "h": "É o maior dos animais terrestres.",
+   "e": "Elefantes emitem infrassom (abaixo de 20 Hz), que viaja muito longe na savana. Morcegos e golfinhos usam ultrassom, não infrassom.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-ondas-sonoras-com-gabarito-explicado/",
+    "titulo": "Exercícios sobre ondas sonoras",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: infrassom ultrassom (questão do app de origem, t4-q23)",
+    "verificar": [
+     "ondas sonoras",
+     "frequência"
+    ]
+   },
+   "origem": "t4-q23",
+   "o": [
+    "Morcego",
+    "Golfinho",
+    "Elefante",
+    "Beija-flor"
+   ],
+   "a": 2,
+   "x": {
+    "0": "O morcego usa ultrassom.",
+    "1": "O golfinho usa principalmente ultrassom (ecolocalização).",
+    "3": "O beija-flor não se comunica por infrassom."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "O eco acontece quando o som:",
+   "h": "Pense no grito que volta da montanha.",
+   "e": "Eco = som refletido com >0,1 s de atraso. Precisa de obstáculo a pelo menos 17 m de distância.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: reflexao (questão do app de origem, t5-q01)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q01",
+   "o": [
+    "É absorvido pela parede",
+    "É refletido e chega com atraso suficiente para ser percebido separado",
+    "Passa por outro meio",
+    "É amplificado por ressonância"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Se fosse absorvido, não voltaria.",
+    "2": "Passar para outro meio é refração.",
+    "3": "Ressonância é outra coisa: vibrar na frequência natural."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Ouvir som atrás de uma parede é possível por causa da:",
+   "h": "O som contorna obstáculos.",
+   "e": "Difração: o som contorna obstáculos. Como o comprimento de onda do som é relativamente grande, ele se difrata bem.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: difracao (questão do app de origem, t5-q02)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q02",
+   "o": [
+    "Reflexão",
+    "Difração",
+    "Refração",
+    "Ressonância"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Reflexão é o som voltar; não explica contornar a parede.",
+    "2": "Refração é a mudança de meio e de velocidade.",
+    "3": "Ressonância é vibrar na frequência natural."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "Aquela sensação de 'ecoar' em salas vazias e grandes é chamada de:",
+   "h": "Os sons refletidos chegam quase juntos e se misturam.",
+   "e": "Reverberação: reflexões rápidas (<0,1 s) que o cérebro funde com o som original. Por isso a sala vazia parece 'ecoar' sem ter eco separado.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: reverberacao (questão do app de origem, t5-q03)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q03",
+   "o": [
+    "Eco",
+    "Reverberação",
+    "Refração",
+    "Difração"
+   ],
+   "a": 1,
+   "x": {
+    "0": "No eco, o som refletido é ouvido separado do original.",
+    "2": "Refração é a mudança de meio.",
+    "3": "Difração é contornar obstáculos."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Quando duas ondas sonoras se encontram em fase (picos com picos), ocorre:",
+   "h": "Crista com crista: as ondas se somam.",
+   "e": "Construtiva: picos com picos (e vales com vales) — as amplitudes se somam, som fica mais forte.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: interferencia (questão do app de origem, t5-q04)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q04",
+   "o": [
+    "Interferência destrutiva, som mais fraco",
+    "Interferência construtiva, som mais forte",
+    "Reflexão",
+    "Refração"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Destrutiva é crista com vale.",
+    "2": "Reflexão é o som voltar ao bater num obstáculo.",
+    "3": "Refração é a mudança de meio."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Ressonância ocorre quando um sistema:",
+   "h": "Pense no balanço empurrado no ritmo certo.",
+   "e": "Ressonância: quando a frequência da fonte coincide com a frequência natural do sistema, ele vibra com grande amplitude.",
+   "n": 1,
+   "fonte": {
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+    "titulo": "16.6 Standing Waves and Resonance",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: ressonancia (questão do app de origem, t5-q05)",
+    "verificar": [
+     "resonance",
+     "standing wave"
+    ]
+   },
+   "origem": "t5-q05",
+   "o": [
+    "Reflete o som",
+    "É forçado a vibrar na sua frequência natural, com grande amplitude",
+    "Difrata o som",
+    "Está no vácuo"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Refletir é reflexão.",
+    "2": "Difratar é contornar obstáculos.",
+    "3": "No vácuo não há som para ressoar."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "Para ouvir um eco bem definido, o obstáculo precisa estar a pelo menos:",
+   "h": "Ida e volta em 0,1 s, a 340 m/s.",
+   "e": "O ouvido precisa de ~0,1 s para separar os sons. Em 0,1 s, o som vai e volta ~34 m (17 m ida + 17 m volta). Por isso 17 m é a distância mínima.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: reflexao (questão do app de origem, t5-q06)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q06",
+   "o": [
+    "1 metro",
+    "17 metros",
+    "170 metros",
+    "1.700 metros"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Em 1 m o som volta rápido demais e se mistura.",
+    "2": "Basta bem menos: 17 m já dão 0,1 s de ida e volta.",
+    "3": "Esse valor é cem vezes maior que o necessário."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Verdadeiro ou falso: conseguimos ouvir sons de trás de obstáculos, mas não conseguimos ver através deles. Uma explicação correta é que o comprimento de onda do som é maior que o da luz.",
+   "h": "A difração é maior quando a onda é grande perto do obstáculo.",
+   "e": "VERDADEIRO. Difração é mais acentuada quando o comprimento de onda é próximo do tamanho do obstáculo. Som (metros) sofre difração comum; luz (nanômetros) não.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: difracao (questão do app de origem, t5-q07)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q07",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "v": 1,
+   "x": {
+    "1": "É verdadeiro: λ do som (cm a m) é muito maior que o da luz (centenas de nanômetros)."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "Eco e reverberação são fenômenos de:",
+   "h": "Nos dois casos o som bate e volta.",
+   "e": "Ambos dependem de reflexão do som — a diferença é o tempo com que a reflexão volta.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: reflexao (questão do app de origem, t5-q08)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q08",
+   "o": [
+    "Refração",
+    "Reflexão",
+    "Difração",
+    "Interferência"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Refração é mudança de meio.",
+    "2": "Difração é contornar obstáculos.",
+    "3": "Interferência é a soma de duas ondas."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Fones com cancelamento de ruído usam:",
+   "h": "O fone cria um som 'ao contrário' do ruído.",
+   "e": "O fone emite uma onda em oposição ao ruído externo — pico encontra vale, cancelando o som. É interferência destrutiva programada.",
+   "n": 1,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: interferencia (questão do app de origem, t5-q09)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q09",
+   "o": [
+    "Reflexão",
+    "Interferência destrutiva",
+    "Ressonância",
+    "Difração"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Só refletir não apagaria o ruído que entra.",
+    "2": "Ressonância aumentaria a vibração, não cancelaria.",
+    "3": "Difração é contornar obstáculos."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "O som de uma taça de cristal quebrando com uma nota específica é exemplo de:",
+   "h": "A taça tem uma frequência natural.",
+   "e": "A taça tem uma frequência natural. Uma nota igual a essa frequência provoca ressonância, e a vibração pode chegar a quebrar o cristal.",
+   "n": 1,
+   "fonte": {
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+    "titulo": "16.6 Standing Waves and Resonance",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: ressonancia (questão do app de origem, t5-q10)",
+    "verificar": [
+     "resonance",
+     "standing wave"
+    ]
+   },
+   "origem": "t5-q10",
+   "o": [
+    "Reflexão",
+    "Difração",
+    "Ressonância",
+    "Interferência"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Refletir o som não quebra a taça.",
+    "1": "Difração é contornar obstáculos.",
+    "3": "A causa é a vibração na frequência natural da taça."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Soldados quebram o passo ao atravessar pontes porque:",
+   "h": "Passos no mesmo ritmo funcionam como empurrões periódicos.",
+   "e": "Passos sincronizados produzem vibração em frequência fixa, que pode coincidir com a frequência natural da ponte. Isso já aconteceu historicamente (ponte de Angers, 1850).",
+   "n": 2,
+   "fonte": {
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+    "titulo": "16.6 Standing Waves and Resonance",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: ressonancia (questão do app de origem, t5-q13)",
+    "verificar": [
+     "resonance",
+     "standing wave"
+    ]
+   },
+   "origem": "t5-q13",
+   "o": [
+    "É tradição militar",
+    "Passos sincronizados podem provocar ressonância e danificar a ponte",
+    "A ponte é mais estreita",
+    "Para não fazer eco"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O motivo é físico, não tradição.",
+    "2": "A largura não é o motivo.",
+    "3": "O eco não ameaça a ponte."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Interferência destrutiva acontece quando:",
+   "h": "As ondas se anulam.",
+   "e": "Pico com vale → as amplitudes se subtraem. No caso extremo, cancelamento total. É o que os fones anti-ruído fazem.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: interferencia (questão do app de origem, t5-q14)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q14",
+   "o": [
+    "Dois picos coincidem",
+    "Um pico coincide com um vale",
+    "Não há ondas",
+    "As ondas têm mesma frequência"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Dois picos juntos dão interferência construtiva.",
+    "2": "Sem ondas não há interferência.",
+    "3": "Mesma frequência não basta; depende da fase."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "A refração do som acontece quando ele:",
+   "h": "'Refração' lembra mudança de meio.",
+   "e": "Refração: mudança de meio → mudança de velocidade → desvio de trajetória. O som 'entorta' ligeiramente.",
+   "n": 2,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: refracao (questão do app de origem, t5-q15)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q15",
+   "o": [
+    "Bate em uma parede e volta",
+    "Passa de um meio para outro e muda de velocidade",
+    "Contorna um obstáculo",
+    "Soma-se com outro som"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Bater e voltar é reflexão.",
+    "2": "Contornar é difração.",
+    "3": "Somar-se é interferência."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Por que podemos afinar um copo com água assoprando na borda?",
+   "h": "Mais água, menos espaço livre para vibrar.",
+   "e": "A coluna de ar dentro do copo tem frequência de ressonância que depende do comprimento. Variar o nível de água varia essa frequência — e a nota que ouvimos.",
+   "n": 3,
+   "fonte": {
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+    "titulo": "16.6 Standing Waves and Resonance",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: ressonancia (questão do app de origem, t5-q17)",
+    "verificar": [
+     "resonance",
+     "standing wave"
+    ]
+   },
+   "origem": "t5-q17",
+   "o": [
+    "Porque a água esquenta",
+    "Porque o nível de água altera a frequência de ressonância do copo",
+    "Porque o copo fica mais pesado",
+    "Porque a água muda o timbre do som"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Assoprar não esquenta a água o suficiente para mudar o som.",
+    "2": "O que importa é como o copo e a água vibram juntos, não o peso.",
+    "3": "A mudança principal é na altura (frequência)."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "Podemos ouvir uma conversa atrás de uma esquina, mas não podemos ver as pessoas. A explicação correta é:",
+   "h": "Compare os comprimentos de onda do som e da luz.",
+   "e": "Difração é mais evidente quando o comprimento de onda é da ordem do obstáculo. Som (metros) difrata muito; luz (nanômetros) difrata pouco. Por isso só o som contorna.",
+   "n": 3,
+   "fonte": {
+    "site": "PhET",
+    "url": "https://phet.colorado.edu/pt_BR/simulations/wave-interference",
+    "titulo": "Interferência de Onda",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: difracao (questão do app de origem, t5-q18)",
+    "verificar": [
+     "interferência",
+     "ondas"
+    ]
+   },
+   "origem": "t5-q18",
+   "o": [
+    "A luz não sofre difração, o som sim",
+    "A luz sofre menos difração porque seu comprimento de onda é muito menor",
+    "O som se propaga mais rápido",
+    "A luz é refletida e o som não"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A luz também sofre difração, mas bem menos.",
+    "2": "A velocidade não explica contornar a esquina; e a luz é mais rápida.",
+    "3": "Os dois sofrem reflexão."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "Uma sala com paredes muito reflexivas (auditórios antigos) precisa de tratamento acústico porque:",
+   "h": "Muitas reflexões se misturam com o som original.",
+   "e": "Reverberação excessiva faz o som 'embolar' — sílabas se sobrepõem. Tratamento com materiais absorventes (cortinas, espumas) controla isso.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: fenomenos gerais (questão do app de origem, t5-q19)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q19",
+   "o": [
+    "Reflexões múltiplas prejudicam a clareza do som",
+    "A ressonância pode quebrar as paredes",
+    "O som não se propaga sem tratamento",
+    "O eco é necessário para a música"
+   ],
+   "a": 0,
+   "x": {
+    "1": "Os níveis de som de um auditório não quebram paredes.",
+    "2": "O som se propaga normalmente no ar.",
+    "3": "O eco atrapalha a música, não ajuda."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "A distância mínima de 17 metros para ouvir eco vem do fato de que o ouvido precisa de cerca de:",
+   "h": "O ouvido precisa de um intervalo para separar dois sons.",
+   "e": "0,1 s é o tempo mínimo que o cérebro precisa para separar dois sons. Em 0,1 s o som vai e volta 34 m (17 m ida + 17 m volta).",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: reflexao (questão do app de origem, t5-q21)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q21",
+   "o": [
+    "0,01 s entre os sons",
+    "0,1 s entre os sons",
+    "1 s entre os sons",
+    "10 s entre os sons"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Com 0,01 s, o obstáculo bastaria a 1,7 m.",
+    "2": "Com 1 s, seriam precisos 170 m.",
+    "3": "Com 10 s, seriam precisos 1.700 m."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "fn",
+   "q": "A caixa de um violão serve para:",
+   "h": "Sem a caixa, a corda sozinha soa fraquinha.",
+   "e": "A caixa tem uma frequência de ressonância que amplifica o som das cordas. Sem ela, o som seria muito fraco (só as cordas vibrando diretamente no ar).",
+   "n": 2,
+   "fonte": {
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+    "titulo": "16.6 Standing Waves and Resonance",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: ressonancia (questão do app de origem, t5-q22)",
+    "verificar": [
+     "resonance",
+     "standing wave"
+    ]
+   },
+   "origem": "t5-q22",
+   "o": [
+    "Deixar o violão mais pesado",
+    "Amplificar o som por ressonância com as cordas",
+    "Refletir a luz",
+    "Evitar o eco"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O peso não melhora o som.",
+    "2": "O violão não trabalha com luz.",
+    "3": "A caixa não serve para evitar eco."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "ec",
+   "q": "Uma pessoa grita em um vale e ouve o eco 1,5 s depois. Sabendo que o som viaja a 340 m/s, qual a distância até a montanha que refletiu o som?",
+   "h": "O som vai e volta: 2d = v · Δt.",
+   "e": "d_ida_volta = 340 × 1,5 = 510 m. Distância = 510/2 = 255 m.",
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicios-sobre-eco-e-reverberacao-questoes-resolvidas/",
+    "titulo": "Exercícios sobre eco e reverberação",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: reflexao (questão do app de origem, t5-q24)",
+    "verificar": [
+     "eco",
+     "reverberação"
+    ]
+   },
+   "origem": "t5-q24",
+   "o": [
+    "255 m",
+    "510 m",
+    "680 m",
+    "1.020 m"
+   ],
+   "a": 0,
+   "x": {
+    "1": "Esqueceu de dividir por 2 (ida e volta).",
+    "2": "Usou 2 s em vez de 1,5 s.",
+    "3": "Multiplicou por 2 em vez de dividir."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Uma conversa normal fica em torno de:",
+   "h": "Mais que um sussurro, bem menos que um show.",
+   "e": "Conversa normal: ~60 dB. Sussurro: ~30 dB. Trânsito intenso: ~85 dB. Show: ~110-120 dB.",
+   "n": 1,
+   "fonte": {
+    "site": "HyperPhysics",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/Sound/db.html",
+    "titulo": "Decibel Level Comparison Chart",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: decibel (questão do app de origem, t6-q02)",
+    "verificar": [
+     "decibel",
+     "intensity"
+    ]
+   },
+   "origem": "t6-q02",
+   "o": [
+    "10 dB",
+    "30 dB",
+    "60 dB",
+    "120 dB"
+   ],
+   "a": 2,
+   "x": {
+    "0": "10 dB é quase silêncio, como a respiração.",
+    "1": "30 dB é um sussurro.",
+    "3": "120 dB é um show muito alto, perto do limiar de dor."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Sons acima de qual nível, por períodos longos, podem causar danos ao ouvido?",
+   "h": "É o nível de uma rua de trânsito pesado.",
+   "e": "~85 dB por 8 horas já é risco. As normas de segurança do trabalho (no Brasil, a NR-15) usam esse valor como limite diário de exposição. Para lazer, ficar abaixo de 80 dB é mais seguro.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: saude (questão do app de origem, t6-q03)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q03",
+   "o": [
+    "20 dB",
+    "45 dB",
+    "85 dB",
+    "200 dB"
+   ],
+   "a": 2,
+   "x": {
+    "0": "20 dB é muito baixo, sem risco.",
+    "1": "45 dB é um ambiente tranquilo.",
+    "3": "Bem antes de 200 dB o ouvido já se danifica."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Após um show muito alto, sentir zumbido nos ouvidos:",
+   "h": "O zumbido é um aviso do corpo.",
+   "e": "Zumbido após exposição a som alto é sinal de sobrecarga das células ciliadas. Repetido várias vezes, pode levar a perda permanente.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: saude (questão do app de origem, t6-q04)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q04",
+   "o": [
+    "É sinal de ouvido forte, é bom",
+    "É sinal de alerta — pode indicar dano às células auditivas",
+    "É normal e passa em segundos sem consequências",
+    "Significa que o som foi bem escolhido"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O zumbido indica agressão, não força.",
+    "2": "Pode durar e, com repetição, virar dano permanente.",
+    "3": "O zumbido mostra que o volume passou do limite."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Qual destes NÃO é uma fonte típica de poluição sonora urbana?",
+   "h": "Qual delas é um som natural e suave?",
+   "e": "Canto de pássaros é som natural, geralmente abaixo de 60 dB — não é poluição sonora. As outras fontes são fontes crônicas de ruído urbano.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: poluicao (questão do app de origem, t6-q05)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q05",
+   "o": [
+    "Trânsito",
+    "Obras",
+    "Show ao ar livre",
+    "Canto dos pássaros ao amanhecer"
+   ],
+   "a": 3,
+   "x": {
+    "0": "O trânsito é a principal fonte de ruído nas cidades.",
+    "1": "Obras produzem ruído intenso.",
+    "2": "Shows ao ar livre podem passar de 100 dB."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Verdadeiro ou falso: na escala de decibéis, aumentar 10 dB significa que o som ficou 10 vezes mais intenso.",
+   "h": "A escala de decibéis não é linear.",
+   "e": "VERDADEIRO. A escala é logarítmica: +10 dB = 10× mais intensidade. Por isso 100 dB é 100× mais intenso que 80 dB.",
+   "n": 1,
+   "fonte": {
+    "site": "HyperPhysics",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/Sound/db.html",
+    "titulo": "Decibel Level Comparison Chart",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: decibel (questão do app de origem, t6-q07)",
+    "verificar": [
+     "decibel",
+     "intensity"
+    ]
+   },
+   "origem": "t6-q07",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "v": 1,
+   "x": {
+    "1": "É verdadeiro: cada +10 dB multiplica a intensidade por 10."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Verdadeiro ou falso: as células ciliadas do ouvido se regeneram depois de um dano.",
+   "h": "Pense no que é 'perda auditiva permanente'.",
+   "e": "FALSO. Células ciliadas da cóclea são células que NÃO se regeneram em mamíferos. Perda auditiva por ruído é permanente — daí a importância da prevenção.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: saude (questão do app de origem, t6-q08)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q08",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 1,
+   "v": 1,
+   "x": {
+    "0": "No ser humano, as células ciliadas danificadas não voltam."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "A poluição sonora pode causar, além de problemas auditivos:",
+   "h": "O ruído afeta o corpo todo, não só o ouvido.",
+   "e": "OMS reconhece o ruído urbano como fator de estresse crônico, distúrbios do sono e hipertensão. Crianças em escolas barulhentas aprendem pior.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: poluicao (questão do app de origem, t6-q09)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q09",
+   "o": [
+    "Melhora da concentração",
+    "Estresse, insônia e aumento da pressão arterial",
+    "Aumento da visão",
+    "Melhora do sono"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O ruído atrapalha a concentração.",
+    "2": "O ruído não melhora a visão.",
+    "3": "O ruído piora o sono."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Se a pessoa ao seu lado consegue ouvir a música do seu fone, isso indica que:",
+   "h": "O som está escapando do fone.",
+   "e": "Regra prática: se vaza som, o volume está alto. Fones fechados (over-ear) vazam menos, mas isso não significa que você possa usar em volume alto.",
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: fones (questão do app de origem, t6-q10)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q10",
+   "o": [
+    "O fone é de boa qualidade",
+    "O volume está alto demais",
+    "O fone está com defeito",
+    "O ambiente é silencioso demais"
+   ],
+   "a": 1,
+   "x": {
+    "0": "Qualidade não tem a ver com vazar som para fora.",
+    "2": "Mesmo sem defeito, volume alto vaza.",
+    "3": "O problema é o volume do fone, não o ambiente."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Após um show, é comum sentir o 'ouvido tampado' temporariamente. Isso acontece por:",
+   "h": "É um cansaço temporário das células do ouvido.",
+   "e": "É fadiga temporária. Geralmente recupera em 24-72h. Mas exposições repetidas podem acumular dano e virar perda permanente.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: saude (questão do app de origem, t6-q12)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q12",
+   "o": [
+    "Entrada de cera no ouvido",
+    "Fadiga das células ciliadas, que se recuperam em alguns dias",
+    "Perda permanente de audição",
+    "Umidade no canal auditivo"
+   ],
+   "a": 1,
+   "x": {
+    "0": "A cera não entra por causa do som alto.",
+    "2": "A sensação costuma passar; mas repetir pode virar perda permanente.",
+    "3": "Umidade não é causada pelo som."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Fones com cancelamento de ruído ajudam a proteger o ouvido porque:",
+   "h": "Com menos ruído em volta, você aumenta menos o volume.",
+   "e": "O cancelamento reduz o ruído externo, então você não precisa aumentar o volume do fone para ouvir por cima do barulho. Menos volume = menos risco.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: fones (questão do app de origem, t6-q13)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q13",
+   "o": [
+    "Bloqueiam fisicamente o som",
+    "Permitem ouvir em volume mais baixo, sem perder detalhes",
+    "Emitem ultrassom protetor",
+    "Aumentam a frequência dos sons"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O cancelamento é ativo: usa interferência, não só bloqueio.",
+    "2": "Não há ultrassom protetor.",
+    "3": "O fone não muda a frequência dos sons."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Um som de 90 dB é quantas vezes mais intenso que um de 60 dB?",
+   "h": "Cada +10 dB multiplica a intensidade por 10.",
+   "e": "Diferença de 30 dB = 3 incrementos de 10 dB. Cada +10 dB multiplica por 10. Então 10 × 10 × 10 = 1.000 vezes. Escala logarítmica é surpreendente.",
+   "n": 2,
+   "fonte": {
+    "site": "HyperPhysics",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/Sound/db.html",
+    "titulo": "Decibel Level Comparison Chart",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: decibel (questão do app de origem, t6-q14)",
+    "verificar": [
+     "decibel",
+     "intensity"
+    ]
+   },
+   "origem": "t6-q14",
+   "o": [
+    "1,5 vezes",
+    "30 vezes",
+    "100 vezes",
+    "1.000 vezes"
+   ],
+   "a": 3,
+   "x": {
+    "0": "Dividiu 90 por 60; a escala não é linear.",
+    "1": "Subtraiu os níveis (90 − 60); 30 dB são 3 passos de ×10.",
+    "2": "Contou só dois passos de 10 dB; são três."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Crianças em salas de aula barulhentas tendem a:",
+   "h": "Pense em estudar com barulho em volta.",
+   "e": "OMS aponta que ruído em salas de aula prejudica concentração e compreensão — especialmente para quem tem perda auditiva leve. Ambientes silenciosos melhoram o aprendizado.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: saude (questão do app de origem, t6-q15)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q15",
+   "o": [
+    "Aprender mais rápido",
+    "Ter mais dificuldade de concentração e aprendizagem",
+    "Desenvolver melhor a audição",
+    "Não ser afetadas"
+   ],
+   "a": 1,
+   "x": {
+    "0": "O ruído atrapalha a aprendizagem.",
+    "2": "O ruído pode prejudicar a audição, não desenvolvê-la.",
+    "3": "Os estudos mostram efeitos na concentração."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Na escala de decibéis, o som de 100 dB é quantas vezes mais intenso que o de 80 dB?",
+   "h": "20 dB = dois passos de ×10.",
+   "e": "Diferença de 20 dB = 2 incrementos de 10 dB. Cada +10 = ×10. Então 10 × 10 = 100 vezes. Não é soma simples — é exponencial.",
+   "n": 3,
+   "fonte": {
+    "site": "HyperPhysics",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/Sound/db.html",
+    "titulo": "Decibel Level Comparison Chart",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: decibel (questão do app de origem, t6-q16)",
+    "verificar": [
+     "decibel",
+     "intensity"
+    ]
+   },
+   "origem": "t6-q16",
+   "o": [
+    "1,25 vezes",
+    "20 vezes",
+    "100 vezes",
+    "200 vezes"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Dividiu 100 por 80; a escala não é linear.",
+    "1": "Usou a diferença (20) como se fosse o fator.",
+    "3": "Dobrou 100 em vez de fazer 10 · 10."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Uma pessoa usa fones a 100 dB por 15 minutos todos os dias. Qual das afirmativas é mais correta?",
+   "h": "O dano auditivo se acumula ao longo dos dias.",
+   "e": "O dano auditivo depende de intensidade × tempo de exposição. Mesmo 15 min/dia em 100 dB, repetidos por meses, aumentam muito o risco de perda permanente.",
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: saude (questão do app de origem, t6-q17)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q17",
+   "o": [
+    "É seguro, porque só 15 min",
+    "É seguro, porque 100 dB só é perigoso acima de 1 hora",
+    "Apresenta risco — exposições repetidas a volumes altos acumulam dano",
+    "Não há risco porque o corpo se acostuma"
+   ],
+   "a": 2,
+   "x": {
+    "0": "A 100 dB, poucos minutos por dia já trazem risco.",
+    "1": "A 100 dB o tempo seguro é de minutos, não de horas.",
+    "3": "O ouvido não se acostuma: as células se perdem."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  },
+  {
+   "t": "db",
+   "q": "Uma prefeitura quer reduzir a poluição sonora de um bairro residencial. Qual medida é MAIS eficaz?",
+   "h": "Qual medida age sobre as fontes de ruído?",
+   "e": "Redução de poluição sonora urbana exige regulação e fiscalização efetivas. Árvores têm efeito muito limitado. Ações isoladas não resolvem a fonte.",
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/exercicio-sobre-acustica/",
+    "titulo": "Exercício sobre acústica",
+    "conferido_em": "2026-11-07",
+    "base": "conceito: poluicao (questão do app de origem, t6-q18)",
+    "verificar": [
+     "acústica",
+     "intensidade"
+    ]
+   },
+   "origem": "t6-q18",
+   "o": [
+    "Aumentar o número de bares na área",
+    "Plantar árvores isoladas",
+    "Criar leis de limite de ruído para obras e trânsito, com fiscalização",
+    "Incentivar fones de ouvido entre os moradores"
+   ],
+   "a": 2,
+   "x": {
+    "0": "Mais bares tendem a aumentar o ruído.",
+    "1": "Árvores isoladas ajudam pouco.",
+    "3": "Fones não reduzem o ruído do bairro e podem prejudicar a audição."
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito importado; animação fica para depois"
+   }
+  }
+ ]
+}
