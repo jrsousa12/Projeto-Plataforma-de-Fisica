@@ -92,6 +92,14 @@ import importar_leitura as IL
 _h = IL.trilha_html(2, {"titulo": "A <b>", "secoes": [{"titulo": "S", "texto": ["x < y"]}], "perguntasCompreensao": [{"pergunta": "P?", "alternativas": ["n", "s"], "correta": 1}]})
 ck("leitura: escapa HTML, numera e mostra a resposta certa", "A &lt;b&gt;" in _h and "x &lt; y" in _h and "2. " in _h and "<b>s.</b>" in _h)
 
+import importar_tipos as TP
+_o, _a, _x = TP.associacao({"colunaA": ["A", "B", "C"], "colunaB": ["1", "2", "3"], "correta": [0, 1, 2]})
+ck("tipos: associação vira 4 opções diferentes, certa = 0", len(set(_o)) == 4 and _a == 0 and _o[0] == "A → 1;\nB → 2;\nC → 3" and len(_x) == 3)
+_o, _a, _x = TP.ordenacao({"correta": ["Ar", "Água", "Aço"]})
+ck("tipos: ordenação vira 4 opções (inclui a invertida)", len(set(_o)) == 4 and "Aço → Água → Ar" in _o and len(_x) == 3)
+ck("tipos: enunciado ganha a pergunta", TP.enunciado({"tipo": "ordenacao", "enunciado": "Ordene:"}) == "Ordene. Qual é a ordem correta?")
+ck("leitura: 'Para escrever' com critérios", "<li>c1</li>" in IL.escrever_html([{"enunciado": "E", "criterios": ["c1"]}]))
+
 # comandos: verificar (sem gravar relatório) e auditar --estrito
 arqs = sorted(glob.glob("novas/*.json"))
 with contextlib.redirect_stdout(io.StringIO()): R, _ = novas.verificar(arqs[:1], salvar=False)

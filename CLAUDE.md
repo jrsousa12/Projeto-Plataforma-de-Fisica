@@ -19,7 +19,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.
     4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); lembrar o dono a partir de 20/11/2026, ao mostrar o projeto; plano aprovado antes de codar.
     5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4.
-    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 (questões MC e V/F) e 2 (textos para ler)~~ (10/12/2026); próximas etapas 3 a 5 em `NOTAS.md`, cada uma com o "sim" do dono.
+    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 (questões MC e V/F), 2 (textos para ler) e 3 (tipos novos como múltipla escolha)~~ (10/12/2026); próximas etapas 4 e 5 em `NOTAS.md`, cada uma com o "sim" do dono.
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/CLAUDE.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
@@ -110,7 +110,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Moldes e kit**: `figuras-anim-kit.js` + moldes (`build/CLAUDE.md`); nunca recopiar peças.
 - **Catálogo**: `build/CENAS.md` (gerado por `build/catalogo_cenas.js`): achar cena sem abrir `figuras-animq-*.js`.
 - **Questão única**: `build/questao.py` (mostrar, buscar e alterar uma questão sem abrir o banco).
-- **Importar de outro app** (formato trilhas): questões `build/importar_app.py` + `build/importar_app_dados.json`; textos `build/importar_leitura.py` (gera `leitura-<quiz>.js`, bloco "Textos para ler"; não editar à mão).
+- **Importar de outro app** (formato trilhas): questões `build/importar_app.py` + `build/importar_app_dados.json` (tipos especiais viram múltipla escolha em `build/importar_tipos.py`; pula o já importado); textos `build/importar_leitura.py` (gera `leitura-<quiz>.js`, bloco "Textos para ler"; não editar à mão).
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
 - **Correção em lote**: `build/eqaudit.js`, `build/eqcheck.js`, `build/corrigir_eq.py` (frações).
 - **Gerados**: `build/versao.py` (`sw.js`) e `build/gerar_readme.py` (README); não editar à mão.

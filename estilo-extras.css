@@ -209,3 +209,4 @@ body:has(#quiz:not(.hidden)) .topbar{position:static;box-shadow:none}
 .ancap li.on{border-color:var(--acc);color:var(--ink);font-weight:700;background:var(--bg)}
 .anim{overflow:hidden}
 #ler .rs>b.rt{margin-top:12px}#ler .rs>b.rt:first-of-type{margin-top:6px}
+#opts .opt span:last-child{white-space:pre-line}

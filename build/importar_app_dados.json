@@ -37,7 +37,10 @@
   "difracao": "fn",
   "interferencia": "fn",
   "refracao": "fn",
-  "ressonancia": "fn"
+  "ressonancia": "fn",
+  "classificacao-geral": "on",
+  "grandezas-gerais": "on",
+  "eco": "ec"
  },
  "area_id": {
   "t4-q12": "cv",
@@ -45,7 +48,9 @@
   "t4-q07": "db",
   "t3-q02": "on",
   "t3-q07": "on",
-  "t3-q17": "on"
+  "t3-q17": "on",
+  "t5-q11": "fn",
+  "t5-q23": "ec"
  },
  "fonte": {
   "on": "https://phet.colorado.edu/pt_BR/simulations/waves-intro",
@@ -72,7 +77,8 @@
   "saude": "db_saude",
   "poluicao": "db_saude",
   "fones": "db_saude",
-  "ressonancia": "fn_res"
+  "ressonancia": "fn_res",
+  "classificacao-geral": "on_som"
  },
  "pular": {
   "t1-q11": "repete o001",
@@ -85,7 +91,11 @@
   "t6-q01": "repete t4-q07",
   "t4-q21": "repete t6-q02",
   "t6-q06": "'regra 80/90' sem fonte conferida",
-  "t3-q05": "repete o007"
+  "t3-q05": "repete o007",
+  "t2-q11": "repete t1-q21",
+  "t3-q11": "repete t1-q24",
+  "t2-q17": "ordem óbvia (1, 10, 100, 1000 Hz)",
+  "t2-q12": "quase igual a o087 (só mudam os números)"
  },
  "extras": {
   "t1-q01": {
@@ -848,6 +858,174 @@
     "0": "Mais bares tendem a aumentar o ruído.",
     "1": "Árvores isoladas ajudam pouco.",
     "3": "Fones não reduzem o ruído do bairro e podem prejudicar a audição."
+   }
+  },
+  "t1-q19": {
+   "h": "Pense: precisa de meio? Vibra em que direção?"
+  },
+  "t1-q20": {
+   "h": "Duas características falam do meio; duas, da direção da vibração."
+  },
+  "t2-q14": {
+   "h": "Uma é distância, outra é altura, outra conta oscilações, outra é tempo."
+  },
+  "t3-q13": {
+   "h": "Quanto mais 'junto' o material, mais rápido o som."
+  },
+  "t4-q11": {
+   "h": "Grave ou agudo, forte ou fraco, a 'cor' do som e quanto tempo dura."
+  },
+  "t5-q11": {
+   "h": "Voltar, mudar de meio, contornar, somar."
+  },
+  "t6-q11": {
+   "h": "Cada 10 dB a mais é um som dez vezes mais intenso."
+  },
+  "t1-q24": {
+   "h": "Sólidos > líquidos > gases."
+  },
+  "t4-q20": {
+   "h": "Grave = frequência baixa."
+  },
+  "t5-q23": {
+   "h": "Primeiro o som nasce; depois viaja; depois bate nas paredes e volta."
+  },
+  "t1-q21": {
+   "h": "v = λ · f, com v fixa.",
+   "x": {
+    "0": "Se λ dobrasse junto com f, a velocidade ficaria 4 vezes maior.",
+    "2": "Com v fixa, mudar f obriga λ a mudar.",
+    "3": "λ é uma distância e v é uma velocidade; não dá para comparar."
+   }
+  },
+  "t1-q27": {
+   "h": "Primeiro f = 1 / T; depois λ = v / f.",
+   "x": {
+    "1": "Usou T = 0,1 s em vez de 0,01 s.",
+    "2": "Usou a velocidade como se fosse o comprimento de onda.",
+    "3": "Errou a vírgula: 340 · 0,01 = 3,4."
+   }
+  },
+  "t2-q12": {
+   "h": "λ = v · T (ou f = 1 / T e λ = v / f).",
+   "x": {
+    "1": "Confira: f = 1 / 0,02 = 50 Hz e 300 / 50 = 6 m.",
+    "2": "Errou a vírgula: 300 · 0,02 = 6.",
+    "3": "Dividiu a velocidade por 2 em vez de multiplicar por 0,02."
+   }
+  },
+  "t5-q12": {
+   "h": "O som vai e volta: 2d = v · Δt.",
+   "x": {
+    "0": "Dividiu por 4 em vez de 2.",
+    "2": "Esqueceu de dividir por 2 (ida e volta).",
+    "3": "Usou só a velocidade, sem o tempo."
+   }
+  },
+  "t5-q16": {
+   "h": "Ida e volta: 2d = v · Δt.",
+   "x": {
+    "1": "Esqueceu de dividir por 2 (ida e volta).",
+    "2": "Dividiu 1.500 por 2 sem usar o tempo.",
+    "3": "Multiplicou por 2 em vez de dividir."
+   }
+  },
+  "t1-q26": {
+   "h": "Qual dos dois sinais é mais rápido: luz ou som?",
+   "o": [
+    "Diz que o som é mais rápido; é a luz que é muito mais rápida",
+    "Diz que o trovão vem depois; na verdade os dois chegam juntos",
+    "Diz que o relâmpago vem antes; o trovão é produzido primeiro",
+    "Não há erro: o som é mesmo mais rápido que a luz"
+   ],
+   "x": {
+    "1": "O trovão chega depois mesmo; o erro está no motivo.",
+    "2": "Relâmpago e trovão nascem juntos, na mesma descarga.",
+    "3": "A luz é cerca de 880 mil vezes mais rápida que o som."
+   }
+  },
+  "t2-q18": {
+   "h": "Isole λ em v = λ · f.",
+   "o": [
+    "Multiplicou v por f; o certo é dividir: λ = v / f = 2 m",
+    "Usou 340 m/s; no ar a velocidade certa seria 170 m/s",
+    "Dividiu na ordem errada; o certo seria λ = f / v = 0,5 m",
+    "Não há erro: λ = v · f = 57.800 m está certo"
+   ],
+   "x": {
+    "1": "340 m/s é a velocidade do som no ar; 170 é a frequência.",
+    "2": "f / v não dá metros; o certo é v / f.",
+    "3": "λ = v · f daria uma unidade errada (m/s · Hz)."
+   }
+  },
+  "t3-q19": {
+   "h": "Pense na ola do estádio.",
+   "o": [
+    "As moléculas só vibram no lugar; o que viaja é a energia",
+    "As moléculas viajam, mas só até a metade do caminho",
+    "Quem viaja é o ar quente que sai da boca, e não as moléculas",
+    "Não há erro: as moléculas de ar vão da boca até o ouvido"
+   ],
+   "x": {
+    "1": "As moléculas não viajam nem um pouco; só oscilam.",
+    "2": "O som não é ar quente viajando; é vibração passando adiante.",
+    "3": "Se o ar viajasse, falar faria vento no ouvido de quem escuta."
+   }
+  },
+  "t4-q16": {
+   "h": "Qual qualidade do som é a 'impressão digital' da voz?",
+   "o": [
+    "Reconhecemos a voz pelo timbre, e não pelo volume",
+    "Reconhecemos a voz pela duração de cada palavra",
+    "Reconhecemos a voz pela velocidade com que o som chega",
+    "Não há erro: o volume é o que identifica cada pessoa"
+   ],
+   "x": {
+    "1": "A duração muda o tempo todo; o que identifica é o timbre.",
+    "2": "Todas as vozes chegam com a mesma velocidade no ar.",
+    "3": "Mesmo baixinho, ainda reconhecemos a pessoa: é o timbre."
+   }
+  },
+  "t4-q24": {
+   "h": "Em Física, 'alto' quer dizer agudo; no dia a dia, quer dizer forte.",
+   "o": [
+    "'Alto' (volume) é intensidade; agudo depende da frequência",
+    "Som forte costuma ser grave, e não agudo",
+    "'Alto' e 'agudo' querem dizer a mesma coisa em Física",
+    "Não há erro: quanto mais forte o som, mais agudo ele é"
+   ],
+   "x": {
+    "1": "A intensidade não decide se o som é grave ou agudo.",
+    "2": "Em Física, alto é agudo; mas o colega usou 'alto' no sentido de volume.",
+    "3": "Volume e altura são independentes."
+   }
+  },
+  "t5-q20": {
+   "h": "O que acontece quando um pico encontra um vale?",
+   "o": [
+    "Depende da fase: pico com vale enfraquece ou cancela o som",
+    "Ao se encontrar, as ondas se desviam e não se somam",
+    "Ao se encontrar, as ondas ficam mais fracas em todos os casos",
+    "Não há erro: duas ondas que se encontram ficam mais fortes"
+   ],
+   "x": {
+    "1": "As ondas se somam ao se encontrar (interferência).",
+    "2": "Pico com pico fica mais forte (construtiva).",
+    "3": "Pico com vale enfraquece ou cancela (destrutiva)."
+   }
+  },
+  "t6-q19": {
+   "h": "O dano auditivo sempre avisa?",
+   "o": [
+    "Pode haver dano sem zumbido, e o dano se acumula",
+    "O zumbido é que causa o dano, e não o som alto",
+    "O dano só existe se o zumbido durar mais de um dia",
+    "Não há erro: sem zumbido, o ouvido está intacto"
+   ],
+   "x": {
+    "1": "O dano vem do som intenso; o zumbido é só um sinal.",
+    "2": "Mesmo sem zumbido longo, células ciliadas podem ter sido perdidas.",
+    "3": "A ausência de zumbido não garante que não houve dano."
    }
   }
  }
