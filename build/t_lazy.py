@@ -9,5 +9,12 @@ with sync_playwright() as p:
         pg.goto(B+'index.html'+('?q='+q if q else ''));pg.wait_for_timeout(900)
         arq=sorted(x for x in reqs if x.startswith(('perguntas','quiz-','figuras')))
         n=pg.evaluate("(window.BANKS&&Object.keys(BANKS).map(k=>k+':'+BANKS[k].length).join(','))||'-'")
-        print(q or 'landing','-> carregou:',arq,'| bancos:',n,'| tela de quiz:',pg.locator('#home:not(.hidden)').count())
+        home=pg.locator('#home:not(.hidden)').count()
+        print(q or 'landing','-> carregou:',arq,'| bancos:',n,'| tela de quiz:',home)
+        if q:
+            assert f'perguntas-{q}.js' in arq and f'quiz-{q}.js' in arq, f'{q}: não carregou arquivos próprios: {arq}'
+            assert home==1, f'{q}: #home não ficou visível'
+        else:
+            assert not [x for x in arq if x.startswith(('perguntas-','quiz-'))], f'landing carregou bancos antes da hora: {arq}'
     print('erros',errs);b.close()
+    assert not errs, f'errs={errs}'

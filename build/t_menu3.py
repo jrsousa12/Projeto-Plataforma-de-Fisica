@@ -48,3 +48,5 @@ with sync_playwright() as p:
     ck(pg.locator('#histbody .gr svg').count()>=2,'gráficos '+str(pg.locator('#histbody .gr svg').count()))
     pg.screenshot(path='/tmp/m5.png',full_page=True)
     print('erros',errs,'falhas',bad)
+    b.close()
+    assert not errs and not bad, f'erros={errs} falhas={bad}'

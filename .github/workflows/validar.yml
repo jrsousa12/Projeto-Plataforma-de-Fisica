@@ -9,9 +9,11 @@ jobs:
         with:
           node-version: 20
       - name: Sintaxe dos arquivos JavaScript
-        run: for f in *.js; do node --check "$f" || exit 1; done
+        run: for f in *.js build/*.js; do node --check "$f" || exit 1; done
       - name: Validar bancos de perguntas
         run: node validar-banco.js
+      - name: Conferir Service Worker e manifesto
+        run: python3 build/t_sw.py
       - name: GEMINI.md em dia com o CLAUDE.md
         run: python3 build/gerar_gemini.py --verificar
       - name: Conferir a tabela de arquivos do README

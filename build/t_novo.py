@@ -11,7 +11,7 @@ with sync_playwright() as p:
     reqs=[]
     ctx,pg=novo();pg.on('request',lambda r:reqs.append(r.url))
     pg.goto(B+'index.html?q=eletro');pg.wait_for_timeout(600)
-    html=pg.content();print('sem sala ao vivo:','Sala ao vivo' not in html and 'salalink' not in html)
+    html=pg.content();sem_sala=('Sala ao vivo' not in html and 'salalink' not in html);print('sem sala ao vivo:',sem_sala);assert sem_sala
     # rodada errando de propósito
     pg.fill('#nick','Ana');pg.click('#go');pg.wait_for_timeout(200)
     for k in range(10):
@@ -22,12 +22,13 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     pg.evaluate("document.getElementById('homebtn').click()");pg.wait_for_timeout(200)
     pg.click('#bnav [data-v=book]');pg.wait_for_timeout(300)
-    n=pg.locator('#bookbody .rv').count();print('erros no caderno:',n)
-    pg.click('#btrain');pg.wait_for_timeout(300);print('treino dos erros iniciou:',pg.locator('#quiz:not(.hidden)').count())
+    n=pg.locator('#bookbody .rv').count();print('erros no caderno:',n);assert n>0
+    pg.click('#btrain');pg.wait_for_timeout(300);tr_ok=pg.locator('#quiz:not(.hidden)').count();print('treino dos erros iniciou:',tr_ok);assert tr_ok==1
     pg.goto('about:blank');pg.goto(B+'index.html?q=eletro');pg.evaluate("(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(!/sess$/.test(k))o.call(this,k,v)};Object.keys(localStorage).filter(k=>/sess$/.test(k)).forEach(k=>localStorage.removeItem(k))})()");pg.goto(B+'index.html?q=eletro');pg.wait_for_timeout(500)
     pg.click('#bnav [data-v=hist]');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
     pg.wait_for_timeout(300);t=pg.inner_text('#perfilbox') if pg.locator('#perfilbox').count() else '';print('perfil sem nuvem:','nuvem' not in t.lower(), '| tem treino adaptativo:','adaptativo' in t.lower())
-    ext=[u for u in reqs if not u.startswith(B) and not u.startswith('data:')];print('requisições externas:',ext)
+    assert 'nuvem' not in t.lower() and 'adaptativo' in t.lower()
+    ext=[u for u in reqs if not u.startswith(B) and not u.startswith('data:')];print('requisições externas:',ext);assert not ext, f'ext={ext}'
     # editor -> arquivo para alunos
     ctx2,ed=novo();ed.goto(B+'editor.html');ed.wait_for_timeout(500)
     ed.click('#enova');ed.select_option('#ft','el') if ed.locator('#ft option[value=el]').count() else None
@@ -40,5 +41,7 @@ with sync_playwright() as p:
     ctx3,al=novo()
     al.route('**/banco-proprio.js',lambda r:r.fulfill(body=txt,content_type='application/javascript'))
     al.goto(B+'index.html?q=eletro');al.wait_for_timeout(600)
-    print('aluno vê pergunta publicada:',al.evaluate("BANKS.eletro.some(d=>d.q==='Pergunta nova do professor?')"))
+    pub_ok=al.evaluate("BANKS.eletro.some(d=>d.q==='Pergunta nova do professor?')")
+    print('aluno vê pergunta publicada:',pub_ok)
     print('erros',errs);b.close()
+    assert pub_ok and not errs, f'pub_ok={pub_ok} errs={errs}'

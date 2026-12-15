@@ -17,9 +17,10 @@ REGRAS = [
     (r'^figuras', ['t_anim.py', 't_figs2.py']),
     (r'^(eq\.js|app-subscritos\.js)', ['t_eq.py']),
     (r'^(nuvem\.js|firebase-config\.js)', ['t_nuvem.py']),
-    (r'^editor\.', ['t_cod.py', 't_novo.py']),
+    (r'^editor\.', ['t_cod.py', 't_novo.py', 't_editor.py']),
+    (r'^fx\.js$', ['t_fx.py']),
     (r'^fontes\.js', ['t_fonte.py']),
-    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py']),
+    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py']),
 ]
 
 

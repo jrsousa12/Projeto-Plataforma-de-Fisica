@@ -17,11 +17,15 @@ with sync_playwright() as p:
             else: pg.locator('#opts .opt').nth(0).click()
             pg.wait_for_timeout(50)
             if pg.locator('#next:not(.hidden)').count(): pg.locator('#next').click(); pg.wait_for_timeout(70)
-        print(mode,'fim',pg.locator('#end:not(.hidden)').count(),pg.locator('#final').inner_text())
+        fim=pg.locator('#end:not(.hidden)').count()
+        print(mode,'fim',fim,pg.locator('#final').inner_text())
+        assert fim==1, f'termo {mode}: não chegou ao fim'
     # numéricas: todas as geradas funcionam (resposta certa aceita)
     pg.goto('about:blank'); pg.goto(B+'index.html?q=termo#debug'); pg.wait_for_timeout(400)
-    print('numéricas:',pg.evaluate("__qz('Q.filter(function(d){return d.g}).length')"))
+    ng=pg.evaluate("__qz('Q.filter(function(d){return d.g}).length')"); print('numéricas:',ng); assert ng>0
     print('erros antes figuras',errs)
     # figuras
     pg.evaluate('''()=>{var h="";["escalas","curva"].forEach(function(k){h+='<div class="fig" style="margin:6px"><svg viewBox="0 0 320 140">'+FIG[k].s+'</svg></div>'});document.body.innerHTML='<div style="max-width:420px;margin:0 auto">'+h+'</div>'}''')
+    assert pg.locator('.fig svg').count()==2
     pg.screenshot(path='/tmp/figs3.png'); print('erros',errs); b.close()
+    assert not errs, f'erros={errs}'
