@@ -23,9 +23,9 @@ for t in nomes:
         r=subprocess.run(['./run2.sh',t],capture_output=True,text=True,timeout=900);saida=r.stdout+r.stderr
     except subprocess.TimeoutExpired: saida='TIMEOUT'
     linhas=[l for l in saida.splitlines() if not any(i in l for i in ignorar)]
-    ruim=[l for l in linhas if 'Traceback' in l or 'TIMEOUT' in l or re.search(r'(err(o|s|ors)s?|falhas?):? ?\[[^\]]',l,re.I) or 'FALHOU:' in l or 'Error:' in l]
+    ruim=[l for l in linhas if 'Traceback' in l or 'TIMEOUT' in l or re.search(r'(err(o|s|ors)s?|falhas?):? ?\[[^\]]',l,re.I) or 'FALHOU:' in l or 'Error:' in l or 'AssertionError' in l]
     ok=(r.returncode==0) and not ruim;falhas+=0 if ok else 1
     print(('OK   ' if ok else 'FALHA'),t,'(%ds)'%(time.time()-t0))
-    for l in (ruim[:3] if ruim else ([] if ok else linhas[-3:])): print('    ',l[:200])
+    for l in (linhas[-4:] if not ok else []): print('    ',l[:200])
 print('\n%d teste(s) com falha.'%falhas if falhas else '\nTodos os testes passaram.')
 sys.exit(1 if falhas else 0)

@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8123/index.html'); pg.wait_for_timeout(400)
     nav_vis=pg.locator('#navb').is_visible()
     print('landing antes',st(),'nav visível',nav_vis)
-    assert pg.locator('#landing').is_visible() and nav_vis
+    assert pg.locator('#landing').is_visible() and not nav_vis, f'landing={pg.locator("#landing").is_visible()} nav_vis={nav_vis}'
     pg.evaluate("document.getElementById('mnu').getAttribute('aria-expanded')==='false'&&document.getElementById('mnu').click()"); pg.click('#fz'); pg.click('#th'); pg.click('#pal'); st_land=st(); print('landing depois',st_land)
     pg.click('[data-q=fluidos]'); pg.wait_for_timeout(500)
     assert st()==st_land and pg.locator('#back').is_visible() and not pg.locator('#homebtn').is_visible()

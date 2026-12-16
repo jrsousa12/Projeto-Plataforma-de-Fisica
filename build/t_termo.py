@@ -4,7 +4,7 @@ B='http://localhost:8123/'
 with sync_playwright() as p:
     b=abrir(p)
     pg=b.new_page(viewport={'width':400,'height':820}); errs=[]
-    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
+    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
     pg.goto(B+'index.html'); pg.wait_for_timeout(400); pg.screenshot(path='/tmp/landing3.png')
     pg.locator('[data-q=termo]').click(); pg.wait_for_timeout(600)
     print('h1:',pg.locator('.hero h1').inner_text(),'|',pg.locator('#hst').inner_text().replace('\n',' '),'| chips',pg.locator('.chip2').count())

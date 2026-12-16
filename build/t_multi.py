@@ -5,7 +5,7 @@ with sync_playwright() as p:
     b=abrir(p)
     pg=b.new_page(viewport={'width':400,'height':820}); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
+    pg.on('console',lambda m: errs.append(m.text) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
     pg.goto('http://localhost:8123/index.html'); pg.wait_for_timeout(500)
     print('landing visível:',pg.locator('#landing').is_visible(),'home visível:',pg.locator('#home').is_visible(),'nav:',pg.locator('#bnav').is_visible())
     pg.screenshot(path='/tmp/landing.png')

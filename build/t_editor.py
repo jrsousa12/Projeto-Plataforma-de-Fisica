@@ -41,6 +41,8 @@ with sync_playwright() as p:
     pg.fill("#fq", "Questão teste EDITADA?")
     pg.click("#fs")
     pg.wait_for_timeout(250)
+    pg.fill("#eb", "")
+    pg.wait_for_timeout(150)
     assert "Questão teste EDITADA?" in pg.inner_text("#v"), "edição não foi salva"
 
     # 5) Apagar questão própria

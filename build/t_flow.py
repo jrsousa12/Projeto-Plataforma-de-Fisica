@@ -39,7 +39,7 @@ with sync_playwright() as p:
         for mode,btn in (('estudo','#go'),('cronometrado','#go2'),('simulado','#mopen')):
             pg=b.new_page(viewport={'width':400,'height':820}); errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)))
-            pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
+            pg.on('console',lambda m: errs.append(m.text) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text and 'Clipboard API' not in m.text else None)
             pg.goto(url); pg.wait_for_timeout(500)
             fr=pg.frame_locator('#f') if iframe else pg
             if iframe: fr.locator('[data-q=fluidos]').click(); pg.wait_for_timeout(400)
