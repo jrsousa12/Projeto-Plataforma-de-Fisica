@@ -17,11 +17,12 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
   - Novo quiz: registrar em `quizzes.js` e rodar `node validar-banco.js`.
   - Melhorias planejadas (lista numerada): `build/IDEIAS.md`; o que vem depois de cada uma: `NOTAS.md` (Pendências).
   - **Próximas tarefas (fazer nesta ordem; ao concluir, riscar aqui e anotar em `NOTAS.md`):**
-    1. Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço.
-    2. Exportar questões para o Kahoot (`build/IDEIAS.md`); combinar os termos com o dono antes de começar.
-    3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.
-    4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); lembrar o dono a partir de 20/11/2026, ao mostrar o projeto; plano aprovado antes de codar.
-    5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4.
+    1. ~~Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
+       - **Tarefa para o Claude Code:** rodar `cd build && python3 testes.py t_fonte.py` (e `node validar-banco.js`) para confirmar a mudança das fontes em PT-BR (foi feita em ambiente sem terminal, então os testes não rodaram).
+    2. Exportar questões para o próprio app: formato JSON (modelo de dados) para o dono guardar em banco de dados no Brasil (`build/IDEIAS.md`); substitui a exportação para o Kahoot.
+    3. ~~Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.~~ (passou para ideias futuras em `build/IDEIAS.md`, a pedido do dono em 17/12/2026).
+    4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); criar o motor; plano aprovado antes de codar.
+    5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4; criar o motor.
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e, no Claude Code, rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/GEMINI.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
