@@ -1,0 +1,193 @@
+{
+ "quiz": "edin",
+ "areas": {
+  "cr": "Corrente elétrica",
+  "ro": "Resistência e 1ª lei de Ohm",
+  "sg": "2ª lei de Ohm e resistividade",
+  "rs": "Resistores em série",
+  "rp": "Resistores em paralelo",
+  "rm": "Associação mista",
+  "pe": "Potência elétrica",
+  "kw": "Energia elétrica e consumo",
+  "ej": "Efeito Joule",
+  "ge": "Geradores"
+ },
+ "questoes": [
+  {
+   "t": "cr",
+   "q": "Em um condutor, a corrente elétrica corresponde a:",
+   "o": [
+    "Movimento ordenado de cargas elétricas.",
+    "Vibração dos átomos do metal, sem deslocamento de cargas.",
+    "Acúmulo de cargas paradas em uma das extremidades.",
+    "Criação de novas cargas pelo circuito."
+   ],
+   "a": 0,
+   "h": "Diferencie o movimento organizado da agitação microscópica.",
+   "e": "A corrente elétrica é o fluxo ordenado de cargas através de um condutor.",
+   "x": {
+    "1": "Agitação térmica não é, por si só, corrente elétrica.",
+    "2": "Descreve uma separação de cargas em repouso.",
+    "3": "Em um circuito comum, as cargas não são criadas; elas se deslocam."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/eletrodinamica/",
+    "titulo": "Eletrodinâmica: o que é, aplicações e exercícios",
+    "conferido_em": "2026-12-20",
+    "base": "corrente elétrica, resistência e circuito fechado",
+    "verificar": [
+     "corrente elétrica",
+     "amperes"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cr",
+   "q": "Qual é a unidade de corrente elétrica no Sistema Internacional?",
+   "o": [
+    "Volt (V).",
+    "Ohm (Ω).",
+    "Ampere (A).",
+    "Coulomb (C)."
+   ],
+   "a": 2,
+   "h": "É a unidade cujo símbolo é A.",
+   "e": "A corrente elétrica é medida em ampere; um ampere corresponde à passagem de um coulomb por segundo.",
+   "x": {
+    "0": "Volt mede diferença de potencial.",
+    "1": "Ohm mede resistência elétrica.",
+    "3": "Coulomb mede carga elétrica."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/eletrodinamica/",
+    "titulo": "Eletrodinâmica: o que é, aplicações e exercícios",
+    "conferido_em": "2026-12-20",
+    "base": "corrente elétrica, resistência e circuito fechado",
+    "verificar": [
+     "corrente elétrica",
+     "amperes"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "ro",
+   "q": "Para um resistor ôhmico à temperatura constante, qual expressão representa a primeira lei de Ohm?",
+   "o": [
+    "U = R + I.",
+    "U = R · I.",
+    "U = I/R.",
+    "R = U + I."
+   ],
+   "a": 1,
+   "h": "Relacione tensão, resistência e corrente por multiplicação.",
+   "e": "A primeira lei de Ohm é U = R · I, com resistência constante para o condutor ôhmico nas condições descritas.",
+   "x": {
+    "0": "Tensão não é a soma de resistência e corrente.",
+    "2": "É a relação correta entre as três grandezas.",
+    "3": "Essa expressão isolaria incorretamente a tensão."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/leis-de-ohm/",
+    "titulo": "Leis de Ohm: enunciados e fórmulas",
+    "conferido_em": "2026-12-20",
+    "base": "proporcionalidade entre corrente e diferença de potencial",
+    "verificar": [
+     "Primeira Lei de Ohm",
+     "resistência elétrica"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cr",
+   "q": "Um ampere de corrente equivale a:",
+   "o": [
+    "Um joule de energia por segundo.",
+    "Um volt de diferença de potencial.",
+    "Um ohm de resistência por coulomb.",
+    "Um coulomb de carga por segundo."
+   ],
+   "a": 3,
+   "h": "Use a definição de corrente como carga dividida pelo intervalo de tempo.",
+   "e": "A intensidade da corrente é I = Q/Δt; portanto, 1 A equivale a 1 C/s.",
+   "x": {
+    "0": "J/s é watt, unidade de potência.",
+    "1": "Volt mede diferença de potencial.",
+    "2": "Ohm mede resistência e não é unidade de corrente."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/eletrodinamica/",
+    "titulo": "Eletrodinâmica: o que é, aplicações e exercícios",
+    "conferido_em": "2026-12-20",
+    "base": "corrente elétrica, resistência e circuito fechado",
+    "verificar": [
+     "corrente elétrica",
+     "amperes"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cr",
+   "q": "Uma carga elétrica de 30 C atravessa uma seção de um fio em 5 s. Qual é a corrente média?",
+   "o": "auto",
+   "c": 1,
+   "h": "Divida a carga pelo intervalo de tempo.",
+   "e": "I = Q/Δt = 30 C/5 s = 6 A.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/eletrodinamica/",
+    "titulo": "Eletrodinâmica: o que é, aplicações e exercícios",
+    "conferido_em": "2026-12-20",
+    "base": "corrente elétrica, resistência e circuito fechado",
+    "verificar": [
+     "corrente elétrica",
+     "amperes"
+    ]
+   },
+   "calc": {
+    "vars": {
+     "Q": "30 C",
+     "dt": "5 s"
+    },
+    "expr": "Q/dt",
+    "expr2": "Q*(1/dt)",
+    "unidade": "A",
+    "tol": 0.005,
+    "simbolo": "I",
+    "formula": "I = Q/Δt",
+    "rotulos": {
+     "Q": "Q",
+     "dt": "Δt"
+    }
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   }
+  }
+ ]
+}

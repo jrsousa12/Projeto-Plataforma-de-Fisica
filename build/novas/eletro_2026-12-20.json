@@ -1,0 +1,205 @@
+{
+ "quiz": "eletro",
+ "areas": {
+  "el": "Eletrização",
+  "co": "Lei de Coulomb",
+  "ca": "Campo elétrico",
+  "po": "Potencial elétrico",
+  "eq": "Condutores em equilíbrio",
+  "di": "Distribuição de cargas e densidade superficial",
+  "cp": "Capacitores e associação",
+  "ce": "Cientistas e história"
+ },
+ "questoes": [
+  {
+   "t": "el",
+   "q": "Qual afirmação descreve corretamente a interação entre cargas elétricas?",
+   "o": [
+    "Cargas de mesmo sinal se repelem; cargas de sinais opostos se atraem.",
+    "Qualquer par de cargas sempre se atrai.",
+    "Cargas de mesmo sinal sempre se atraem.",
+    "A interação depende apenas da massa dos corpos."
+   ],
+   "a": 0,
+   "h": "Compare o sinal das cargas.",
+   "e": "Cargas de mesmo sinal se repelem e cargas de sinais opostos se atraem.",
+   "x": {
+    "1": "Essa regra vale para sinais opostos, não para todos os pares.",
+    "2": "Inverte a interação entre cargas iguais.",
+    "3": "O sinal elétrico, e não a massa, determina o tipo de interação eletrostática."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/eletrostatica/",
+    "titulo": "Eletrostática: resumo, fórmulas e exercícios",
+    "conferido_em": "2026-12-20",
+    "base": "interação entre cargas e lei de Coulomb",
+    "verificar": [
+     "cargas elétricas",
+     "Lei de Coulomb"
+    ]
+   },
+   "animacao": {
+    "decisao": "conceito",
+    "molde": "comparacao",
+    "a": {
+     "titulo": "Mesmo sinal",
+     "texto": "força repulsiva",
+     "icone": "mais"
+    },
+    "b": {
+     "titulo": "Sinais opostos",
+     "texto": "força atrativa",
+     "icone": "menos"
+    },
+    "legendas": [
+     "Cargas de mesmo sinal se repelem",
+     "Cargas de sinais opostos se atraem"
+    ]
+   }
+  },
+  {
+   "t": "el",
+   "q": "Qual é a unidade de carga elétrica no Sistema Internacional?",
+   "o": [
+    "Coulomb (C).",
+    "Ampere (A).",
+    "Volt (V).",
+    "Farad (F)."
+   ],
+   "a": 0,
+   "h": "É a grandeza indicada pela letra Q em fórmulas de eletrostática.",
+   "e": "A unidade SI de carga elétrica é o coulomb, símbolo C.",
+   "x": {
+    "1": "Ampere mede corrente elétrica.",
+    "2": "Volt mede diferença de potencial.",
+    "3": "Farad mede capacitância."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/eletrostatica/",
+    "titulo": "Eletrostática: resumo, fórmulas e exercícios",
+    "conferido_em": "2026-12-20",
+    "base": "interação entre cargas e lei de Coulomb",
+    "verificar": [
+     "cargas elétricas",
+     "Lei de Coulomb"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "ca",
+   "q": "O campo elétrico em um ponto pode ser definido pela razão entre:",
+   "o": [
+    "A carga de prova e a força elétrica.",
+    "A força elétrica sobre uma carga de prova e o valor dessa carga.",
+    "A massa da carga e sua velocidade.",
+    "A energia térmica e o tempo."
+   ],
+   "a": 1,
+   "h": "Consulte a definição de campo por unidade de carga.",
+   "e": "O módulo do campo elétrico é E = F/q, em que F é a força sobre a carga de prova q.",
+   "x": {
+    "0": "A razão está invertida.",
+    "2": "Essa é a definição de campo elétrico.",
+    "3": "Massa e velocidade não definem campo elétrico."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/campo-eletrico/",
+    "titulo": "Campo elétrico: o que é, como calcular, força e potencial elétrico",
+    "conferido_em": "2026-12-20",
+    "base": "campo elétrico, força por carga e linhas de força",
+    "verificar": [
+     "campo elétrico",
+     "linhas de força"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "ca",
+   "q": "Na representação usual, as linhas de campo elétrico apontam:",
+   "o": [
+    "Das cargas positivas para as negativas.",
+    "Das cargas negativas para as positivas, em qualquer caso.",
+    "Sempre do ponto mais distante para o mais próximo.",
+    "Em círculos fechados ao redor de cada carga."
+   ],
+   "a": 0,
+   "h": "Lembre o sentido convencional do vetor campo.",
+   "e": "As linhas de campo saem das cargas positivas e chegam às cargas negativas.",
+   "x": {
+    "1": "Esse é o sentido convencional das linhas.",
+    "2": "Inverte o sentido convencional.",
+    "3": "A direção não é definida apenas pela distância."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/campo-eletrico/",
+    "titulo": "Campo elétrico: o que é, como calcular, força e potencial elétrico",
+    "conferido_em": "2026-12-20",
+    "base": "campo elétrico, força por carga e linhas de força",
+    "verificar": [
+     "campo elétrico",
+     "linhas de força"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "ca",
+   "q": "Uma carga de prova de 0,03 C sofre uma força elétrica de 0,12 N. Qual é o módulo do campo elétrico no ponto?",
+   "o": "auto",
+   "c": 1,
+   "h": "Divida a força pelo valor da carga de prova.",
+   "e": "E = F/q = 0,12 N/0,03 C = 4 N/C.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/campo-eletrico/",
+    "titulo": "Campo elétrico: o que é, como calcular, força e potencial elétrico",
+    "conferido_em": "2026-12-20",
+    "base": "campo elétrico, força por carga e linhas de força",
+    "verificar": [
+     "campo elétrico",
+     "linhas de força"
+    ]
+   },
+   "calc": {
+    "vars": {
+     "F": "0.12 N",
+     "q": "0.03 C"
+    },
+    "expr": "F/q",
+    "expr2": "F*(1/q)",
+    "unidade": "N/C",
+    "tol": 0.005,
+    "simbolo": "E",
+    "formula": "E = F/q",
+    "rotulos": {
+     "F": "F",
+     "q": "q"
+    }
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "coulomb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "quiz": "mec",
+ "areas": {
+  "mu": "Movimento uniforme",
+  "uv": "MUV e gráficos",
+  "ql": "Queda livre e lançamento vertical",
+  "lo": "Lançamentos horizontal e oblíquo",
+  "mc": "Movimento circular",
+  "lw": "Leis de Newton",
+  "at": "Atrito e plano inclinado",
+  "tb": "Trabalho e potência",
+  "en": "Energia mecânica",
+  "qm": "Impulso e quantidade de movimento",
+  "gv": "Gravitação"
+ },
+ "questoes": [
+  {
+   "t": "mu",
+   "q": "No movimento uniforme, qual característica da velocidade se mantém?",
+   "o": [
+    "A velocidade muda de módulo em intervalos iguais.",
+    "A velocidade permanece constante.",
+    "A aceleração cresce continuamente.",
+    "O corpo percorre distâncias diferentes em tempos iguais."
+   ],
+   "a": 1,
+   "h": "No MU, intervalos iguais de tempo correspondem a deslocamentos iguais.",
+   "e": "No movimento uniforme, a velocidade é constante; em trajetória retilínea, o movimento é MRU.",
+   "x": {
+    "0": "Descreve aceleração não nula.",
+    "2": "Essa é a característica do MU.",
+    "3": "A aceleração é nula no movimento uniforme."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-uniforme/",
+    "titulo": "Movimento Uniforme",
+    "conferido_em": "2026-12-20",
+    "base": "velocidade constante e equação horária",
+    "verificar": [
+     "velocidade constante",
+     "intervalos de tempos iguais"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "uv",
+   "q": "O movimento uniformemente variado é aquele em que:",
+   "o": [
+    "A posição é sempre nula.",
+    "A velocidade é constante e a aceleração é zero.",
+    "A aceleração varia a cada instante sem padrão.",
+    "A aceleração é constante e diferente de zero."
+   ],
+   "a": 3,
+   "h": "Observe o que permanece igual durante os intervalos de tempo.",
+   "e": "No MUV, a velocidade varia de modo regular porque a aceleração é constante e não nula.",
+   "x": {
+    "0": "Posição nula não define MUV.",
+    "1": "Descreve movimento uniforme, não MUV.",
+    "2": "No MUV a aceleração não varia."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-uniformemente-variado/",
+    "titulo": "Movimento Uniformemente Variado",
+    "conferido_em": "2026-12-20",
+    "base": "aceleração constante e variação da velocidade",
+    "verificar": [
+     "aceleração constante",
+     "variação de velocidade"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "lw",
+   "q": "A primeira lei de Newton também é conhecida como:",
+   "o": [
+    "Lei da Gravitação.",
+    "Lei da Inércia.",
+    "Lei da Ação e Reação.",
+    "Lei da Conservação da Energia."
+   ],
+   "a": 1,
+   "h": "Ela descreve a tendência de manter o estado de movimento.",
+   "e": "A primeira lei de Newton é o princípio ou lei da inércia.",
+   "x": {
+    "0": "A gravitação é tratada pela lei da gravitação universal.",
+    "2": "Esse é outro nome da primeira lei.",
+    "3": "Ação e reação é a terceira lei."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/leis-de-newton/",
+    "titulo": "Leis de Newton",
+    "conferido_em": "2026-12-20",
+    "base": "inércia e interação entre corpos",
+    "verificar": [
+     "Lei da Inércia",
+     "movimento retilíneo uniforme"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "lw",
+   "q": "Na terceira lei de Newton, as forças de ação e reação:",
+   "o": [
+    "Têm mesmo módulo e sentidos opostos, atuando em corpos diferentes.",
+    "Atuam no mesmo corpo e sempre se anulam.",
+    "Têm módulos diferentes quando as massas diferem.",
+    "Só aparecem quando os corpos estão em repouso."
+   ],
+   "a": 0,
+   "h": "Identifique também em quais corpos cada força atua.",
+   "e": "Ação e reação têm mesmo módulo e sentidos opostos, mas atuam em corpos diferentes.",
+   "x": {
+    "1": "Essa é a descrição correta.",
+    "2": "Como atuam em corpos diferentes, não se anulam entre si no mesmo corpo.",
+    "3": "Os módulos do par são iguais."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/leis-de-newton/",
+    "titulo": "Leis de Newton",
+    "conferido_em": "2026-12-20",
+    "base": "inércia e interação entre corpos",
+    "verificar": [
+     "Lei da Inércia",
+     "movimento retilíneo uniforme"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "mu",
+   "q": "Um ciclista percorre 150 m em 10 s com velocidade constante. Qual é o módulo de sua velocidade?",
+   "o": "auto",
+   "c": 1,
+   "h": "Divida a distância pelo intervalo de tempo.",
+   "e": "v = Δs/Δt = 150 m/10 s = 15 m/s.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-uniforme/",
+    "titulo": "Movimento Uniforme",
+    "conferido_em": "2026-12-20",
+    "base": "velocidade constante e equação horária",
+    "verificar": [
+     "velocidade constante",
+     "intervalos de tempos iguais"
+    ]
+   },
+   "calc": {
+    "vars": {
+     "d": "150 m",
+     "t": "10 s"
+    },
+    "expr": "d/t",
+    "expr2": "d*(1/t)",
+    "unidade": "m/s",
+    "tol": 0.005,
+    "simbolo": "v",
+    "formula": "v = Δs/Δt",
+    "rotulos": {
+     "d": "Δs",
+     "t": "Δt"
+    }
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   }
+  }
+ ]
+}

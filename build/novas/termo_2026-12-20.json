@@ -1,0 +1,191 @@
+{
+ "quiz": "termo",
+ "areas": {
+  "tm": "Temperatura e escalas",
+  "dl": "Dilatação térmica",
+  "cl": "Calorimetria",
+  "me": "Mudanças de estado",
+  "pc": "Propagação do calor",
+  "ct": "Cientistas e história"
+ },
+ "questoes": [
+  {
+   "t": "cl",
+   "q": "Em Física, o calor é:",
+   "o": [
+    "Uma substância armazenada dentro de um corpo.",
+    "Energia transferida entre corpos devido à diferença de temperatura.",
+    "A medida direta da massa de um corpo.",
+    "Sinônimo exato de temperatura."
+   ],
+   "a": 1,
+   "h": "Calor descreve uma transferência de energia, não uma propriedade guardada.",
+   "e": "Calor é energia em trânsito entre corpos por causa de uma diferença de temperatura.",
+   "x": {
+    "0": "Corpos possuem energia interna; calor não é uma substância armazenada.",
+    "2": "Essa é a definição física de calor.",
+    "3": "Massa é outra grandeza."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/calorimetria/",
+    "titulo": "Calorimetria",
+    "conferido_em": "2026-12-20",
+    "base": "calor, calor específico e calor sensível",
+    "verificar": [
+     "Q = m . c . ΔT",
+     "calor específico"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cl",
+   "q": "Qual afirmação distingue corretamente calor de energia interna?",
+   "o": [
+    "Calor é a energia total armazenada em qualquer corpo.",
+    "Energia interna só existe durante uma mudança de estado.",
+    "Calor é energia transferida; energia interna é uma propriedade do sistema.",
+    "Calor e energia interna são sempre numericamente iguais."
+   ],
+   "a": 2,
+   "h": "Uma das grandezas descreve transferência; a outra, o estado do sistema.",
+   "e": "Energia interna pertence ao sistema; calor é a energia transferida devido à diferença de temperatura.",
+   "x": {
+    "0": "Essa descrição corresponde à energia interna, não ao calor.",
+    "1": "Energia interna existe também fora de mudanças de estado.",
+    "3": "Essa é a distinção correta."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/calorimetria/",
+    "titulo": "Calorimetria",
+    "conferido_em": "2026-12-20",
+    "base": "calor, calor específico e calor sensível",
+    "verificar": [
+     "Q = m . c . ΔT",
+     "calor específico"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cl",
+   "q": "O calor específico de uma substância indica:",
+   "o": [
+    "A quantidade de calor necessária para variar a temperatura de uma unidade de massa em uma unidade de temperatura.",
+    "A temperatura de fusão da substância.",
+    "A massa total de uma amostra.",
+    "A velocidade de propagação do som na substância."
+   ],
+   "a": 0,
+   "h": "Considere a definição presente na equação fundamental da calorimetria.",
+   "e": "O calor específico relaciona a quantidade de calor com a massa e a variação de temperatura.",
+   "x": {
+    "1": "Essa é a interpretação do calor específico.",
+    "2": "Fusão é uma mudança de estado.",
+    "3": "Massa é uma grandeza diferente."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/calorimetria/",
+    "titulo": "Calorimetria",
+    "conferido_em": "2026-12-20",
+    "base": "calor, calor específico e calor sensível",
+    "verificar": [
+     "Q = m . c . ΔT",
+     "calor específico"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cl",
+   "q": "Qual equivalência aproxima corretamente uma caloria em joules?",
+   "o": [
+    "1 cal = 0,24 J.",
+    "1 cal = 100 J.",
+    "1 cal = 1 J, exatamente.",
+    "1 cal ≈ 4,19 J."
+   ],
+   "a": 3,
+   "h": "A caloria equivale a pouco mais de quatro joules.",
+   "e": "A conversão usada em calorimetria é aproximadamente 1 cal = 4,1868 J.",
+   "x": {
+    "0": "O valor está invertido e muito abaixo do correto.",
+    "1": "Esse valor é muito alto.",
+    "2": "A equivalência não é exatamente 1 para 1."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/calorimetria/",
+    "titulo": "Calorimetria",
+    "conferido_em": "2026-12-20",
+    "base": "calor, calor específico e calor sensível",
+    "verificar": [
+     "Q = m . c . ΔT",
+     "calor específico"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "cl",
+   "q": "Uma amostra de 150 g tem calor específico de 0,2 cal/(g·°C) e recebe energia suficiente para aumentar 40 °C. Quanto calor sensível ela recebe?",
+   "o": "auto",
+   "c": 1,
+   "h": "Use Q = m · c · ΔT.",
+   "e": "Q = m·c·ΔT = 150 g × 0,2 cal/(g·°C) × 40 °C = 1 200 cal.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/calorimetria/",
+    "titulo": "Calorimetria",
+    "conferido_em": "2026-12-20",
+    "base": "calor, calor específico e calor sensível",
+    "verificar": [
+     "Q = m . c . ΔT",
+     "calor específico"
+    ]
+   },
+   "calc": {
+    "vars": {
+     "m": "150 g",
+     "c": "0.2 cal/g·°C",
+     "dT": "40 °C"
+    },
+    "expr": "m*c*dT",
+    "expr2": "dT*m*c",
+    "unidade": "cal",
+    "tol": 0.005,
+    "simbolo": "Q",
+    "formula": "Q = m · c · ΔT",
+    "rotulos": {
+     "m": "m",
+     "c": "c",
+     "dT": "ΔT"
+    }
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "calor"
+   }
+  }
+ ]
+}
