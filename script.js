@@ -114,6 +114,7 @@ window.__boot = function (id) {
   }
   window.addEventListener("pagehide", save);
   function start(list, full, S) {
+    window.AppLab.cleanup();
     isFull = full !== false;
     order = list;
     i = 0;
@@ -130,7 +131,7 @@ window.__boot = function (id) {
       res = S.r;
       streak = S.st || 0;
     }
-    ["home", "book", "sheet", "cards", "hist", "fontes"].forEach(function (id) {
+    ["home", "book", "sheet", "cards", "hist", "fontes", "textos", "lab"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("bar").classList.remove("hidden");
@@ -360,7 +361,8 @@ window.__boot = function (id) {
   function goHome() {
     RL.parar();
     if (!parked) ST.del("sess");
-    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes"].forEach(function (id) {
+    window.AppLab.cleanup();
+    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "textos", "lab"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("home").classList.remove("hidden");
@@ -492,7 +494,8 @@ window.__boot = function (id) {
   }).perfilUI;
   function openOnly(id) {
     if (id !== "quiz" && !parked) ST.del("sess");
-    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes"].forEach(function (x) {
+    if (id !== "lab") window.AppLab.cleanup();
+    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "textos", "lab"].forEach(function (x) {
       $(x).classList.add("hidden");
     });
     ["bar", "dots"].forEach(function (x) {
@@ -610,7 +613,18 @@ window.__boot = function (id) {
     start(pickSet(mode === "simulado" ? 20 : 10));
   };
   /* Navegação entre telas, botão voltar e aviso de sair do quiz: ver app-telas.js */
-  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "desempenho" };
+  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "desempenho", textos: "textos", lab: "lab" };
+  var TX = window.AppTextos({ $: $, lista: QuizLista.lista });
+  function openTextos() {
+    TX.abrir(id);
+    openOnly("textos");
+  }
+  $("textopen").onclick = openTextos;
+  function openLab() {
+    openOnly("lab");
+    window.AppLab.render(id);
+  }
+  $("labopen").onclick = openLab;
   var TE = window.AppTelas({
     $: $,
     openOnly: openOnly,
@@ -619,6 +633,8 @@ window.__boot = function (id) {
     abrirCartoes: abrirCartoes,
     renderHist: renderHist,
     openFontes: openFontes,
+    openTextos: openTextos,
+    openLab: openLab,
     retomar: retomar,
     goHome: goHome,
     pararRelogios: RL.parar,

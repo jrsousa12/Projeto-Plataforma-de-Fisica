@@ -20,7 +20,10 @@ REGRAS = [
     (r'^editor\.', ['t_cod.py', 't_novo.py', 't_editor.py']),
     (r'^fx\.js$', ['t_fx.py']),
     (r'^fontes\.js', ['t_fonte.py']),
-    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py']),
+    (r'^app-textos\.js$', BASICOS + ['t_ui.py']),
+    (r'^app-lab.*\.js$|^estilo-lab\.css$', BASICOS + ['t_lab.py']),
+    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py', 't_lab.py']),
+    (r'^app-telas\.js$', BASICOS + ['t_ui.py', 't_lab.py']),
 ]
 
 

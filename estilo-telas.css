@@ -78,6 +78,21 @@ details.sum .eq{max-width:100%;flex-wrap:wrap}
 
 #fb{scroll-margin-top:64px}
 
+/* ---- Biblioteca de textos explicativos ---- */
+.txt-title{margin:0;font:700 1.25rem/1.3 Georgia,"Times New Roman",serif}
+.txt-intro{margin:6px 0 14px;color:var(--muted);font-size:.92rem}
+#txtbusca{margin:4px 0 12px}
+.txt-filtros{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.txt-filtros .chip2{flex:none}
+.txt-resultados{margin-top:8px}
+.txt-vazio{margin:0;padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.txt-artigo{padding:12px 0;border-bottom:1px solid var(--line)}
+.txt-artigo summary{cursor:pointer;font-weight:700}
+.txt-artigo small{display:block;margin-top:3px;color:var(--muted)}
+.txt-artigo p{margin:10px 0 0;white-space:pre-line}
+.txt-atalho{margin-top:10px}
+@media (max-width:380px){#bnav button{font-size:.62rem}.txt-filtros{margin-right:-8px}}
+
 /* Ondulatória: som (identidade violeta) */
 :root[data-quiz="onda"] .hero h1::before{content:"🔊 "}
 #landing [data-q=onda]::before{content:"🔊";background:#ede9fe}
