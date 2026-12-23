@@ -25,7 +25,8 @@ REGRAS = [
     (r'^fontes\.js', ['t_fonte.py']),
     (r'^app-textos\.js$', BASICOS + ['t_ui.py']),
     (r'^app-lab.*\.js$|^estilo-lab\.css$', BASICOS + ['t_lab.py']),
-    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py', 't_lab.py', 't_png_support.py']),
+    (r'^(app-navegacao\.js|estilo-abas\.css|app-escolha\.js)$', BASICOS + ['t_abas.py']),
+    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py', 't_lab.py', 't_png_support.py', 't_abas.py']),
     (r'^app-telas\.js$', BASICOS + ['t_ui.py', 't_lab.py']),
 ]
 

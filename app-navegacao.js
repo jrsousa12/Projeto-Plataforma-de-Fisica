@@ -1,60 +1,69 @@
-/* Navegação entre as 3 abas principais do app: Quiz, Laboratório e Textos.
-   Gerencia a troca de telas, estado da aba ativa e persistência no hash da URL.
-   Recebe em "c" o que precisa do script.js (funções para mostrar/esconder telas). */
-window.AppNav = function (c) {
+/* Abas do topo: Quiz, Laboratório e Textos.
+   - Antes de escolher o quiz (tela inicial): Laboratório e Textos abrem o primeiro quiz já na aba pedida
+     (o script.js lê window.__abaInicial ou o #lab / #textos do endereço).
+   - Depois (ligar(), chamado pelo script.js): cada aba toca o botão equivalente da barra de baixo,
+     com o mesmo comportamento (inclusive o aviso "sair do quiz?").
+   - A aba acesa acompanha a tela aberta: #lab → Laboratório, #textos → Textos, o resto → Quiz.
+   As abas não escondem telas: quem mostra e esconde cada tela continua sendo o script.js. */
+window.AppAbas = (function () {
   "use strict";
-  var $ = c.$;
-  var tabs = c.tabs || ["quiz", "lab", "textos"];
-  var curTab = c.initialTab || "quiz";
-  var NOH = !/^(https?|file):$/.test(location.protocol);
-
-  function setTab(tab, rep) {
-    if (!tabs.includes(tab)) return;
-    if (curTab !== tab) {
-      curTab = tab;
-      if (!rep) {
-        if (!NOH) {
-          try {
-            location.replace("#" + tab);
-          } catch (e) { /* ignore */ }
-        }
-      }
-    }
-    // Esconde todas as telas de conteúdo
-    tabs.forEach(function (t) {
-      var el = $(t);
-      if (el) el.classList.add("hidden");
-    });
-    // Mostra a tela da aba atual
-    var el = $(curTab);
-    if (el) el.classList.remove("hidden");
-    // Atualiza botões de navegação se existirem
-    updateTabsUI();
+  var ABAS = ["quiz", "lab", "textos"],
+    BOTAO = { quiz: "homebtn", lab: "labopen", textos: "textopen" },
+    ligado = false;
+  function el(i) {
+    return document.getElementById(i);
   }
-
-  function updateTabsUI() {
-    // Atualiza classes ativas nos botões de navegação, se existirem
-    tabs.forEach(function (t) {
-      var btn = $(t + "-btn");
-      if (btn) {
-        btn.classList.toggle("on", t === curTab);
-        btn.setAttribute("aria-pressed", t === curTab ? "true" : "false");
-      }
+  function visivel(i) {
+    var e = el(i);
+    return !!e && !e.classList.contains("hidden");
+  }
+  function atual() {
+    return visivel("lab") ? "lab" : visivel("textos") ? "textos" : "quiz";
+  }
+  function marcar() {
+    var a = atual();
+    ABAS.forEach(function (t) {
+      var b = el("tab-" + t);
+      if (!b) return;
+      b.classList.toggle("on", t === a);
+      b.setAttribute("aria-pressed", t === a ? "true" : "false");
     });
   }
-
-  function getCurrentTab() {
-    return curTab;
+  function naInicial(t) {
+    if (t === "quiz") return;
+    window.__abaInicial = t;
+    try {
+      history.replaceState(null, "", "#" + t);
+    } catch (e) {}
+    var c = document.querySelector("#landing [data-q]");
+    if (c) c.click();
   }
-
-  // Inicializa: mostra a aba atual
-  function init() {
-    setTab(curTab, true);
+  function tocar(t) {
+    if (!ligado) return naInicial(t);
+    var b = el(BOTAO[t]);
+    if (b) b.click();
+    window.scrollTo(0, 0);
   }
-
+  ABAS.forEach(function (t) {
+    var b = el("tab-" + t);
+    if (b)
+      b.onclick = function () {
+        tocar(t);
+      };
+  });
+  /* acompanha a troca de telas (o script.js mexe na classe "hidden" de #lab e #textos) */
+  if (window.MutationObserver)
+    ["lab", "textos"].forEach(function (i) {
+      var e = el(i);
+      if (e) new MutationObserver(marcar).observe(e, { attributes: true, attributeFilter: ["class"] });
+    });
+  marcar();
   return {
-    setTab: setTab,
-    getCurrentTab: getCurrentTab,
-    init: init,
+    ligar: function () {
+      ligado = true;
+      marcar();
+    },
+    marcar: marcar,
+    tocar: tocar,
   };
-};
+})();

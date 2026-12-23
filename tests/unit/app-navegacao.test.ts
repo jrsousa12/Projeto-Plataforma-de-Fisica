@@ -1,114 +1,80 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
-/* Testes de unidade de app-navegacao.js: navegação entre abas.
-   O módulo define window.AppNav(c) que retorna { setTab, getCurrentTab, init }. */
+/* Testes de unidade de app-navegacao.js: abas do topo (Quiz, Laboratório, Textos).
+   O módulo define window.AppAbas = { ligar, marcar, tocar } e não esconde telas. */
 
-describe('app-navegacao.js - navegação entre abas', () => {
+function montar() {
+  document.body.innerHTML = `
+    <button id="tab-quiz"></button><button id="tab-lab"></button><button id="tab-textos"></button>
+    <section id="landing"><button data-q="eletro"></button></section>
+    <section id="home"></section>
+    <section id="textos" class="hidden"></section>
+    <section id="lab" class="hidden"></section>
+    <button id="homebtn"></button><button id="labopen"></button><button id="textopen"></button>`
+}
+const acesa = () =>
+  ['quiz', 'lab', 'textos'].filter((t) => document.getElementById('tab-' + t)!.getAttribute('aria-pressed') === 'true')
+
+describe('app-navegacao.js - abas do topo', () => {
   beforeEach(() => {
     vi.resetModules()
-    document.body.innerHTML = ''
-    delete (window as any).AppNav
-    ;(window as any).location = {
-      protocol: 'file:',
-      hash: '',
-      replace: vi.fn(),
-      get href() { return 'http://localhost/' },
-      set href(_v: string) { /* no-op */ },
-    }
-    Object.defineProperty(window, 'location', {
-      value: (window as any).location,
-      configurable: true,
-      writable: true,
-    })
+    montar()
+    delete (window as any).AppAbas
+    delete (window as any).__abaInicial
+    window.scrollTo = vi.fn() as any
   })
-
   afterEach(() => {
     document.body.innerHTML = ''
-    delete (window as any).AppNav
-    delete (window as any).location
   })
 
-  function montarTabs(): { $: (id: string) => HTMLElement } {
-    const ids = ['quiz', 'lab', 'textos', 'quiz-btn', 'lab-btn', 'textos-btn']
-    ids.forEach((id) => {
-      const el = document.createElement('div')
-      el.id = id
-      document.body.appendChild(el)
-    })
-    const $ = (id: string) => document.getElementById(id) as HTMLElement
-    return { $ }
-  }
-
-  it('expõe window.AppNav como função', async () => {
+  it('expõe window.AppAbas e acende a aba Quiz no começo', async () => {
     await import('../../app-navegacao.js')
-    expect(typeof (window as any).AppNav).toBe('function')
+    expect(typeof (window as any).AppAbas.ligar).toBe('function')
+    expect(acesa()).toEqual(['quiz'])
   })
 
-  it('setTab muda a aba ativa e esconde/mostra telas', async () => {
+  it('na tela inicial, Laboratório guarda a aba pedida e abre o primeiro quiz', async () => {
     await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$ })
-    nav.setTab('lab')
-    expect(nav.getCurrentTab()).toBe('lab')
-    expect(d.$('lab').classList.contains('hidden')).toBe(false)
-    expect(d.$('quiz').classList.contains('hidden')).toBe(true)
-    expect(d.$('textos').classList.contains('hidden')).toBe(true)
+    const card = vi.fn()
+    document.querySelector('#landing [data-q]')!.addEventListener('click', card)
+    document.getElementById('tab-lab')!.click()
+    expect((window as any).__abaInicial).toBe('lab')
+    expect(card).toHaveBeenCalledTimes(1)
   })
 
-  it('setTab com tab inválido não muda a aba', async () => {
+  it('na tela inicial, a aba Quiz não faz nada', async () => {
     await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$ })
-    nav.setTab('inexistente')
-    expect(nav.getCurrentTab()).toBe('quiz')
+    const card = vi.fn()
+    document.querySelector('#landing [data-q]')!.addEventListener('click', card)
+    document.getElementById('tab-quiz')!.click()
+    expect(card).not.toHaveBeenCalled()
   })
 
-  it('setTab com rep=true não chama location.replace', async () => {
+  it('depois de ligar(), cada aba toca o botão equivalente do quiz', async () => {
     await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$ })
-    nav.setTab('lab', true)
-    expect(nav.getCurrentTab()).toBe('lab')
+    ;(window as any).AppAbas.ligar()
+    const cliques: string[] = []
+    ;['homebtn', 'labopen', 'textopen'].forEach((i) =>
+      document.getElementById(i)!.addEventListener('click', () => cliques.push(i)),
+    )
+    document.getElementById('tab-lab')!.click()
+    document.getElementById('tab-textos')!.click()
+    document.getElementById('tab-quiz')!.click()
+    expect(cliques).toEqual(['labopen', 'textopen', 'homebtn'])
   })
 
-  it('getCurrentTab retorna a aba inicial', async () => {
+  it('marcar() acende a aba da tela aberta', async () => {
     await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$ })
-    expect(nav.getCurrentTab()).toBe('quiz')
-  })
-
-  it('init mostra a aba inicial', async () => {
-    await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$ })
-    nav.init()
-    expect(nav.getCurrentTab()).toBe('quiz')
-    expect(d.$('quiz').classList.contains('hidden')).toBe(false)
-  })
-
-  it('updateTabsUI marca o botão ativo com aria-pressed', async () => {
-    await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$ })
-    nav.setTab('lab')
-    expect(d.$('lab-btn').getAttribute('aria-pressed')).toBe('true')
-    expect(d.$('quiz-btn').getAttribute('aria-pressed')).toBe('false')
-  })
-
-  it('tabs personalizadas funcionam', async () => {
-    await import('../../app-navegacao.js')
-    const d = montarTabs()
-    const AppNav = (window as any).AppNav
-    const nav = AppNav({ $: d.$, tabs: ['quiz', 'lab'], initialTab: 'lab' })
-    expect(nav.getCurrentTab()).toBe('lab')
-    nav.setTab('quiz')
-    expect(nav.getCurrentTab()).toBe('quiz')
+    const A = (window as any).AppAbas
+    document.getElementById('lab')!.classList.remove('hidden')
+    A.marcar()
+    expect(acesa()).toEqual(['lab'])
+    document.getElementById('lab')!.classList.add('hidden')
+    document.getElementById('textos')!.classList.remove('hidden')
+    A.marcar()
+    expect(acesa()).toEqual(['textos'])
+    document.getElementById('textos')!.classList.add('hidden')
+    A.marcar()
+    expect(acesa()).toEqual(['quiz'])
   })
 })

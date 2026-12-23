@@ -47,13 +47,10 @@
   display: inline-block;
 }
 
-/* Conteúdo das abas - cada aba ocupa a área principal */
+/* Blocos das abas: só agrupam o HTML; não escondem nada.
+   Quem mostra e esconde cada tela (inclusive o resultado final) é o script.js, com a classe "hidden". */
 .tab-content {
-  display: none;
-}
-
-.tab-content.active {
-  display: block;
+  display: contents;
 }
 
 /* Ajuste responsivo para telas pequenas */
