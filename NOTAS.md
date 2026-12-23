@@ -69,6 +69,18 @@ Todo arquivo novo do app entra em: `index.html` (`<script>`, na ordem certa), `s
 - Remoto mudou para `jrsousa12/Projeto-Plataforma-de-Fisica`; atualizar o endereço do `origin` quando o dono quiser.
 - Rodar `/fewer-permission-prompts` (só o dono pode).
 
+## Testes Vitest (23/12/2026 — commits 3b64b4a, 9624461, a3a47e5)
+
+- **Stack**: Vitest v2.1.9 + jsdom + @vitest/coverage-v8, `"type": "module"`, `package.json` + `package-lock.json`
+- **Estrutura**: `tests/setup.ts`, `tests/unit/`, `tests/integration/`, `tests/fixtures/`, `tests/utils/`
+- **252 testes passando** em 23 arquivos (11 unitários + 12 integração)
+- **Cobertura geral: 32.26%** (meta: ≥60% total, ≥80% módulos prioritários)
+- **13 módulos com 100%**: numeros, figuras, revisao, validacao, sessao, fontes, perfil, caderno, graficos, historico, sorteio, armazenamento (95.83%), resultado (97.23%)
+- **38 módulos com 0%**: script.js (726), editor.js (368), nuvem.js (316), quizzes.js (210), sw.js (168), app-escolha.js (260), todos os app-lab-* (13), app-cartoes.js (127), app-folha.js (127), app-nav.js (46), app-subscritos.js (67), banco-extra.js (133), banco-proprio.js (2), editor.js, figuras-base-config.js (3), firebase-config.js (3), quiz-*.js (7), validar-banco.js (109)
+- `validar-banco.js` corrigido para ES module (import fs/vm) por causa do `"type": "module"`
+- CI em `.github/workflows/validar.yml` (job `testes-vitest`: `npm ci`, `npm test`, `npm run test:coverage`)
+- `CLAUDE.md` e `GEMINI.md` atualizados com stack npm/Vitest
+
 ## Otimização (14/11/2026)
 
 - **Bancos em paralelo** — feito (`5c0994e`): `QuizLista.carregar` (`quizzes.js`) pede todos os arquivos juntos e executa na ordem (`async = false`).
