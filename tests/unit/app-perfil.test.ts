@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { montarDom, esc } from '../utils/dom'
 
-/* Testes de unidade de app-perfil.js: quadro de perguntas dominadas e treino adaptativo. */
+/* Testes de unidade de app-perfil.js: quadro de perguntas dominadas, treino adaptativo,
+   botões da conta na nuvem. Testa as funções que não são cobertas pelos testes de integração. */
 
 await import('../../app-perfil.js')
 const AppPerfil = (window as any).AppPerfil
@@ -24,6 +25,7 @@ describe('AppPerfil - perfilUI', () => {
       ativo: vi.fn(() => true),
       logado: vi.fn(() => false),
       entrar: vi.fn(() => Promise.resolve()),
+      sair: vi.fn(),
     }
 
     ;(window as any).Q = {
@@ -105,7 +107,7 @@ describe('AppPerfil - perfilUI', () => {
     }
   })
 
-  it('botão nent chama Nuvem.entrar quando clicado', () => {
+  it('botão nent chama Nuvem.entrar com código', () => {
     const entrar = vi.fn(() => Promise.resolve('ok'))
     ;(window as any).Nuvem.entrar = entrar
     ;(window as any).Perfil.ler = vi.fn(() => ({}))

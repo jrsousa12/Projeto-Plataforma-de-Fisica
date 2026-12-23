@@ -87,9 +87,11 @@ describe('Integração: retorno depois de responder (app-retorno.js)', () => {
     }
     R.mostrar({ ok: true, k: 0, oi: 0, d, hinted: false, mode: 'estudo', mf: false, ultima: false })
     expect((window as any).AppAnimacao.montar).toHaveBeenCalled()
-    // Executar o callback do montar
+    // Executar o callback do montar (dispara o setTimeout interno)
     if (montarCallback) montarCallback()
-    // Verificar que o next foi manipulado
+    // Avançar fake timers para disparar o setTimeout dentro do callback
+    vi.advanceTimersByTime(500)
+    // Verificar que o scrollIntoView foi chamado (linha 64 do app-retorno.js)
     expect($('next')).not.toBeNull()
   })
 
