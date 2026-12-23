@@ -46,9 +46,7 @@ Todo arquivo novo do app entra em: `index.html` (`<script>`, na ordem certa), `s
 
 - **Achados na correção da tela vazia (23/12/2026), a decidir com o dono:**
   - Ramos divergentes: `claude/project-migration-code-review-u0258e` (lab `lab-*.js`, fontes, Kahoot em pausa, 10/12) e `main` (lab `app-lab-*.js`, fontes, JSON no lugar do Kahoot, Vitest) mexeram nos mesmos arquivos; juntar dá conflito em 11 (inclusive `perguntas-onda.js`). Decidir qual laboratório fica antes de juntar.
-  - Arquivo único (`build/bundle.py`, lista `APP`) não tem `app-textos.js`, `app-lab*.js` nem `app-navegacao.js`: o `script.js` chama `AppTextos` ao abrir um quiz e falha nele.
-  - 3 testes Vitest já falhavam no `main`: `app-meta` (depende da data) e 2 de `app-escolha-import` (simulam `navigator` pela metade).
-  - Testes de navegador que já falhavam no `main` (antes desta correção): `t_converter`, `t_figs2`, `t_flow`, `t_multi`, `t_sessao`, `t_termo`. Antes nem rodavam (o `"type": "module"` derrubava o `bundle.py`).
+  - ~~Arquivo único sem os módulos do laboratório e dos textos; 3 testes Vitest e testes de navegador (`t_flow`, `t_multi`, `t_converter`) falhando~~ resolvidos no PR #8: `bundle.py` lê os scripts do `index.html`; CI instala `python-docx` e `pymupdf`. `t_sessao`, `t_termo` e `t_figs2` passaram ao repetir (a 1ª falha veio da porta 8123 ocupada por outra bateria).
   - Regra "sem npm" do `CLAUDE.md` mudou na prática (Vitest); confirmar com o dono.
 
 - **Fontes em PT-BR (16/12/2026):** feito o item 1 das próximas tarefas. O quadro principal do botão FONTE passou a mostrar Toda Matéria, InfoEscola, GREF/USP e PhET (pt_BR) em todas as áreas; OpenStax, HyperPhysics e LibreTexts continuam na tela completa. Endereços conferidos: `todamateria.com.br/fisica/`, `infoescola.com/fisica/`, `fep.if.usp.br/~profis/gref.html` e `phet.colorado.edu/pt_BR/` responderam. Teste `build/t_fonte.py` confere que o quadro só tem fontes em PT-BR.
