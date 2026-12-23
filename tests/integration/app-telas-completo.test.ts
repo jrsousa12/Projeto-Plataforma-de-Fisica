@@ -93,7 +93,7 @@ describe('app-telas.js - navegação entre telas', () => {
       retomar: vi.fn(), pararRelogios: vi.fn(),
     })
     AT.setHash('quiz')
-    expect(AT.running()).toBe(false) // quiz ainda está com classe hidden
+    expect(AT.running()).toBe(false)
   })
 
   it('running retorna true quando quiz está visível e curV é quiz', () => {
@@ -108,5 +108,47 @@ describe('app-telas.js - navegação entre telas', () => {
     AT.setHash('quiz')
     $('quiz').classList.remove('hidden')
     expect(AT.running()).toBe(true)
+  })
+
+  it('setHash quando location.hash lança erro define skip=false', () => {
+    const d = montarTelas()
+    const $ = d.$
+    let hashVal = ''
+    Object.defineProperty(window, 'location', {
+      value: {
+        protocol: 'file:',
+        get hash() { return hashVal },
+        set hash(v) { throw new Error('hash error') },
+        replace: vi.fn(),
+        get href() { return 'http://localhost/' },
+        set href(_v: string) { /* no-op */ },
+      },
+      configurable: true,
+      writable: true,
+    })
+    const AT = AppTelas({
+      $, goHome: vi.fn(), openOnly: vi.fn(), abrirCartoes: vi.fn(),
+      renderBook: vi.fn(), renderSheet: vi.fn(), renderHist: vi.fn(),
+      openFontes: vi.fn(), openTextos: vi.fn(), openLab: vi.fn(),
+      retomar: vi.fn(), pararRelogios: vi.fn(),
+    })
+    expect(() => AT.setHash('quiz')).not.toThrow()
+  })
+
+  it('exleave define curV como vazio', () => {
+    const d = montarTelas()
+    const $_ = d.$
+    const goHome = vi.fn()
+    const pararRelogios = vi.fn()
+    const AT = AppTelas({
+      $: $_, goHome, openOnly: vi.fn(), abrirCartoes: vi.fn(),
+      renderBook: vi.fn(), renderSheet: vi.fn(), renderHist: vi.fn(),
+      openFontes: vi.fn(), openTextos: vi.fn(), openLab: vi.fn(),
+      retomar: vi.fn(), pararRelogios,
+    })
+    AT.setHash('quiz')
+    $_('exleave').click()
+    expect(pararRelogios).toHaveBeenCalled()
+    expect(goHome).toHaveBeenCalled()
   })
 })

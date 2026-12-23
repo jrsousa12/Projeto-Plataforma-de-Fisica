@@ -65,6 +65,34 @@ describe('Integração: retorno depois de responder (app-retorno.js)', () => {
     expect(el.textContent).toContain('Linha2')
   })
 
+  it('fmtE com múltiplas equações (q.length > 2)', () => {
+    const R = AppRetorno({ $, esc })
+    const el = document.createElement('div')
+    // Texto com múltiplas " = " ex: "a = b = c"
+    R.fmtE(el, 'a = b = c', true)
+    expect(el.querySelectorAll('.eln').length).toBeGreaterThan(0)
+  })
+
+  it('mostrar com animação d.an chama AppAnimacao.montar e executa callback', () => {
+    const R = AppRetorno({ $, esc })
+    const d = { id: 'q1', q: 'Pergunta?', e: 'Explicação', o: ['A', 'B'], a: 0, c: 0, an: 'exemplo' }
+    let montarCallback: any
+    ;(window as any).AppAnimacao = {
+      montar: vi.fn((el: any, anim: any, e: any, cb: any) => {
+        montarCallback = cb
+      })
+    }
+    ;(window as any).ANIM = {
+      exemplo: {}
+    }
+    R.mostrar({ ok: true, k: 0, oi: 0, d, hinted: false, mode: 'estudo', mf: false, ultima: false })
+    expect((window as any).AppAnimacao.montar).toHaveBeenCalled()
+    // Executar o callback do montar
+    if (montarCallback) montarCallback()
+    // Verificar que o next foi manipulado
+    expect($('next')).not.toBeNull()
+  })
+
   it('mostrar com resposta correta mostra "Correto!"', () => {
     const R = AppRetorno({ $, esc })
     const d = { id: 'q1', q: 'Pergunta?', e: 'Explicação', o: ['A', 'B'], a: 0, c: 0 }

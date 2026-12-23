@@ -144,5 +144,30 @@ describe('AppMeta', () => {
       expect(mtc.textContent).toBe('🎯 5/10')
       document.body.innerHTML = ''
     })
+
+    it('atualiza botões data-g quando existem dentro de #metabar', () => {
+      document.body.innerHTML = `
+        <div id="metabar">
+          <span class="mt"></span>
+          <div class="mpb"><i></i></div>
+          <span class="ms"></span>
+          <button data-g="10"></button>
+          <button data-g="20"></button>
+        </div>
+        <span id="mtc"></span>
+      `
+      localStorage.setItem(
+        'eletriz:meta',
+        JSON.stringify({ goal: 10, day: '2026-12-23', n: 5, met: [] })
+      )
+      expect(() => Meta.ui()).not.toThrow()
+      const b10 = document.querySelector('button[data-g="10"]')!
+      const b20 = document.querySelector('button[data-g="20"]')!
+      expect(b10.classList.contains('on')).toBe(true)
+      expect(b10.getAttribute('aria-pressed')).toBe('true')
+      expect(b20.classList.contains('on')).toBe(false)
+      expect(b20.getAttribute('aria-pressed')).toBe('false')
+      document.body.innerHTML = ''
+    })
   })
 })

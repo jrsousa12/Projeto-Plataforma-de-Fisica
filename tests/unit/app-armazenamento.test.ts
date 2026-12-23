@@ -140,5 +140,21 @@ describe('app-armazenamento.js - Armazenamento versionado', () => {
       expect(() => store.mig()).not.toThrow()
       expect(localStorageMock.setItem).toHaveBeenCalledWith(PREFIX + 'ver', '2')
     })
+
+    it('get retorna default quando localStorage.getItem lança exceção', () => {
+      localStorageMock.getItem.mockImplementation(() => {
+        throw new Error('localStorage indisponível')
+      })
+      const r = store.get('qualquer', { padrao: true })
+      expect(r).toEqual({ padrao: true })
+    })
+
+    it('get retorna undefined quando localStorage.getItem lança exceção e sem default', () => {
+      localStorageMock.getItem.mockImplementation(() => {
+        throw new Error('localStorage indisponível')
+      })
+      const r = store.get('qualquer')
+      expect(r).toBeUndefined()
+    })
   })
 })
