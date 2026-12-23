@@ -1,71 +1,121 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import fs from 'fs'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
-/* Testes de unidade para nuvem.js: Firebase REST Auth + Firestore.
-   Verifica a estrutura do arquivo e funções puras. */
+/* Testes de unidade de nuvem.js: Firebase REST Auth + Firestore.
+   O módulo é um IIFE que expõe window.Nuvem. Testamos funções puras. */
 
 describe('nuvem.js - Firebase REST', () => {
   beforeEach(() => {
+    vi.resetModules()
     document.body.innerHTML = ''
+    delete (window as any).Nuvem
+    delete (window as any).QuizLista
+    delete (window as any).NUVEM_CONFIG
+    ;(window as any).QuizLista = { prefixos: () => ['mec', 'onda'] }
+    ;(window as any).localStorage = {
+      getItem: vi.fn(() => null),
+      setItem: vi.fn(),
+      removeItem: vi.fn(),
+      clear: vi.fn(),
+      key: vi.fn(() => null),
+    }
   })
 
   afterEach(() => {
     document.body.innerHTML = ''
+    delete (window as any).Nuvem
+    delete (window as any).QuizLista
+    delete (window as any).NUVEM_CONFIG
   })
 
-  it('arquivo nuvem.js existe', () => {
-    expect(fs.existsSync('nuvem.js')).toBe(true)
+  it('expõe window.Nuvem com métodos esperados', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(typeof N.ativo).toBe('function')
+    expect(typeof N.logado).toBe('function')
+    expect(typeof N.codigo).toBe('function')
+    expect(typeof N.ultima).toBe('function')
+    expect(typeof N.entrar).toBe('function')
+    expect(typeof N.sair).toBe('function')
+    expect(typeof N.sincronizar).toBe('function')
+    expect(typeof N._norm).toBe('function')
+    expect(typeof N._juntar).toBe('function')
   })
 
-  it('contém IIFE que define window.Nuvem', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('(function () {')
-    expect(conteudo).toContain('window.Nuvem = {')
+  it('ativo() retorna false sem configuração', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N.ativo()).toBe(false)
   })
 
-  it('contém função ativo()', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('ativo: ativo')
-    expect(conteudo).toContain('function ativo()')
+  it('ativo() retorna true com apiKey e projectId', async () => {
+    ;(window as any).NUVEM_CONFIG = { apiKey: 'x', projectId: 'y' }
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N.ativo()).toBe(true)
   })
 
-  it('contém função norm() para normalizar códigos', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('_norm: norm')
-    expect(conteudo).toContain('function norm(c)')
+  it('logado() retorna false sem sessão', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N.logado()).toBe(false)
   })
 
-  it('contém função email() para gerar endereço', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('function email(c)')
-    expect(conteudo).toContain('@alunos.quizfisica.app')
+  it('codigo() retorna string vazia sem sessão', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N.codigo()).toBe('')
   })
 
-  it('contém função sessao() para ler localStorage', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('function sessao()')
-    expect(conteudo).toContain('ler(KS, null)')
+  it('ultima() retorna 0 sem sessão', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N.ultima()).toBe(0)
   })
 
-  it('contém funções de sincronização', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('sincronizar')
-    expect(conteudo).toContain('baixar')
-    expect(conteudo).toContain('enviar')
+  it('norm() normaliza códigos (maiúsculas, alfanumérico)', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N._norm('abc123')).toBe('ABC123')
+    expect(N._norm('a-b c!')).toBe('ABC')
+    expect(N._norm('')).toBe('')
+    expect(N._norm(null)).toBe('')
   })
 
-  it('usa QuizLista.prefixos() para obter prefixos', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('QuizLista.prefixos()')
+  it('norm() é usada para gerar o email internamente', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(N._norm('ABC123')).toBe('ABC123')
   })
 
-  it('contém função entrar() para autenticação', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('entrar: function (cod)')
+  it('juntar() mescla perfis locais e da nuvem', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    const local = { perfil: { abc: [10, 5, 3] }, q: {} }
+    const nuvem = { perfil: { abc: [8, 8, 2], def: [20, 10, 5] }, q: {} }
+    const r = N._juntar(local, nuvem)
+    expect(r.perfil.abc[0]).toBe(10) // mantém o maior
+    expect(r.perfil.def[0]).toBe(20) // só na nuvem
   })
 
-  it('contém função sair() para limpar sessão', () => {
-    const conteudo = fs.readFileSync('nuvem.js', 'utf8')
-    expect(conteudo).toContain('sair: function ()')
+  it('juntar() limita notas a 9999 e ajusta nota menor ou igual', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    const local = { perfil: { abc: [10000, 5, 3] }, q: {} }
+    const nuvem = { perfil: {}, q: {} }
+    const r = N._juntar(local, nuvem)
+    expect(r.perfil.abc[0]).toBe(9999) // limitado
+    expect(r.perfil.abc[1]).toBe(5) // nota menor <= nota maior
+  })
+
+  it('entrar() rejeita quando não configurado', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    await expect(N.entrar('abc12345')).rejects.toThrow('não está configurada')
+  })
+
+  it('sair() limpa sessão e token', async () => {
+    await import('../../nuvem.js')
+    const N = (window as any).Nuvem
+    expect(() => N.sair()).not.toThrow()
   })
 })

@@ -107,7 +107,7 @@ describe('AppPerfil - perfilUI', () => {
     }
   })
 
-  it('botão nent chama Nuvem.entrar com código', () => {
+  it('botão nent chama Nuvem.entrar quando clicado', () => {
     const entrar = vi.fn(() => Promise.resolve('ok'))
     ;(window as any).Nuvem.entrar = entrar
     ;(window as any).Perfil.ler = vi.fn(() => ({}))

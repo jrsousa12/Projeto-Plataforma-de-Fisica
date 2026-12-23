@@ -11,6 +11,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `quizzes.js` | **Lista única dos quizzes**: nome, arquivos e onde cada um guarda o progresso (veja "Acrescentar um quiz") |
 | `style.css` | Visual: base, paletas, tema minimalista e escolha do modo |
 | `estilo-escolar.css`, `estilo-extras.css`, `estilo-telas.css` | Visual, continuação (nesta ordem): visual escolar e menus; extras, cartões e animações; resultado, desempenho, fontes e cores de cada área |
+| `estilo-abas.css` | Visual das abas de navegação entre telas (Quiz, Laboratório, Textos) |
 | `script.js` | Lógica do quiz (início da rodada, pergunta, resposta, fim da rodada, níveis) |
 | `app-graficos.js` | Gráficos de desempenho do histórico |
 | `app-historico.js` | Tela de histórico e desempenho |
@@ -24,7 +25,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-revisao.js` | Rever perguntas já respondidas (botão Anterior do modo estudo) |
 | `app-sessao.js` | Guardar e retomar o quiz de onde parou; tela de Fontes de referência |
 | `app-textos.js` | Biblioteca de textos explicativos (busca e filtros por assunto) |
-| `app-lab-audio.js`, `app-lab-eletro.js`, `app-lab-eletrodinamica.js`, `app-lab-fenomeno.js`, `app-lab-figuras.js`, `app-lab-fluidos-experimento.js`, `app-lab-mecanica.js`, `app-lab-meios.js`, `app-lab-microfone.js`, `app-lab-ondulatoria.js`, `app-lab-optica.js`, `app-lab-osciloscopio.js`, `app-lab-paineis.js`, `app-lab-ressonancia.js`, `app-lab-termo.js`, `app-lab.js` | Laboratório por área: experimentos interativos e animações reaproveitadas |
+| `app-lab-audio.js`, `app-lab-campos.js`, `app-lab-circuitos.js`, `app-lab-eletro.js`, `app-lab-eletrodinamica.js`, `app-lab-fenomeno.js`, `app-lab-figuras.js`, `app-lab-fluidos-experimento.js`, `app-lab-mecanica.js`, `app-lab-meios.js`, `app-lab-microfone.js`, `app-lab-ondulatoria.js`, `app-lab-optica.js`, `app-lab-osciloscopio.js`, `app-lab-paineis.js`, `app-lab-ressonancia.js`, `app-lab-termo.js`, `app-lab.js` | Laboratório por área: experimentos interativos e animações reaproveitadas |
 | `estilo-lab.css` | Visual dos experimentos e animações do Laboratório |
 | `app-telas.js` | Navegação entre telas (endereços #nome, botão voltar, aviso de sair do quiz) |
 | `app-relogio.js` | Relógio do quiz (tempo da rodada, pausa e tempo por pergunta no cronometrado) |
@@ -36,6 +37,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-compartilhar.js` | Botão Compartilhar resultado (compartilha, copia ou mostra o texto) |
 | `app-meta.js` | Meta diária de questões |
 | `app-nav.js` | Barra de navegação inferior e seleção de áreas |
+| `app-navegacao.js` | Navegação entre abas (Quiz, Laboratório e Textos) |
 | `app-escolha.js` | Tela de escolha do quiz e início (?q=...) |
 | `app-subscritos.js` | Subscritos nas temperaturas (TC, TF, TK) |
 | `app-sombra.js` | Sombra da barra superior ao rolar |
@@ -71,8 +73,8 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `icon-192.png`, `icon-512.png`, `icon.svg`, `manifest.webmanifest`, `sw.js` | Instalação no celular e uso sem internet |
 | `package-lock.json`, `package.json`, `vitest.config.ts` | Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração |
 | `tests/fixtures/banco.ts`, `tests/setup.ts`, `tests/utils/dom.ts` | Testes Vitest: ajudantes (DOM simulado, banco de teste e mocks globais) |
-| `tests/unit/app-armazenamento.test.ts`, `tests/unit/app-relogio.test.ts`, `tests/unit/app-resultado.test.ts`, `tests/unit/app-sorteio.test.ts`, `tests/unit/eq.test.ts`, `tests/unit/fx.test.ts`, `tests/unit/perfil.test.ts` | Testes Vitest unitários dos módulos do quiz |
-| `tests/integration/caderno-armazenamento.test.ts`, `tests/integration/historico-perfil.test.ts`, `tests/integration/relogio-resultado.test.ts`, `tests/integration/rodada-resultado.test.ts`, `tests/integration/sorteio-perfil.test.ts` | Testes Vitest de integração entre módulos (rodada, relógio, caderno, histórico) |
+| `tests/unit/app-animacao.test.ts`, `tests/unit/app-armazenamento.test.ts`, `tests/unit/app-cartoes.test.ts`, `tests/unit/app-compartilhar.test.ts`, `tests/unit/app-escolha-import.test.ts`, `tests/unit/app-escolha.test.ts`, `tests/unit/app-folha.test.ts`, `tests/unit/app-lab-audio-microfone-ressonancia.test.ts`, `tests/unit/app-lab-audio.test.ts`, `tests/unit/app-lab-campos.test.ts`, `tests/unit/app-lab-circuitos.test.ts`, `tests/unit/app-lab-eletro-meios.test.ts`, `tests/unit/app-lab-eletro.test.ts`, `tests/unit/app-lab-eletrodinamica.test.ts`, `tests/unit/app-lab-fenomeno.test.ts`, `tests/unit/app-lab-figuras.test.ts`, `tests/unit/app-lab-fluidos-eletrodinamica.test.ts`, `tests/unit/app-lab-fluidos-experimento.test.ts`, `tests/unit/app-lab-mecanica-termo.test.ts`, `tests/unit/app-lab-mecanica.test.ts`, `tests/unit/app-lab-meios.test.ts`, `tests/unit/app-lab-microfone.test.ts`, `tests/unit/app-lab-ondulatoria.test.ts`, `tests/unit/app-lab-optica-eletro-ondulatoria.test.ts`, `tests/unit/app-lab-optica.test.ts`, `tests/unit/app-lab-osciloscopio.test.ts`, `tests/unit/app-lab-paineis-figuras.test.ts`, `tests/unit/app-lab-paineis.test.ts`, `tests/unit/app-lab-ressonancia.test.ts`, `tests/unit/app-lab-termo.test.ts`, `tests/unit/app-lab.test.ts`, `tests/unit/app-meta.test.ts`, `tests/unit/app-nav.test.ts`, `tests/unit/app-navegacao.test.ts`, `tests/unit/app-numeros.test.ts`, `tests/unit/app-perfil.test.ts`, `tests/unit/app-relatorio.test.ts`, `tests/unit/app-relogio.test.ts`, `tests/unit/app-resultado.test.ts`, `tests/unit/app-sessao.test.ts`, `tests/unit/app-sombra.test.ts`, `tests/unit/app-sorteio.test.ts`, `tests/unit/app-subscritos.test.ts`, `tests/unit/banco-extra.test.ts`, `tests/unit/banco-proprio.test.ts`, `tests/unit/editor.test.ts`, `tests/unit/eq.test.ts`, `tests/unit/figuras.test.ts`, `tests/unit/firebase-config.test.ts`, `tests/unit/fx.test.ts`, `tests/unit/nuvem.test.ts`, `tests/unit/perfil.test.ts`, `tests/unit/quiz-config.test.ts`, `tests/unit/quizzes.test.ts`, `tests/unit/sw.test.ts`, `tests/unit/validacao.test.ts`, `tests/unit/validar-banco.test.ts` | Testes Vitest unitários dos módulos do quiz |
+| `tests/integration/app-nav.test.ts`, `tests/integration/app-retorno.test.ts`, `tests/integration/app-sombra.test.ts`, `tests/integration/app-subscritos.test.ts`, `tests/integration/app-telas-completo.test.ts`, `tests/integration/app-telas.test.ts`, `tests/integration/app-textos.test.ts`, `tests/integration/caderno-armazenamento.test.ts`, `tests/integration/fontes.test.ts`, `tests/integration/historico-perfil.test.ts`, `tests/integration/relogio-resultado.test.ts`, `tests/integration/revisao.test.ts`, `tests/integration/rodada-resultado.test.ts`, `tests/integration/sessao.test.ts`, `tests/integration/sorteio-perfil.test.ts` | Testes Vitest de integração entre módulos (rodada, relógio, caderno, histórico) |
 <!-- ARQUIVOS:FIM -->
 
 ## Publicar no GitHub Pages

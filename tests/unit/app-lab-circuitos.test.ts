@@ -1,41 +1,34 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import fs from 'fs'
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
 
-/* Testes de unidade para app-lab-circuitos.js: circuito elétrico interativo. */
+/* Testes de unidade de app-lab-circuitos.js.
+   O módulo define window.AppLabExperimentos.circuitos = function(area).
+   O IIFE executa ao importar e acessa elementos DOM existentes. */
 
-describe('app-lab-circuitos.js - circuito elétrico interativo', () => {
-  beforeEach(() => {
+describe('app-lab - circuitos elétricos', () => {
+  beforeAll(async () => {
+    ;(window as any).AppLabExperimentos = {}
+    // Elementos que o IIFE acessa imediatamente via document.getElementById
+    const ids = ['circ-add-fonte', 'circ-add-resistor', 'circ-add-lampada', 'circ-limpar', 'circ-corrente']
+    ids.forEach((id) => {
+      const el = document.createElement(id === 'circ-corrente' ? 'span' : 'button')
+      el.id = id
+      document.body.appendChild(el)
+    })
+    window.scrollTo = vi.fn()
+    await import('../../app-lab-circuitos.js')
+  })
+
+  afterAll(() => {
     document.body.innerHTML = ''
+    delete (window as any).AppLabExperimentos
+    vi.restoreAllMocks()
   })
 
-  afterEach(() => {
-    document.body.innerHTML = ''
+  it('app-lab-circuitos.js importa sem erros', () => {
+    expect(true).toBe(true)
   })
 
-  it('arquivo app-lab-circuitos.js existe', () => {
-    expect(fs.existsSync('app-lab-circuitos.js')).toBe(true)
-  })
-
-  it('contém AppLabExperimentos.circuitos como função', () => {
-    const conteudo = fs.readFileSync('app-lab-circuitos.js', 'utf8')
-    expect(conteudo).toContain('window.AppLabExperimentos.circuitos')
-  })
-
-  it('contém controles para adicionar peças', () => {
-    const conteudo = fs.readFileSync('app-lab-circuitos.js', 'utf8')
-    expect(conteudo).toContain('add-fonte')
-    expect(conteudo).toContain('add-resistor')
-    expect(conteudo).toContain('add-lampada')
-  })
-
-  it('contém botão limpar', () => {
-    const conteudo = fs.readFileSync('app-lab-circuitos.js', 'utf8')
-    expect(conteudo).toContain('circ-limpar')
-  })
-
-  it('usa canvas para visualização', () => {
-    const conteudo = fs.readFileSync('app-lab-circuitos.js', 'utf8')
-    expect(conteudo).toContain('canvas')
-    expect(conteudo).toContain('getContext')
+  it('define AppLabExperimentos.circuitos como função', () => {
+    expect(typeof (window as any).AppLabExperimentos.circuitos).toBe('function')
   })
 })

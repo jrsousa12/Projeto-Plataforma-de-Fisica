@@ -1,47 +1,58 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import fs from 'fs'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
-/* Testes de unidade para app-cartoes.js: cartões de revisão.
-   Verifica a estrutura do arquivo. */
+/* Testes de unidade de app-cartoes.js.
+   O módulo é um IIFE que executa ao importar; precisa dos elementos DOM
+   (cdeck, dk0, dk1, fc, cc) existentes ANTES do import. */
 
-describe('app-cartoes.js - cartões de revisão', () => {
+describe('app-cartoes - cartões de revisão', () => {
   beforeEach(() => {
+    vi.resetModules()
     document.body.innerHTML = ''
+    delete (window as any).AppCartoes
+    delete (window as any).AV
+    delete (window as any).Eq
+    ;(window as any).AV = {}
+    ;(window as any).Eq = { set: vi.fn((el: any, tx: string) => { el.textContent = tx }) }
+
+    // Elementos que o IIFE acessa imediatamente
+    const ids = ['cdeck', 'dk0', 'dk1', 'fc', 'cc', 'fopen', 'cflip', 'cnext', 'cshuf', 'cback']
+    ids.forEach((id) => {
+      const el = document.createElement('div')
+      el.id = id
+      document.body.appendChild(el)
+    })
   })
 
   afterEach(() => {
     document.body.innerHTML = ''
+    delete (window as any).AppCartoes
+    delete (window as any).AV
+    delete (window as any).Eq
   })
 
-  it('arquivo app-cartoes.js existe', () => {
-    expect(fs.existsSync('app-cartoes.js')).toBe(true)
+  function $ (id: string): HTMLElement {
+    return document.getElementById(id) as HTMLElement
+  }
+
+  it('expõe window.AppCartoes como função', async () => {
+    await import('../../app-cartoes.js')
+    expect(typeof (window as any).AppCartoes).toBe('function')
   })
 
-  it('contém AppCartoes como função', () => {
-    const conteudo = fs.readFileSync('app-cartoes.js', 'utf8')
-    expect(conteudo).toContain('window.AppCartoes')
-  })
-
-  it('contém CARTOS array', () => {
-    const conteudo = fs.readFileSync('app-cartoes.js', 'utf8')
-    expect(conteudo).toContain('CARDS')
-  })
-
-  it('contém funções de embaralhar e trocar baralho', () => {
-    const conteudo = fs.readFileSync('app-cartoes.js', 'utf8')
-    expect(conteudo).toContain('shuf')
-    expect(conteudo).toContain('setDeck')
-  })
-
-  it('contém funções de virar e avançar cartão', () => {
-    const conteudo = fs.readFileSync('app-cartoes.js', 'utf8')
-    expect(conteudo).toContain('flip')
-    expect(conteudo).toContain('next')
-  })
-
-  it('contém função de encerrar/voltar', () => {
-    const conteudo = fs.readFileSync('app-cartoes.js', 'utf8')
-    expect(conteudo).toContain('exit')
-    expect(conteudo).toContain('goHome')
+  it('AppCartoes aceita configuração com QZ', async () => {
+    await import('../../app-cartoes.js')
+    const AppCartoes = (window as any).AppCartoes
+    const c = {
+      $,
+      QZ: {
+        nome: 'Mecânica',
+        cards: [['Conceito', 'Definição do conceito']],
+        curio: [['Curiosidade', 'Texto da curiosidade']],
+      },
+      shuf: (arr: any[]) => arr,
+      goHome: vi.fn(),
+      openOnly: vi.fn(),
+    }
+    expect(() => AppCartoes(c)).not.toThrow()
   })
 })

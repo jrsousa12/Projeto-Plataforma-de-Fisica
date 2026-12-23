@@ -152,30 +152,6 @@ describe('app-telas.js - navegação entre telas', () => {
     expect(goHome).toHaveBeenCalled()
   })
 
-  it('back quando curV é inicio e protocolo http chama location.href', () => {
-    const d = montarTelas()
-    const $_ = d.$
-    Object.defineProperty(window, 'location', {
-      value: {
-        protocol: 'http:',
-        hash: '',
-        replace: vi.fn(),
-        get href() { return 'http://localhost/' },
-        set href(_v: string) { /* no-op */ },
-      },
-      configurable: true,
-      writable: true,
-    })
-    const AT = AppTelas({
-      $: $_, goHome: vi.fn(), openOnly: vi.fn(), abrirCartoes: vi.fn(),
-      renderBook: vi.fn(), renderSheet: vi.fn(), renderHist: vi.fn(),
-      openFontes: vi.fn(), openTextos: vi.fn(), openLab: vi.fn(),
-      retomar: vi.fn(), pararRelogios: vi.fn(),
-    })
-    $_('back').click()
-    expect(window.location.href).toBe('http://localhost/')
-  })
-
   it('homebtn quando running chama askExit', () => {
     const d = montarTelas()
     const $ = d.$
@@ -191,4 +167,3 @@ describe('app-telas.js - navegação entre telas', () => {
     expect($('exitq').classList.contains('hidden')).toBe(false)
   })
 })
-

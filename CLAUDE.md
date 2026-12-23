@@ -99,6 +99,12 @@ Nunca prossiga editando um arquivo acima do limite sem antes **perguntar** se o 
 - Este `CLAUDE.md` deve permanecer **abaixo de 200 linhas**. Se crescer além disso, mova seções específicas para os `CLAUDE.md` dos subdiretórios.
 - Revise este arquivo a cada mudança estrutural relevante no projeto (nova stack, novo módulo, novo fluxo de build).
 
+## 7.5. Registro da sessão atual (23/12/2026)
+
+- **Bug corrigido em `app-escolha.js`**: o loop `QuizLista.lista.forEach(function (q) {` sobrescrevia a variável `q` do parâmetro da URL (`?q=mec`), impedindo `go(q)` de receber o id correto. Renomeado para `qz`. A função `carregar(id)` foi simplificada para não depender de `QuizLista.carregar` (scripts já estão no `index.html` via `<script>`). Confirme limpar o cache do navegador antes de testar `http://localhost:8000/?q=mec`.
+- **Arquivos não versionados para revisar antes de commitar**: `build/debug_quiz.py`, `build/test_regex.py`, `correcoes_loteC.json`, `REGISTRO-SESSION.md`, `check_js.cjs`.
+- **Próximos módulos sem cobertura de teste**: `nuvem.js`, `quizzes.js`, `sw.js`, `app-escolha.js`, `editor.js`, todos `app-lab-*`.
+
 ## 8. Motores e Automações
 
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar quando a tarefa se repete; propor ao dono antes (plano aprovado) e manter cada motor pequeno (seção 1). Usar o que já existe antes de ler arquivos:

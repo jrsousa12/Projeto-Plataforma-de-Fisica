@@ -5,29 +5,52 @@
     q = m && m[1];
   /* arquivos de cada quiz: só os do quiz escolhido são carregados (no arquivo único eles já vêm embutidos) */
   var ARQ = {};
-  QuizLista.lista.forEach(function (q) {
-    ARQ[q.id] = q.arquivos;
+  QuizLista.lista.forEach(function (qz) {
+    ARQ[qz.id] = qz.arquivos;
   });
+  /* Todos os scripts já estão carregados via <script> no index.html.
+     Só precisamos garantir que o banco e a configuração do quiz estejam prontos. */
   function carregar(id) {
-    if (window.QUIZZES && window.QUIZZES[id]) return Promise.resolve();
-    return QuizLista.carregar(ARQ[id]).then(function () {
-      if (window.BancoExtra) window.BancoExtra.registrar(id);
+    return new Promise(function (ok) {
+      if (window.QUIZZES && window.QUIZZES[id]) return ok();
+      // Se não estiver carregado ainda (caso raro), tenta carregar via QuizLista
+      if (QuizLista && QuizLista.carregar) {
+        QuizLista.carregar(ARQ[id] || []).then(function () {
+          ok();
+        }).catch(function () {
+          ok(); // ignora erro, segue mesmo assim
+        });
+      } else {
+        ok();
+      }
     });
   }
   function go(id) {
     carregar(id)
       .then(function () {
         document.body.classList.remove("pre");
+        if (!window.QUIZZES || !window.QUIZZES[id]) {
+          var l = document.getElementById("landing");
+          if (l) {
+            var p = document.createElement("p");
+            p.className = "msg no";
+            p.textContent = "Quiz \"" + id + "\" não encontrado. Arquivo quiz-" + id + ".js não carregado.";
+            l.appendChild(p);
+          }
+          console.error("window.QUIZZES[" + id + "] não definido após carregar");
+          return;
+        }
         window.__boot(id);
       })
-      .catch(function () {
+      .catch(function (e) {
         var l = document.getElementById("landing");
         if (l) {
           var p = document.createElement("p");
           p.className = "msg no";
-          p.textContent = "Não foi possível carregar este quiz. Confira a conexão e tente de novo.";
+          p.textContent = "Não foi possível carregar este quiz: " + (e && e.message ? e.message : String(e)) + ". Confira a conexão e tente de novo.";
           l.appendChild(p);
         }
+        console.error("Erro ao carregar quiz " + id + ":", e);
       });
   }
   /* Tela inicial: progresso, medalhas e sequência de dias, calculados só com os dados já guardados neste aparelho */
@@ -214,7 +237,6 @@
     var c = h.getAttribute("data-pal") || "indigo",
       n = PALS[(PALS.indexOf(c) + 1) % PALS.length];
     h.setAttribute("data-pal", n);
-    ls("pal", n);
     var bt = $("pal");
     bt.textContent = { indigo: "Índigo", floresta: "Floresta", grafite: "Grafite" }[n];
     setTimeout(function () {
@@ -223,6 +245,14 @@
   };
   if (q && ARQ[q]) {
     go(q);
+  } else {
+    var l = document.getElementById("landing");
+    if (l) {
+      var p = document.createElement("p");
+      p.className = "msg no";
+      p.textContent = "Quiz \"" + (q || "desconhecido") + "\" não encontrado. QuizLista disponível: " + (window.QuizLista ? window.QuizLista.lista.map(function(x){return x.id;}).join(",") : "não definido");
+      l.appendChild(p);
+    }
   }
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     var ofl = function (t, c) {
