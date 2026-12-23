@@ -29,7 +29,8 @@
         "figuras-animq-conceito.js",
         "figuras-fenomeno-base.js",
         "figuras-fenomeno-eletro.js",
-        "app-lab-circuitos.js"
+        "app-lab-circuitos.js",
+        "app-lab-campos.js"
       ],
     },
     {
