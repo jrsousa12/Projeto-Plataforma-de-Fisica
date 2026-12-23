@@ -214,8 +214,13 @@ window.__boot = function (id) {
     $("q").textContent = G ? G.q : d.q;
     var fg = $("fig");
     if (d.f) {
-      fg.innerHTML =
-        '<svg viewBox="0 0 320 140" role="img" aria-label="' + esc(FIG[d.f].a) + '">' + FIG[d.f].s + "</svg>";
+      if (/\.(png|jpg|jpeg|webp)$/i.test(d.f)) {
+        /* imagem externa (PNG/JPG) gerada pelo conversor de Word/PDF */
+        fg.innerHTML = '<img src="' + esc(d.f) + '" role="img" aria-label="figura da questão" style="max-width:100%;height:auto;border-radius:10px">';
+      } else {
+        fg.innerHTML =
+          '<svg viewBox="0 0 320 140" role="img" aria-label="' + esc(FIG[d.f].a) + '">' + FIG[d.f].s + "</svg>";
+      }
       fg.classList.remove("hidden");
     } else {
       fg.classList.add("hidden");
