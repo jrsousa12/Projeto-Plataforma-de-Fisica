@@ -7,10 +7,10 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
 
 ## 0. Contexto do Projeto
 
-- **Stack**: site estático HTML/CSS/JS puro (PWA com `sw.js`), sem framework nem npm; Firebase opcional (`nuvem.js`). Ferramentas e testes em Python 3.12 + Playwright (`build/`). Publicado no GitHub Pages.
+- **Stack**: site estático HTML/CSS/JS puro (PWA com `sw.js`), sem framework; Firebase opcional (`nuvem.js`). Ferramentas e testes de navegador em Python 3.12 + Playwright (`build/`); testes unitários e de integração em Vitest + jsdom (`npm test`, `tests/`). Publicado no GitHub Pages.
 - **Comandos úteis**:
   - Build: `bash build/tudo.sh` (arquivo único, versão do cache, validação, README)
-  - Testes: `node validar-banco.js` (rápido); `cd build && python3 testes.py --mudou` (só o que mudou, durante a tarefa); `python3 testes.py` (todos, ~15 min, no fim)
+  - Testes: `npm test` (Vitest, segundos); `node validar-banco.js` (rápido); `cd build && python3 testes.py --mudou` (só o que mudou, durante a tarefa); `python3 testes.py` (todos, ~15 min, no fim)
   - Lint: `for f in *.js; do node --check "$f"; done` (só sintaxe; não há linter)
 - **Convenções**:
   - Nomes e comentários em português; arquivos com prefixo por área (`perguntas-*`, `quiz-*`, `figuras-*`).
@@ -121,6 +121,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Revisão em lote**: `build/revisao.py`, `build/captura_real.py ID...`.
 - **Memória**: `build/IDEIAS.md` e `NOTAS.md` (Pendências).
 - **Travas e barra**: `.claude/settings.json` + `.claude/hooks/` (bloqueia ler bancos; barra mostra % do contexto; `session-start.sh` confere Playwright e TypeScript na nuvem). Só funcionam no Claude Code: na Antigravity, seguir a trava à mão (nunca abrir nem dar `grep` nos `perguntas-*.js`).
+- **Testes Vitest**: testes unitários e de integração em `tests/` (unit/ e integration/), rodam com `npm test`. Configuração em `vitest.config.ts` e `tests/setup.ts`. Cobertura com `npm run test:coverage`. CI em `.github/workflows/validar.yml` (job `testes-vitest`).
 
 ## 9. Recursos de Apoio (usar antes de criar ou pesquisar)
 

@@ -68,11 +68,15 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["fx.js"], "Som, vibração e confete"),
  (["eq.js"], "Mostra divisões \"a / b\" como fração empilhada (explicações, dicas, cartões e animações)"),
  (["manifest.webmanifest", "sw.js", "icon-*.png", "icon.svg"], "Instalação no celular e uso sem internet"),
+ (["package.json", "package-lock.json", "vitest.config.ts"], "Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração"),
+ (["tests/setup.ts", "tests/utils/*.ts", "tests/fixtures/*.ts"], "Testes Vitest: ajudantes (DOM simulado, banco de teste e mocks globais)"),
+ (["tests/unit/*.test.ts"], "Testes Vitest unitários dos módulos do quiz"),
+ (["tests/integration/*.test.ts"], "Testes Vitest de integração entre módulos (rodada, relógio, caderno, histórico)"),
 ]
 def arquivos():
     r = []
     for raiz, ds, fs in os.walk(APP):
-        ds[:] = [d for d in ds if d not in (".git", "__pycache__") and not (raiz == APP and d == "build")]  # build/ são ferramentas, não o app
+        ds[:] = [d for d in ds if d not in (".git", "__pycache__", "node_modules", "coverage", ".vscode") and not (raiz == APP and d == "build")]  # build/ e pastas geradas não fazem parte do app
         for f in fs:
             rel = os.path.relpath(os.path.join(raiz, f), APP).replace(os.sep, "/")
             if rel not in ("README.md", ".gitignore", "CLAUDE.md", "GEMINI.md", "NOTAS.md") and not f.startswith("_") and not f.endswith(".pyc"): r.append(rel)

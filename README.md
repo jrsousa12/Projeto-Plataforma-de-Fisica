@@ -23,6 +23,9 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-sorteio.js` | Sorteio das questões da rodada (áreas, nível, reforço do caderno) |
 | `app-revisao.js` | Rever perguntas já respondidas (botão Anterior do modo estudo) |
 | `app-sessao.js` | Guardar e retomar o quiz de onde parou; tela de Fontes de referência |
+| `app-textos.js` | Biblioteca de textos explicativos (busca e filtros por assunto) |
+| `app-lab-audio.js`, `app-lab-eletro.js`, `app-lab-eletrodinamica.js`, `app-lab-fenomeno.js`, `app-lab-figuras.js`, `app-lab-fluidos-experimento.js`, `app-lab-mecanica.js`, `app-lab-meios.js`, `app-lab-microfone.js`, `app-lab-ondulatoria.js`, `app-lab-optica.js`, `app-lab-osciloscopio.js`, `app-lab-paineis.js`, `app-lab-ressonancia.js`, `app-lab-termo.js`, `app-lab.js` | Laboratório por área: experimentos interativos e animações reaproveitadas |
+| `estilo-lab.css` | Visual dos experimentos e animações do Laboratório |
 | `app-telas.js` | Navegação entre telas (endereços #nome, botão voltar, aviso de sair do quiz) |
 | `app-relogio.js` | Relógio do quiz (tempo da rodada, pausa e tempo por pergunta no cronometrado) |
 | `app-resultado.js` | Tela do resultado (nota, desempenho por área, revisão das erradas e ranking) |
@@ -66,6 +69,10 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `fx.js` | Som, vibração e confete |
 | `eq.js` | Mostra divisões "a / b" como fração empilhada (explicações, dicas, cartões e animações) |
 | `icon-192.png`, `icon-512.png`, `icon.svg`, `manifest.webmanifest`, `sw.js` | Instalação no celular e uso sem internet |
+| `package-lock.json`, `package.json`, `vitest.config.ts` | Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração |
+| `tests/fixtures/banco.ts`, `tests/setup.ts`, `tests/utils/dom.ts` | Testes Vitest: ajudantes (DOM simulado, banco de teste e mocks globais) |
+| `tests/unit/app-armazenamento.test.ts`, `tests/unit/app-relogio.test.ts`, `tests/unit/app-resultado.test.ts`, `tests/unit/app-sorteio.test.ts`, `tests/unit/eq.test.ts`, `tests/unit/fx.test.ts`, `tests/unit/perfil.test.ts` | Testes Vitest unitários dos módulos do quiz |
+| `tests/integration/caderno-armazenamento.test.ts`, `tests/integration/historico-perfil.test.ts`, `tests/integration/relogio-resultado.test.ts`, `tests/integration/rodada-resultado.test.ts`, `tests/integration/sorteio-perfil.test.ts` | Testes Vitest de integração entre módulos (rodada, relógio, caderno, histórico) |
 <!-- ARQUIVOS:FIM -->
 
 ## Publicar no GitHub Pages

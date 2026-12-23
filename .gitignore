@@ -5,3 +5,9 @@ build/revisao/
 build/wrap_bundle.html
 build/npm/
 build/saida/
+
+# Node.js / Vitest
+node_modules/
+coverage/
+*.log
+npm-debug.log*
