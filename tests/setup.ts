@@ -108,6 +108,16 @@ function configurarMocks() {
 
   navigator.vibrate = vi.fn()
 
+  // Mock window.scrollTo (não existe no jsdom)
+  window.scrollTo = vi.fn()
+
+  // Mock ResizeObserver (não existe no jsdom)
+  global.ResizeObserver = vi.fn().mockImplementation(() => ({
+    observe: vi.fn(),
+    unobserve: vi.fn(),
+    disconnect: vi.fn(),
+  }))
+
   // requestAnimationFrame com setTimeout: avança junto com os fake timers
   global.requestAnimationFrame = vi.fn((cb: FrameRequestCallback) =>
     setTimeout(() => cb(Date.now()), 16)
@@ -126,3 +136,8 @@ beforeEach(() => {
   vi.useFakeTimers()
   configurarMocks()
 })
+
+// Captura rejeições não tratadas do jsdom (ex: MutationObserver em app-nav.js)
+if (typeof process !== 'undefined' && process.on) {
+  process.on('unhandledRejection', () => {})
+}

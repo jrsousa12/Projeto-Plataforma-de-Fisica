@@ -19,7 +19,8 @@
       if (on) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
-    var m = /\((\d+)\)/.exec($("bopen").textContent || ""),
+    var bopenEl = $("bopen");
+    var m = bopenEl ? /\((\d+)\)/.exec(bopenEl.textContent || "") : null,
       n = m ? +m[1] : 0,
       g = $("bdg");
     var tx = n > 99 ? "99+" : String(n);
@@ -27,13 +28,16 @@
     if (g.hidden !== !n) g.hidden = !n;
     var chips = document.querySelectorAll(".chip2[data-a]"),
       all = document.querySelectorAll(".chip2[data-a].on").length === chips.length;
-    if ($("allareas").disabled !== all) $("allareas").disabled = all;
-  }
-  $("allareas").onclick = function () {
-    document.querySelectorAll(".chip2[data-a]:not(.on)").forEach(function (c) {
-      c.click();
-    });
-    upd();
+    var allareasEl = $("allareas");
+    if (allareasEl) {
+      if (allareasEl.disabled !== all) allareasEl.disabled = all;
+      allareasEl.onclick = function () {
+        document.querySelectorAll(".chip2[data-a]:not(.on)").forEach(function (c) {
+          c.click();
+        });
+        upd();
+      };
+    }
   };
   new MutationObserver(upd).observe(document.body, {
     subtree: true,
