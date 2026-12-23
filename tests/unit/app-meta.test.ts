@@ -88,18 +88,22 @@ describe('AppMeta', () => {
     })
 
     it('mantém no máximo 60 dias no histórico met', () => {
+      // data fixa: o resultado não depende do dia em que o teste roda
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date(2026, 11, 23, 12))
+      const dk = (d: Date) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()
+      // 70 dias já cumpridos, de ontem para trás (hoje ainda não entrou)
       const dias = Array.from({ length: 70 }, (_, i) => {
-        const d = new Date('2026-12-23')
-        d.setDate(d.getDate() - i)
-        return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()
+        const d = new Date(2026, 11, 23, 12)
+        d.setDate(d.getDate() - 70 + i)
+        return dk(d)
       })
-      localStorage.setItem(
-        'eletriz:meta',
-        JSON.stringify({ goal: 1, day: '2026-12-23', n: 0, met: dias })
-      )
+      localStorage.setItem('eletriz:meta', JSON.stringify({ goal: 1, day: dk(new Date()), n: 0, met: dias }))
       Meta.inc()
       const m = JSON.parse(localStorage.getItem('eletriz:meta')!)
-      expect(m.met.length).toBeLessThanOrEqual(60)
+      vi.useRealTimers()
+      expect(m.met.length).toBe(60)
+      expect(m.met[m.met.length - 1]).toBe('2026-12-23')
     })
   })
 

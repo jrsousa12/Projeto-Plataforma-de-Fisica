@@ -24,8 +24,8 @@
       n = m ? +m[1] : 0,
       g = $("bdg");
     var tx = n > 99 ? "99+" : String(n);
-    if (g.textContent !== tx) g.textContent = tx;
-    if (g.hidden !== !n) g.hidden = !n;
+    if (g && g.textContent !== tx) g.textContent = tx;
+    if (g && g.hidden !== !n) g.hidden = !n;
     var chips = document.querySelectorAll(".chip2[data-a]"),
       all = document.querySelectorAll(".chip2[data-a].on").length === chips.length;
     var allareasEl = $("allareas");
