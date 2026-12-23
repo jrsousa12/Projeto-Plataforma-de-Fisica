@@ -102,8 +102,19 @@ Nunca prossiga editando um arquivo acima do limite sem antes **perguntar** se o 
 ## 7.5. Registro da sessão atual (23/12/2026)
 
 - **Bug corrigido em `app-escolha.js`**: o loop `QuizLista.lista.forEach(function (q) {` sobrescrevia a variável `q` do parâmetro da URL (`?q=mec`), impedindo `go(q)` de receber o id correto. Renomeado para `qz`. A função `carregar(id)` foi simplificada para não depender de `QuizLista.carregar` (scripts já estão no `index.html` via `<script>`). Confirme limpar o cache do navegador antes de testar `http://localhost:8000/?q=mec`.
-- **Arquivos não versionados para revisar antes de commitar**: `build/debug_quiz.py`, `build/test_regex.py`, `correcoes_loteC.json`, `REGISTRO-SESSION.md`, `check_js.cjs`.
-- **Próximos módulos sem cobertura de teste**: `nuvem.js`, `quizzes.js`, `sw.js`, `app-escolha.js`, `editor.js`, todos `app-lab-*`.
+- **Arquivos não versionados revisados e commitados**: `build/debug_quiz.py`, `build/test_regex.py`, `correcoes_loteC.json`, `REGISTRO-SESSION.md`, `check_js.cjs`.
+- **Commit publicado**: `b137a52` (38 arquivos, `main` → `origin/main`).
+
+### Plano — o que falta fazer (em ordem)
+
+1. **Verificar o bug corrigido**: limpar cache do navegador e testar `http://localhost:8000/?q=mec` para confirmar que o quiz carrega direto (não fica na tela de escolha).
+2. **Criar testes Vitest** para módulos sem cobertura: `nuvem.js`, `quizzes.js`, `sw.js`, `app-escolha.js`, `editor.js`, todos `app-lab-*` (13 módulos).
+3. **Fechar cobertura parcial**: `app-telas.js` (68.88%), `app-perfil.js` (98.96%), `app-relatorio.js` (92%).
+4. **Migrar `t_*.py` prioritários para Vitest**; manter `t_novas.py` e `t_questao.py`.
+5. **Atualizar `GEMINI.md`**: rodar `python3 build/gerar_gemini.py` (gera do `CLAUDE.md`).
+6. **Validar README**: rodar `python3 build/gerar_readme.py --verificar`.
+7. **Rodar `npm test`**: garantir que nenhum teste quebrou (522+ testes).
+8. **Atualizar `NOTAS.md`** com decisões tomadas nesta sessão.
 
 ## 8. Motores e Automações
 
