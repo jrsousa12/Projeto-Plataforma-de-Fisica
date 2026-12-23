@@ -1,0 +1,74 @@
+/* Estilo para as abas de navegação principal do app (Quiz, Laboratório, Textos) */
+
+/* Container dos botões de aba */
+.app-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 0 8px;
+  overflow-x: auto;
+}
+
+/* Botão de aba individual */
+.app-tab {
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: var(--bg-tertiary, #f0f0f0);
+  color: var(--text-secondary, #666);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.app-tab:hover {
+  background: var(--bg-hover, #e0e0e0);
+  color: var(--text-primary, #333);
+}
+
+.app-tab.on {
+  background: var(--accent, #2563eb);
+  color: var(--text-on-accent, #fff);
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+}
+
+.app-tab[aria-pressed="true"] {
+  background: var(--accent, #2563eb);
+  color: var(--text-on-accent, #fff);
+}
+
+/* Ícone + texto no botão de aba */
+.app-tab .tab-icon {
+  font-size: 1.2rem;
+  margin-right: 4px;
+  display: inline-block;
+}
+
+/* Conteúdo das abas - cada aba ocupa a área principal */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Ajuste responsivo para telas pequenas */
+@media (max-width: 480px) {
+  .app-tabs {
+    gap: 2px;
+    padding: 0 4px;
+  }
+  .app-tab {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+  .app-tab .tab-icon {
+    font-size: 1rem;
+    margin-right: 2px;
+  }
+}

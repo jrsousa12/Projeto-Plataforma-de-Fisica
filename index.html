@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="estilo-extras.css">
 <link rel="stylesheet" href="estilo-telas.css">
 <link rel="stylesheet" href="estilo-lab.css">
+<link rel="stylesheet" href="estilo-abas.css">
 </head>
 <body class="pre">
 <div id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="96" height="96"><b>Quiz de Física</b></div>
@@ -23,6 +24,20 @@
 <header class="hero"><svg class="bg" viewBox="0 0 230 120" aria-hidden="true"><g fill="none" stroke="#f5b700" stroke-width="2"><circle cx="60" cy="60" r="26"/><circle cx="150" cy="40" r="18"/><circle cx="185" cy="90" r="22"/></g></svg>
 <div class="in"><h1>Quiz de Física</h1><p>Escolha o assunto para começar.</p><div class="hst" id="hst"></div></div></header>
 <main>
+  <!-- Abas principais do app: Quiz, Laboratório, Textos -->
+  <div class="app-tabs">
+    <button type="button" class="app-tab on" id="tab-quiz" data-tab="quiz" aria-pressed="true">
+      <span class="tab-icon">🧠</span><span>Quiz</span>
+    </button>
+    <button type="button" class="app-tab" id="tab-lab" data-tab="lab" aria-pressed="false">
+      <span class="tab-icon">🧪</span><span>Laboratório</span>
+    </button>
+    <button type="button" class="app-tab" id="tab-textos" data-tab="textos" aria-pressed="false">
+      <span class="tab-icon">📖</span><span>Textos</span>
+    </button>
+  </div>
+
+  <div class="tab-content" id="tab-quiz-content">
   <div class="bar hidden" id="bar"><span class="chip">Pontos: <b id="pts">0</b></span><span class="chip">Tempo: <b id="tm">00:00</b></span><button type="button" class="chip hidden" id="tpause" aria-pressed="false" aria-label="Pausar o tempo">⏸ Pausar</button><span class="chip hidden" id="stk" aria-live="polite"></span><span class="chip" id="mtc" title="Meta diária de questões"></span></div>
   <div class="dots hidden" id="dots" aria-hidden="true"></div>
   <div class="card hidden" id="exitq" role="alertdialog" aria-label="Sair do quiz"><b>Sair do quiz?</b><p class="exp">Seu progresso nesta rodada será perdido.</p><button class="btn" id="exstay">Continuar o quiz</button><button class="btn alt" id="exleave">Sair e perder o progresso</button></div>
@@ -47,6 +62,8 @@
   <section class="card hidden" id="book"><div class="cnt">Caderno de erros</div><div id="bookbody"></div><textarea id="bkio" rows="3" placeholder="Código do caderno (para exportar ou importar)" class="fld"></textarea><p id="bmsg" style="font-size:.85rem;color:var(--muted);margin:4px 0"></p><button class="btn alt" id="bexp">Exportar caderno</button><button class="btn alt" id="bimp">Importar caderno</button><button class="btn" id="btrain">Treinar com meus erros</button><button class="btn alt" id="bclear">Limpar caderno</button><button class="btn alt" id="bback">Voltar ao início</button></section>
   <section class="card hidden" id="sheet"><div id="sheetbody"></div><button class="btn" id="sprint">Imprimir ou salvar em PDF</button><button class="btn alt" id="snew">Gerar outra lista</button><button class="btn alt" id="sback">Voltar ao início</button></section>
   <section class="card hidden" id="fontes"><button type="button" class="btn alt" id="fback">← Voltar</button><div class="cnt">Fontes de referência</div><button type="button" class="btn hidden" id="fvolta">↩ Voltar ao quiz atual</button><div id="fbody"></div></section>
+  </div>
+  <div class="tab-content" id="tab-textos-content" class="hidden">
   <section class="card hidden" id="textos">
     <div class="cnt">Biblioteca de estudos</div>
     <h2 class="txt-title">Textos explicativos</h2>
@@ -56,6 +73,8 @@
     <div class="txt-filtros" id="txtfiltros" role="group" aria-label="Filtrar textos por assunto"></div>
     <div class="txt-resultados" id="txtresultados" aria-live="polite"></div>
   </section>
+  </div>
+  <div class="tab-content" id="tab-lab-content" class="hidden">
   <section class="card hidden" id="lab"></section>
   <section class="card hidden" id="end">
     <div class="cnt">Resultado final</div>
@@ -65,9 +84,11 @@
 <div class="rdots" id="rdots" aria-label="Resultado de cada pergunta"></div>
 <div class="rins" id="rins"></div>
 <div id="areas"></div><div id="rank2"></div><div id="rev"></div>
-    <button class="btn hidden" id="redo">Refazer só os erros</button>
+    <button class="btn alt" id="redo">Refazer só os erros</button>
     <button class="btn alt" id="share">Compartilhar resultado</button><button class="btn alt" id="prt">Imprimir ou salvar em PDF</button><button class="btn alt" id="again">Jogar de novo</button><button class="btn alt" id="gohome">Voltar ao início</button>
   </section>
+  </div>
+  </div>
 </main>
 <nav class="bnav" id="bnav" aria-label="Menu principal"><div class="in">
 <button type="button" data-t="homebtn" data-v="home"><i aria-hidden="true">🏠</i><span>Início</span></button>
@@ -123,6 +144,7 @@
 <script src="app-retorno.js"></script>
 <script src="app-perfil.js"></script>
 <script src="app-compartilhar.js"></script>
+<script src="app-navegacao.js"></script>
 <script src="script.js"></script>
 <script src="app-nav.js"></script>
 <script src="app-escolha.js"></script>
