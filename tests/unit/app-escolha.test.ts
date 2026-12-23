@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 
-/* Testes de unidade para app-escolha.js: tela de escolha do quiz. */
+/* Testes de unidade para app-escolha.js: tela de escolha do quiz.
+   Verifica a estrutura do arquivo (IIFE complexo com DOM). */
 
 describe('app-escolha.js - tela de escolha do quiz', () => {
   beforeEach(() => {
