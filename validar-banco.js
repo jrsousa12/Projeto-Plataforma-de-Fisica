@@ -1,6 +1,6 @@
 /* Valida os bancos de perguntas. Uso: node validar-banco.js  (sai com erro se algo estiver errado) */
-const fs = require("fs"),
-  vm = require("vm");
+import fs from "fs";
+import vm from "vm";
 const win = {};
 win.window = win;
 win.localStorage = {
@@ -12,13 +12,14 @@ win.localStorage = {
 const ctx = vm.createContext(win);
 const arqs = fs
   .readdirSync(".")
-  .filter((f) => /^(perguntas|quiz|figuras)(-.*)?\.js$/.test(f))
+  .filter((f) => /^(perguntas|quiz|figuras|quizzes)(-.*)?\.js$/.test(f))
   .sort((a, b) => {
-    const r = (f) => (/^perguntas/.test(f) ? 0 : f === "figuras.js" ? 1 : 2);
+    const r = (f) => (/^perguntas/.test(f) ? 0 : f === "quizzes.js" ? 1 : f === "figuras.js" ? 2 : 3);
     return r(a) - r(b) || a.localeCompare(b);
   });
 arqs.forEach((f) => vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f }));
-const B = win.BANKS || {},
+const QL = win.QuizLista,
+  B = win.BANKS || {},
   Z = win.QUIZZES || {},
   erros = [],
   avisos = [];
@@ -38,8 +39,7 @@ Object.keys(Z).forEach((q) => {
 });
 /* lista única (quizzes.js): cada quiz está nela, com arquivos que existem e o mesmo prefixo de armazenamento */
 {
-  const QL = require("./quizzes.js"),
-    ls = QL.ids();
+  const ls = QL.ids();
   Object.keys(Z).forEach((q) => {
     if (ls.indexOf(q) < 0) E(`quiz "${q}" não está em quizzes.js`);
   });
