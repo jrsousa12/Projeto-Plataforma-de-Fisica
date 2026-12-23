@@ -8,21 +8,11 @@
   QuizLista.lista.forEach(function (qz) {
     ARQ[qz.id] = qz.arquivos;
   });
-  /* Todos os scripts já estão carregados via <script> no index.html.
-     Só precisamos garantir que o banco e a configuração do quiz estejam prontos. */
+  /* carrega só os arquivos do quiz escolhido (o banco não vem no index.html) e registra as questões próprias do professor */
   function carregar(id) {
-    return new Promise(function (ok) {
-      if (window.QUIZZES && window.QUIZZES[id]) return ok();
-      // Se não estiver carregado ainda (caso raro), tenta carregar via QuizLista
-      if (QuizLista && QuizLista.carregar) {
-        QuizLista.carregar(ARQ[id] || []).then(function () {
-          ok();
-        }).catch(function () {
-          ok(); // ignora erro, segue mesmo assim
-        });
-      } else {
-        ok();
-      }
+    if (window.QUIZZES && window.QUIZZES[id]) return Promise.resolve();
+    return QuizLista.carregar(ARQ[id]).then(function () {
+      if (window.BancoExtra) window.BancoExtra.registrar(id);
     });
   }
   function go(id) {
@@ -237,23 +227,14 @@
     var c = h.getAttribute("data-pal") || "indigo",
       n = PALS[(PALS.indexOf(c) + 1) % PALS.length];
     h.setAttribute("data-pal", n);
+    ls("pal", n);
     var bt = $("pal");
     bt.textContent = { indigo: "Índigo", floresta: "Floresta", grafite: "Grafite" }[n];
     setTimeout(function () {
       bt.textContent = "Cores";
     }, 1400);
   };
-  if (q && ARQ[q]) {
-    go(q);
-  } else {
-    var l = document.getElementById("landing");
-    if (l) {
-      var p = document.createElement("p");
-      p.className = "msg no";
-      p.textContent = "Quiz \"" + (q || "desconhecido") + "\" não encontrado. QuizLista disponível: " + (window.QuizLista ? window.QuizLista.lista.map(function(x){return x.id;}).join(",") : "não definido");
-      l.appendChild(p);
-    }
-  }
+  if (q && ARQ[q]) go(q);
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     var ofl = function (t, c) {
       var e = document.getElementById("offl");

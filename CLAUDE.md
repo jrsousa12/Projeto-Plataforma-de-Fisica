@@ -104,6 +104,7 @@ Nunca prossiga editando um arquivo acima do limite sem antes **perguntar** se o 
 - **Bug corrigido em `app-escolha.js`**: o loop `QuizLista.lista.forEach(function (q) {` sobrescrevia a variável `q` do parâmetro da URL (`?q=mec`), impedindo `go(q)` de receber o id correto. Renomeado para `qz`. A função `carregar(id)` foi simplificada para não depender de `QuizLista.carregar` (scripts já estão no `index.html` via `<script>`). Confirme limpar o cache do navegador antes de testar `http://localhost:8000/?q=mec`.
 - **Arquivos não versionados revisados e commitados**: `build/debug_quiz.py`, `build/test_regex.py`, `correcoes_loteC.json`, `REGISTRO-SESSION.md`, `check_js.cjs`.
 - **Commit publicado**: `b137a52` (38 arquivos, `main` → `origin/main`).
+- **Tela inicial vazia corrigida (23/12/2026, Claude Code)**: `estilo-abas.css` escondia todo `.tab-content` (a lista de assuntos e o resultado sumiam). Agora os blocos não escondem nada (`display: contents`); quem mostra telas continua sendo o `openOnly` do `script.js`. `app-navegacao.js` virou `window.AppAbas` (aba = botão da barra de baixo; na tela inicial, Lab/Textos abrem o 1º quiz já na aba). `app-escolha.js`: voltaram `BancoExtra.registrar` e `ls("pal")`, saiu a mensagem falsa "Quiz desconhecido". `package.json` sem `"type": "module"` (quebrava `build/*.py` e `tudo.sh`); `validar-banco.js` voltou a `require`. Teste: `build/t_abas.py`.
 
 ### Plano — o que falta fazer (em ordem)
 

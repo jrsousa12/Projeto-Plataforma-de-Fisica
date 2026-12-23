@@ -622,12 +622,10 @@ window.__boot = function (id) {
   var TX = window.AppTextos({ $: $, lista: QuizLista.lista });
   function openTextos() {
     TX.abrir(id);
-    NAV.setTab("textos");
     openOnly("textos");
   }
   $("textopen").onclick = openTextos;
   function openLab() {
-    NAV.setTab("lab");
     openOnly("lab");
     window.AppLab.render(id);
   }
@@ -645,12 +643,6 @@ window.__boot = function (id) {
     retomar: retomar,
     goHome: goHome,
     pararRelogios: RL.parar,
-  });
-  /* Navegação entre as 3 abas principais: Quiz, Laboratório, Textos */
-  var NAV = window.AppNav({
-    $: $,
-    tabs: ["quiz", "lab", "textos"],
-    initialTab: "quiz",
   });
   function setHash(v, rep) {
     return TE.setHash(v, rep);
@@ -726,16 +718,11 @@ window.__boot = function (id) {
       }).length;
   });
   window.AppValidacao({ Q: Q, TN: TN, FIG: FIG });
-  /* Navegação entre as 3 abas principais a partir da barra inferior */
-  $("bnav").querySelectorAll('[data-v="textos"]').forEach(function (b) {
-    b.onclick = function () { NAV.setTab("textos"); };
-  });
-  $("bnav").querySelectorAll('[data-v="lab"]').forEach(function (b) {
-    b.onclick = function () { NAV.setTab("lab"); };
-  });
-  $("bnav").querySelectorAll('[data-v="quiz"]').forEach(function (b) {
-    b.onclick = function () { NAV.setTab("quiz"); };
-  });
+  /* Abas do topo (app-navegacao.js): passam a usar os botões do quiz; aba pedida na tela inicial abre direto */
+  if (window.AppAbas) window.AppAbas.ligar();
+  var ABA0 = window.__abaInicial || location.hash.slice(1);
+  if (ABA0 === "lab") openLab();
+  else if (ABA0 === "textos") openTextos();
   if (DBGF) {
     window.__qz = function (c) {
       return eval(c);

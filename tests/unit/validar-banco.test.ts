@@ -18,10 +18,10 @@ describe('validar-banco.js - validador de bancos', () => {
     expect(fs.existsSync('validar-banco.js')).toBe(true)
   })
 
-  it('contém import para fs e vm', () => {
+  it('carrega fs e vm (CommonJS, como as ferramentas de build/)', () => {
     const conteudo = fs.readFileSync('validar-banco.js', 'utf8')
-    expect(conteudo).toContain('import fs from "fs"')
-    expect(conteudo).toContain('import vm from "vm"')
+    expect(conteudo).toMatch(/require\("fs"\)/)
+    expect(conteudo).toMatch(/require\("vm"\)/)
   })
 
   it('contém função para criar contexto window', () => {
