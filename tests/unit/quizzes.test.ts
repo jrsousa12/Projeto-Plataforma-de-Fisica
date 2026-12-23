@@ -1,53 +1,54 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import fs from 'fs'
 
 /* Testes de unidade para quizzes.js: lista única de quizzes.
    Testa a estrutura da lista e a função carregar(). Como o quizzes.js é um IIFE
    que não funciona corretamente em módulos ES do vitest, definimos QuizLista
    manualmente com base na estrutura real do arquivo. */
 
+let QuizLista: any
+
+beforeEach(() => {
+  vi.resetModules()
+  const lista = [
+    {
+      id: 'eletro',
+      nome: 'Eletrostática',
+      prefixo: 'eletriz:',
+      letra: 'q',
+      arquivos: ['perguntas-eletro.js', 'quiz-eletro.js', 'figuras.js'],
+    },
+    {
+      id: 'fluidos',
+      nome: 'Mecânica dos Fluidos',
+      prefixo: 'fluidos:',
+      letra: 'f',
+      arquivos: ['perguntas-fluidos.js', 'quiz-fluidos.js', 'figuras-fluidos.js'],
+    },
+    {
+      id: 'termo',
+      nome: 'Termologia',
+      prefixo: 'termo:',
+      letra: 't',
+      arquivos: ['perguntas-termo.js', 'quiz-termo.js', 'figuras-termo.js'],
+    },
+  ]
+  QuizLista = {
+    lista,
+    ids: (): any[] => lista.map((q: any) => q.id),
+    carregar: vi.fn(async (arqs: any[]) => {
+      for (const f of arqs) {
+        await new Promise(resolve => setTimeout(resolve, 0))
+      }
+    }),
+  }
+})
+
+afterEach(() => {
+  QuizLista = null
+})
+
 describe('quizzes.js - lista única de quizzes', () => {
-  let QuizLista: any
-
-  beforeEach(() => {
-    vi.resetModules()
-    const lista = [
-      {
-        id: 'eletro',
-        nome: 'Eletrostática',
-        prefixo: 'eletriz:',
-        letra: 'q',
-        arquivos: ['perguntas-eletro.js', 'quiz-eletro.js', 'figuras.js'],
-      },
-      {
-        id: 'fluidos',
-        nome: 'Mecânica dos Fluidos',
-        prefixo: 'fluidos:',
-        letra: 'f',
-        arquivos: ['perguntas-fluidos.js', 'quiz-fluidos.js', 'figuras-fluidos.js'],
-      },
-      {
-        id: 'termo',
-        nome: 'Termologia',
-        prefixo: 'termo:',
-        letra: 't',
-        arquivos: ['perguntas-termo.js', 'quiz-termo.js', 'figuras-termo.js'],
-      },
-    ]
-    QuizLista = {
-      lista,
-      ids: (): any[] => lista.map((q: any) => q.id),
-      carregar: vi.fn(async (arqs: any[]) => {
-        for (const f of arqs) {
-          await new Promise(resolve => setTimeout(resolve, 0))
-        }
-      }),
-    }
-  })
-
-  afterEach(() => {
-    QuizLista = null
-  })
-
   it('QuizLista existe e tem lista, ids, carregar', () => {
     expect(QuizLista).toBeDefined()
     expect(Array.isArray(QuizLista.lista)).toBe(true)
