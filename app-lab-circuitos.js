@@ -1,5 +1,6 @@
 /* Circuito elétrico interativo: montável com peças arrastáveis (fonte, resistor, lâmpada, fios).
    O aluno monta o circuito e vê a corrente fluir em tempo real. */
+window.AppLabExperimentos = window.AppLabExperimentos || {};
 window.AppLabExperimentos.circuitos = function (area) {
   "use strict";
   var canvas = document.createElement("canvas"),

@@ -1,6 +1,7 @@
 /* Campos elétricos e magnéticos em loop: simulação de linhas de campo
    com partículas carregadas em movimento. O aluno pode ajustar cargas
    e ver as linhas de campo se atualizarem em tempo real. */
+window.AppLabExperimentos = window.AppLabExperimentos || {};
 window.AppLabExperimentos.campos = function (area) {
   "use strict";
   var canvas = document.createElement("canvas"),
