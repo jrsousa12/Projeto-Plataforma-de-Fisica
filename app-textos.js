@@ -1,9 +1,13 @@
-/* Biblioteca de textos: filtros e busca, pronta para receber o acervo. */
+/* Biblioteca de textos: filtros e busca, pronta para receber o acervo.
+   Integra com o sistema de abas do app. */
 window.AppTextos = function (c) {
+  "use strict";
   var $ = c.$;
   var textos = [];
   var filtro = "todos";
   var lista = $("txtresultados");
+  var btnAtual = null;
+
   function mostrar() {
     var termo = $("txtbusca").value.trim().toLocaleLowerCase("pt-BR");
     var encontrados = textos.filter(function (t) {
@@ -64,5 +68,20 @@ window.AppTextos = function (c) {
     selecionar(id && c.lista.some(function (q) { return q.id === id; }) ? id : "todos");
   }
   selecionar("todos");
-  return { abrir: abrir };
+  return {
+    abrir: abrir,
+    atualizarLista: function (novaLista) {
+      textos = [];
+      $("txtfiltros").innerHTML = "";
+      adicionarFiltro("todos", "Todos os assuntos");
+      novaLista.forEach(function (q) {
+        adicionarFiltro(q.id, q.nome);
+      });
+      selecionar("todos");
+    },
+    adicionarTexto: function (texto) {
+      textos.push(texto);
+      mostrar();
+    },
+  };
 };
