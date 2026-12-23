@@ -11,6 +11,9 @@ REGRAS = [
     (r'^build/(navegador\.py|run2\.sh|mockfb\.py|testes(_mudou)?\.py|lista_quizzes\.py)$', TODOS),
     (r'^build/(novas|fichas/)', ['t_novas.py']),
     (r'^build/(bundle|compactar)\.py$', ['t_flow.py', 't_estilo.py']),
+    (r'^build/converter\.py$', ['t_converter.py']),
+    (r'^build/catalogo_pecas\.py$', ['t_catalogo_pecas.py']),
+    (r'^build/corrigir_teoria_lote\.py$', ['t_corrigir_lote.py']),
     (r'^(perguntas-|banco-|quizzes\.js|validar-banco\.js)', ['t_valida.py', 't_lazy.py', 't_questao.py']),
     (r'^build/(t_)?questao\.py$', ['t_questao.py']),
     (r'\.css$', ['t_estilo.py']),
@@ -22,7 +25,7 @@ REGRAS = [
     (r'^fontes\.js', ['t_fonte.py']),
     (r'^app-textos\.js$', BASICOS + ['t_ui.py']),
     (r'^app-lab.*\.js$|^estilo-lab\.css$', BASICOS + ['t_lab.py']),
-    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py', 't_lab.py']),
+    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py', 't_lab.py', 't_png_support.py']),
     (r'^app-telas\.js$', BASICOS + ['t_ui.py', 't_lab.py']),
 ]
 
