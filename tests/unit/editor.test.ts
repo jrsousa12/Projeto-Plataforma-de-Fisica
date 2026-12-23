@@ -2,9 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 
 /* Testes de unidade para editor.js: editor de questões próprias.
-   Como o editor.js é um IIFE com muitas dependências de DOM e objetos globais
-   (QuizLista, BancoExtra, QUIZZES, BANKS_ALL) que são difíceis de mockar no jsdom,
-   verificamos que o arquivo existe e tem a estrutura esperada. */
+   Como o editor.js é um IIFE com muitas dependências de DOM e objetos globais,
+   verificamos a estrutura do arquivo. */
 
 describe('editor.js - editor de questões', () => {
   beforeEach(() => {

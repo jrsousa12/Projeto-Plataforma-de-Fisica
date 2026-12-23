@@ -24,6 +24,7 @@ describe('app-lab-ressonancia.js - ressonância em tubo fechado', () => {
   it('contém 3 modos de vibração', () => {
     const conteudo = fs.readFileSync('app-lab-ressonancia.js', 'utf8')
     expect(conteudo).toContain('data-modo')
+    expect(conteudo).toContain('modo')
     const matches = conteudo.match(/data-modo/g) || []
     expect(matches.length).toBeGreaterThanOrEqual(3)
   })

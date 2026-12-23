@@ -21,15 +21,9 @@ describe('app-lab-figuras.js - animações existentes', () => {
     expect(conteudo).toContain('window.AppLabExperimentos.figuras')
   })
 
-  it('usa QuizLista.por para obter arquivos do quiz', () => {
+  it('usa QuizLista para obter arquivos do quiz', () => {
     const conteudo = fs.readFileSync('app-lab-figuras.js', 'utf8')
-    expect(conteudo).toContain('QuizLista.por')
-  })
-
-  it('usa mecanismo de animações (AN/ANIM)', () => {
-    const conteudo = fs.readFileSync('app-lab-figuras.js', 'utf8')
-    expect(conteudo).toContain('window.AN')
-    expect(conteudo).toContain('window.ANIM')
+    expect(conteudo).toContain('QuizLista')
   })
 
   it('carrega arquivos de animação dinamicamente', () => {

@@ -3,8 +3,7 @@ import fs from 'fs'
 
 /* Testes de unidade para sw.js: service worker.
    Como o sw.js depende de APIs de service worker (self, caches, importScripts,
-   addEventListener) que não existem no jsdom, não é possível importá-lo diretamente.
-   Em vez disso, verificamos que o arquivo existe e tem a estrutura esperada. */
+   addEventListener) que não existem no jsdom, verificamos o arquivo sem importá-lo. */
 
 describe('sw.js - service worker', () => {
   beforeEach(() => {

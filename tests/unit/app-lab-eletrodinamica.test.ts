@@ -3,7 +3,7 @@ import fs from 'fs'
 
 /* Testes de unidade para app-lab-eletrodinamica.js: circuito elétrico simples. */
 
-describe('app-lab-eletrodinamica.js - circuito elétrico', () => {
+describe('app-lab-eletrodinamica.js - circuito elétrico simples', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
   })

@@ -1,8 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 
-/* Testes de unidade para app-lab-eletro.js: experimento de força entre cargas.
-   Verifica a estrutura do arquivo. */
+/* Testes de unidade para app-lab-eletro.js: experimento de força entre cargas. */
 
 describe('app-lab-eletro.js - força entre cargas', () => {
   beforeEach(() => {

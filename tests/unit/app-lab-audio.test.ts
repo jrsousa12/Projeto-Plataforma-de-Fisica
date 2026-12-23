@@ -2,9 +2,9 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 
 /* Testes de unidade para app-lab-audio.js: áudio do laboratório.
-   Como o módulo depende de Web Audio API complexa, verificamos a estrutura do arquivo. */
+   Verifica a estrutura do arquivo (IIFE complexo com Áudio API). */
 
-describe('app-lab-audio.js - áudio do LAB', () => {
+describe('app-lab-audio.js - áudio do laboratório', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
   })

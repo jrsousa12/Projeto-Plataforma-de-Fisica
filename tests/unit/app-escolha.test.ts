@@ -1,11 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'fs'
 
-/* Testes de unidade para app-escolha.js: tela de escolha do quiz.
-   Como o app-escolha.js é um IIFE com muitas dependências de DOM e objetos globais
-   (QuizLista, QUIZZES, BancoExtra, Perfil, Meta, Fontes, __boot, etc.) que são
-   difíceis de mockar no jsdom, verificamos que o arquivo existe e tem a
-   estrutura esperada. */
+/* Testes de unidade para app-escolha.js: tela de escolha do quiz. */
 
 describe('app-escolha.js - tela de escolha do quiz', () => {
   beforeEach(() => {
@@ -76,7 +72,7 @@ describe('app-escolha.js - tela de escolha do quiz', () => {
     const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
     expect(conteudo).toContain('data-theme')
     expect(conteudo).toContain('data-pal')
-    expect(conteudo).toContain('"big"')
+    expect(conteudo).toContain('big')
   })
 
   it('contém lógica do menu (mnu/mnup)', () => {

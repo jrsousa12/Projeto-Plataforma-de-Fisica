@@ -27,7 +27,7 @@ describe('app-lab-paineis.js - painel de experimento e animações', () => {
     expect(conteudo).toContain('Animações existentes')
   })
 
-  it('recebe idArea como parâmetro para selecionar experimento', () => {
+  it('usa idArea para selecionar experimento', () => {
     const conteudo = fs.readFileSync('app-lab-paineis.js', 'utf8')
     expect(conteudo).toContain('idArea')
     expect(conteudo).toContain('experimentos[idArea]')
