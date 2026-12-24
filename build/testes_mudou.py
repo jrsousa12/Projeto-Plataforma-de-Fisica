@@ -33,6 +33,8 @@ REGRAS = [
     (r'^estilo-inicio\.css$', ['t_icones.py', 't_estilo.py']),
     (r'^app-(desempenho|historico)\.js$', ['t_desempenho.py', 't_hist.py', 't_perfil.py']),
     (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),
+    (r'^(app-instalar\.js|manifest\.webmanifest)$', ['t_instalar.py']),
+    (r'^fontes\.js$|^estilo-telas\.css$', ['t_fonte.py']),
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),
     (r'^figuras', ['t_anim.py', 't_figs2.py']),

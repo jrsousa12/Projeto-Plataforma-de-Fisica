@@ -51,11 +51,18 @@ function quadro(box,area,onAll){
  box.textContent="";box.appendChild(el("div","fph","Fontes de referência deste assunto"));
  listaDe(area).forEach(function(id){box.appendChild(link(id,false))});
  var m=el("button","fmais","⋯");m.type="button";m.setAttribute("aria-label","Ver todas as fontes");m.title="Ver todas as fontes";m.onclick=function(e){e.stopPropagation();onAll()};box.appendChild(m)}
-/* Tela completa. Mostra primeiro a área atual (se houver) e depois as outras. */
+/* Tela completa. Mostra primeiro a área atual (se houver) e depois as outras. Cada área abre e fecha
+   (details); a área atual já vem aberta. O botão do topo mostra ou esconde todas de uma vez. */
 function tela(body,area){
  body.textContent="";var ks=Object.keys(A);if(area&&A[area])ks=[area].concat(ks.filter(function(k){return k!==area}));
- ks.forEach(function(k){var s=el("section","fsec");s.appendChild(el("h3","",A[k].nome+(k===area?" (assunto atual)":"")));
-  listaDe(k,true).forEach(function(id){s.appendChild(link(id,true))});body.appendChild(s)});
+ var tg=el("button","btn alt ftodas","Mostrar todas");tg.type="button";body.appendChild(tg);
+ var ds=[];
+ function rot(){var t=ds.every(function(d){return d.open});tg.textContent=t?"Esconder todas":"Mostrar todas";tg.setAttribute("aria-expanded",t?"true":"false")}
+ ks.forEach(function(k){var s=el("section","fsec"),d=el("details"),sm=el("summary"),l=listaDe(k,true);
+  sm.appendChild(el("h3","",A[k].nome+(k===area?" (assunto atual)":"")));sm.appendChild(el("small","fqt",l.length+(l.length===1?" fonte":" fontes")));
+  d.appendChild(sm);l.forEach(function(id){d.appendChild(link(id,true))});d.open=k===area;d.addEventListener("toggle",rot);
+  ds.push(d);s.appendChild(d);body.appendChild(s)});
+ tg.onclick=function(){var abrir=!ds.every(function(d){return d.open});ds.forEach(function(d){d.open=abrir});rot()};rot();
  body.appendChild(el("p","fnote","Os links abrem em outra aba. As questões foram elaboradas a partir de conteúdos desses materiais e de livros-texto de Física do ensino médio e superior. Confira sempre o enunciado e a unidade."))}
 window.Fontes={dados:{itens:I,areas:A},quadro:quadro,tela:tela,
  /* Tela de escolha do quiz (nenhum quiz carregado): abre a lista completa no lugar da escolha. */

@@ -21,6 +21,14 @@ with sync_playwright() as p:
     nq=len(re.findall(r'id: *"[a-z0-9]+"',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','quizzes.js')).read()))
     ck(pg.locator('#fbody .fsec').count()==nq,'uma área por quiz na tela Fontes (%d)'%nq)
     ck(pg.locator('#fbody a[target=_blank][rel*=noopener]').count()>=20,'links abrem em outra aba')
+    # cada área abre e fecha; sem assunto aberto, todas começam fechadas; o botão mostra e esconde todas
+    ck(pg.locator('#fbody details[open]').count()==0,'escolha: áreas começam fechadas')
+    ck(not pg.locator('#fbody .fsec').nth(1).locator('a.flk').first.is_visible(),'links escondidos com a área fechada')
+    pg.locator('#fbody .fsec summary').nth(1).click();pg.wait_for_timeout(100)
+    ck(pg.locator('#fbody .fsec').nth(1).locator('a.flk').first.is_visible(),'tocar no nome da área mostra os links')
+    pg.locator('#fbody .ftodas').click();ck(pg.locator('#fbody details[open]').count()==nq,'Mostrar todas abre as %d'%nq)
+    ck(pg.locator('#fbody .ftodas').inner_text()=='Esconder todas','botão vira Esconder todas')
+    pg.locator('#fbody .ftodas').click();ck(pg.locator('#fbody details[open]').count()==0,'Esconder todas fecha')
     pg.locator('#fback').click();ck(pg.locator('#landing').is_visible(),'volta para a escolha')
     pg.close()
     for q in ('eletro','fluidos','termo','onda','optica','mec','edin'):

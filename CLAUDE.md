@@ -141,6 +141,8 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Laboratório (LAB)**: `app-lab.js` (painel das 7 áreas; `AppLab.render/cleanup`) + um experimento por arquivo `app-lab-*.js` (`AppLabExperimentos.<id> = function(area){...; return limpar}`); Ondulatória lista os seus em `app-lab-ondulatoria.js` (inclui o Diário de sons, `app-lab-diario.js`); entra pelo botão Laboratório da tela do assunto; teste `build/t_lab.py`.
 - **Textos**: `app-textos.js` (biblioteca `#textos`, botão Textos explicativos da tela do assunto); os "Textos para ler" de cada quiz (`leitura-<quiz>.js`) ficam no `#ler` da tela do assunto.
 - **Importar de outro app** (formato trilhas): questões `build/importar_app.py` + `build/importar_app_dados.json` (tipos especiais viram múltipla escolha em `build/importar_tipos.py`; pula o já importado); textos `build/importar_leitura.py` (gera `leitura-<quiz>.js`, bloco "Textos para ler"; não editar à mão).
+- **Instalar o app**: `app-instalar.js` (seção "Instalar o app" no Perfil, `#pinst`: botão do navegador, aviso de já instalado, dica do iPhone, tela cheia automática `eletriz:telacheia`), igual aos outros apps do dono; teste `build/t_instalar.py`.
+- **Fontes de referência**: `fontes.js` (tela com cada área em bloco que abre e fecha; a atual vem aberta; botão Mostrar/Esconder todas); teste `build/t_fonte.py`.
 - **Conferir fontes**: `python3 build/conferir_fontes.py` (todo link de `fontes.js` responde e é de site confiável).
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
 - **Correção em lote**: `build/eqaudit.js`, `build/eqcheck.js`, `build/corrigir_eq.py` (frações).

@@ -24,6 +24,11 @@ main{padding-bottom:84px}
 .pprefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .pprefs button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .pprefs button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+/* Instalar o app (app-instalar.js) */
+#pinst .btn{width:100%}
+.instcheia{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-top:8px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.instcheia small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.instcheia input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 /* Revisar */
 .rvfil{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
 .rvfil button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem}

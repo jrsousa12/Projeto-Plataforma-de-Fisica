@@ -67,7 +67,15 @@ details.sum .eq{max-width:100%;flex-wrap:wrap}
 .flk:focus-visible,.fmais:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
 @media (hover:hover){.flk:hover{border-color:var(--acc,var(--neg))}}
 .fmais{display:block;margin:6px 0 0 auto;min-width:48px;min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:1.3rem;font-weight:800;letter-spacing:2px;cursor:pointer}
-.fsec{margin:12px 0}.fsec h3{margin:0 0 6px;font-size:1rem}
+.fsec{margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.fsec summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none}
+.fsec summary::-webkit-details-marker{display:none}
+.fsec summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.fsec details[open] summary::after{transform:rotate(-135deg)}
+.fsec summary:focus-visible{outline:3px solid var(--spark);outline-offset:2px;border-radius:14px}
+.fsec h3{margin:0;font-size:1rem}.fsec .fqt{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.fsec details>.flk{margin:4px 10px}.fsec details[open]{padding-bottom:8px}
+.ftodas{margin:4px 0 6px}
 .fnote{font-size:.8rem;color:var(--muted);margin-top:12px}
 #retq small,#fvolta small{display:block;font-weight:500;font-size:.8rem;opacity:.9;margin-top:2px}
 #retq{margin:0 0 12px}#fvolta{margin:0 0 10px}

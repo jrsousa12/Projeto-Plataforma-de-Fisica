@@ -1,7 +1,7 @@
 {
   "name": "Quiz de Física",
   "short_name": "Quiz Física",
-  "description": "Quizzes de Física para o ensino médio: Eletrostática, Fluidos e Termologia.",
+  "description": "Quizzes de Física para o ensino médio: Eletrostática, Eletrodinâmica, Fluidos, Termologia, Ondulatória, Óptica e Mecânica, com laboratório e textos.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

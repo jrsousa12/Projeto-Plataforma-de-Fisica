@@ -88,6 +88,32 @@ describe('Integração: fontes de referência (fontes.js)', () => {
     expect(body.querySelector('.fnote')!.textContent).toContain('Os links abrem em outra aba')
   })
 
+  it('cada área abre e fecha: a atual vem aberta, as outras fechadas; o botão mostra e esconde todas', () => {
+    const body = document.createElement('div')
+    Fontes.tela(body, 'onda')
+    const ds = Array.from(body.querySelectorAll('section.fsec > details')) as HTMLDetailsElement[]
+    expect(ds.length).toBe(7)
+    expect(ds[0].open).toBe(true)
+    expect(ds.slice(1).every((d) => !d.open)).toBe(true)
+    expect(ds[0].querySelector('summary .fqt')!.textContent).toMatch(/^\d+ fontes?$/)
+    const bt = body.querySelector('button.ftodas') as HTMLButtonElement
+    expect(bt.textContent).toBe('Mostrar todas')
+    bt.click()
+    expect(ds.every((d) => d.open)).toBe(true)
+    expect(bt.textContent).toBe('Esconder todas')
+    expect(bt.getAttribute('aria-expanded')).toBe('true')
+    bt.click()
+    expect(ds.every((d) => !d.open)).toBe(true)
+    expect(bt.textContent).toBe('Mostrar todas')
+  })
+
+  it('sem área atual todas começam fechadas', () => {
+    const body = document.createElement('div')
+    Fontes.tela(body, null)
+    const ds = Array.from(body.querySelectorAll('section.fsec > details')) as HTMLDetailsElement[]
+    expect(ds.every((d) => !d.open)).toBe(true)
+  })
+
   it('a tela completa sem área atual não marca nenhuma seção como "assunto atual"', () => {
     const body = document.createElement('div')
     Fontes.tela(body, null)
