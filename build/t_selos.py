@@ -19,6 +19,8 @@ with sync_playwright() as p:
             vistos[i] = k
         for r in re.findall(r'url\(#([^)]+)\)', s): assert r in vistos and vistos[r] == k, ('referência fora da peça', r)
     h = pg.evaluate("Selos.svg('termo',3)")
+    h2 = pg.evaluate("Selos.svg('termo',3)")
+    assert not (set(re.findall(r'id="([^"]+)"', h)) & set(re.findall(r'id="([^"]+)"', h2))), 'dois desenhos do mesmo selo repetem ids (o escondido apaga as cores do outro)'
     assert 'nv3' in h and '<svg' in h and 'ctermo-' in h and 'm3-' in h, h[:200]
     # retroativo: 12 perfeitas em termo (e uma de 9,5 de 10, que não conta)
     hist = [{'d': 1700000000000 + k * 1000, 'a': {}, 's': 10, 'n': 10} for k in range(12)] + [{'d': 1700000999000, 'a': {}, 's': 9.5, 'n': 10}]

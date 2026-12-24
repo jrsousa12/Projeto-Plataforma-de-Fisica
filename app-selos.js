@@ -80,6 +80,12 @@
     gravar(e);
     return novos;
   }
+  /* cada desenho ganha ids próprios: um selo escondido (display:none) com os mesmos ids apagaria as cores do visível */
+  var conta = 0;
+  function unico(s) {
+    var u = "u" + ++conta;
+    return s.replace(/(id="|url\(#|href="#)(m\d-|c[a-z]+-)/g, "$1" + u + "$2");
+  }
   /* desenho: centro do assunto por baixo, moldura do nível por cima e camadas de movimento (CSS) */
   function svg(quiz, nivel, apagado) {
     var S = window.SELOS;
@@ -92,7 +98,7 @@
       bri = nivel >= 3 ? '<span class="brilho"></span>' : "";
     return (
       '<span class="selo nv' + nivel + (apagado ? " apagado" : "") + '" aria-hidden="true">' + (apagado ? "" : cam) +
-      '<svg viewBox="0 0 400 400" focusable="false">' + c + S.moldura[nivel - 1] + "</svg>" + (apagado ? "" : bri + est) + "</span>"
+      '<svg viewBox="0 0 400 400" focusable="false">' + unico(c + S.moldura[nivel - 1]) + "</svg>" + (apagado ? "" : bri + est) + "</span>"
     );
   }
   /* nuvem: junta os selos daqui e de lá; fica o maior número de perfeitas por assunto e a data mais antiga de cada nível */

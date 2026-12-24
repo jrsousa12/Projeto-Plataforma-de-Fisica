@@ -48,7 +48,7 @@
         if (!ganho && !prox) prox = nv;
         return '<button type="button" data-q="' + q.id + '" data-nv="' + nv + '" aria-label="' + esc(v.nome + " em " + q.nome + (ganho ? ", ganho" : ", ainda não")) + '">' + Selos.svg(q.id, nv, !ganho) + "</button>";
       }).join("");
-      var falta = prox ? s.n + " de " + Selos.NIVEIS[prox - 1].n + " perfeitas para o " + Selos.NIVEIS[prox - 1].nome : "Coleção completa!";
+      var falta = !prox ? "Coleção completa!" : prox === 1 ? "Feche uma rodada sem erros para ganhar o Bronze" : s.n + " de " + Selos.NIVEIS[prox - 1].n + " perfeitas para o " + Selos.NIVEIS[prox - 1].nome;
       return '<div class="cq" data-q="' + q.id + '"><b>' + Icone(q.id) + " " + esc(q.nome) + "</b><div class=\"cqs\">" + bs + "</div><small>" + esc(falta) + "</small></div>";
     }).join("");
     el.querySelectorAll("button[data-nv]").forEach(function (b) {
