@@ -173,6 +173,7 @@ window.__boot = function (id) {
     if (i > 0) rvShow(i - 1);
   };
   function show() {
+    if (window.Painel) window.Painel.nova();
     rvExit();
     $("prev").classList.toggle("hidden", !(mode === "estudo" && i > 0));
     locked = false;

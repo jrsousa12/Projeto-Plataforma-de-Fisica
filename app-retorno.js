@@ -48,6 +48,8 @@ window.AppRetorno = function (c) {
       '<div class="fb' +
       (ok ? "" : " no") +
       '"><b>' +
+      Icone(ok ? "certo" : "errado") +
+      " " +
       (ok
         ? hinted && mode === "tempo"
           ? "Correto, com dica! (meio ponto)"
@@ -65,6 +67,12 @@ window.AppRetorno = function (c) {
         }, 500);
       });
     }
+    if (!ok && !G) {
+      var fc = document.createElement("p");
+      fc.className = "fbc";
+      Eq.set(fc, "Resposta certa: " + d.o[d.a]);
+      $("fb").querySelector(".fb b").insertAdjacentElement("afterend", fc);
+    }
     if (!ok && !G && oi >= 0) {
       var fp = document.createElement("p");
       fp.className = "fbx";
@@ -79,7 +87,8 @@ window.AppRetorno = function (c) {
     }
     $("next").textContent = o.ultima ? "Ver resultado" : "Próxima pergunta";
     $("next").classList.remove("hidden");
-    $("fb").scrollIntoView({ block: "start", behavior: "smooth" });
+    if (window.Painel) window.Painel.abrir(ok);
+    else $("fb").scrollIntoView({ block: "start", behavior: "smooth" });
   }
   return { fmtE: fmtE, mostrar: mostrar };
 };
