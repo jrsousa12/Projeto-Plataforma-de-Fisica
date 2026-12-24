@@ -139,6 +139,9 @@
   document.querySelectorAll("#landing [data-q]").forEach(function (b) {
     b.onclick = function () {
       var id = b.getAttribute("data-q");
+      try {
+        sessionStorage.setItem("qz-tr", "1");
+      } catch (e) {}
       if (NOH) {
         go(id);
       } else {

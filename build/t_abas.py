@@ -70,4 +70,21 @@ with sync_playwright() as p:
     assert f.locator('#home').is_visible()
     perfil_ok(f, 'prévia no assunto')
     pg.close(); os.remove(w)
+    # 4) transições: aba esmaece; ir mais fundo desliza da direita; voltar desliza da esquerda
+    cls = lambda pg, s: pg.get_attribute(s, 'class') or ''
+    pg = nova(); pg.goto(B + 'index.html'); pg.wait_for_timeout(400)
+    pg.click('#bnav [data-aba=revisar]'); pg.wait_for_timeout(80)
+    assert 'tr-aba' in cls(pg, '#revisar'), cls(pg, '#revisar')
+    pg.goto(B + 'index.html?q=termo'); pg.wait_for_timeout(600)
+    pg.click('#bopen'); pg.wait_for_timeout(80)
+    assert 'tr-fundo' in cls(pg, '#book'), cls(pg, '#book')
+    pg.go_back(); pg.wait_for_timeout(200)
+    assert 'tr-volta' in cls(pg, '#home'), cls(pg, '#home')
+    pg.click('#go'); pg.wait_for_timeout(80)
+    assert 'tr-fundo' in cls(pg, '#quiz'), cls(pg, '#quiz')
+    pg.close()
+    pg = nova(reduced_motion='reduce'); pg.goto(B + 'index.html'); pg.wait_for_timeout(400)
+    pg.click('#bnav [data-aba=perfil]'); pg.wait_for_timeout(80)
+    assert pg.evaluate("getComputedStyle(document.getElementById('perfil')).animationName") == 'none'
+    pg.close()
     print('erros', errs); assert not errs; b.close()

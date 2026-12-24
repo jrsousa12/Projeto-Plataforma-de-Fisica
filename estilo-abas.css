@@ -58,3 +58,11 @@ main{padding-bottom:84px}
 .dult{list-style:none;padding:0;margin:0}
 .dult li{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-left:4px solid var(--cq);background:var(--card);border-radius:10px;margin:6px 0}
 .dult li span{color:var(--muted)}
+/* transições entre telas (0,28 s); "reduzir movimento" desliga */
+@keyframes trFundo{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes trVolta{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes trAba{from{opacity:0}to{opacity:1}}
+main>section.tr-fundo{animation:trFundo .28s cubic-bezier(.2,.8,.2,1)}
+main>section.tr-volta{animation:trVolta .28s cubic-bezier(.2,.8,.2,1)}
+main>section.tr-aba{animation:trAba .22s ease-out}
+@media (prefers-reduced-motion:reduce){main>section.tr-fundo,main>section.tr-volta,main>section.tr-aba{animation:none}}

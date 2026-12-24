@@ -102,9 +102,39 @@
       marcar();
     },
   });
-  new MutationObserver(marcar).observe(document.querySelector("main"), { subtree: false, childList: false, attributes: true, attributeFilter: ["class"] });
+  /* transições: tela que entra esmaece (troca de aba) ou desliza (mais fundo pela direita, voltando pela esquerda) */
+  var FUNDO = { landing: 0, home: 1, book: 2, cards: 2, sheet: 2, hist: 2, fontes: 2, lab: 2, quiz: 3, end: 3 },
+    ABA = { revisar: 1, desemp: 1, perfil: 1 },
+    TR = ["tr-fundo", "tr-volta", "tr-aba"],
+    ultima = null;
+  try {
+    ultima = sessionStorage.getItem("qz-tr") ? "landing" : null; /* veio da escolha (o site recarrega ao abrir o assunto) */
+    sessionStorage.removeItem("qz-tr");
+  } catch (e) {}
+  function entrou(s) {
+    var de = ultima,
+      c = "tr-aba";
+    if (de === s.id) return; /* a mesma tela saiu e voltou no mesmo passo: mantém a transição */
+    if (de && !ABA[de] && !ABA[s.id] && FUNDO[de] !== undefined && FUNDO[s.id] !== undefined && FUNDO[de] !== FUNDO[s.id])
+      c = FUNDO[s.id] > FUNDO[de] ? "tr-fundo" : "tr-volta";
+    ultima = s.id;
+    s.classList.remove.apply(s.classList, TR);
+    void s.offsetWidth;
+    s.classList.add(c);
+  }
+  /* um observador só: os registros chegam na ordem em que as telas saem e entram */
+  var obs = new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var s = m.target,
+        era = /\bhidden\b/.test(m.oldValue || ""),
+        agora = s.classList.contains("hidden");
+      if (era && !agora) entrou(s);
+      else if (!era && agora) ultima = s.id;
+    });
+    marcar();
+  });
   document.querySelectorAll("main > section").forEach(function (s) {
-    new MutationObserver(marcar).observe(s, { attributes: true, attributeFilter: ["class"] });
+    obs.observe(s, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
   });
   document.addEventListener("DOMContentLoaded", function () {
     if (!document.body.classList.contains("pre")) return;
