@@ -168,7 +168,7 @@
     } catch (e) {}
   }
   var sv = lg("theme", "");
-  if (sv) h.setAttribute("data-theme", sv);
+  if (sv && lg("proj", false) !== true) h.setAttribute("data-theme", sv); /* projetor: sempre claro */
   if (lg("big", false)) h.classList.add("big");
   try {
     localStorage.removeItem("eletriz:pal"); // paletas saíram (identidade única)

@@ -17,20 +17,21 @@ ok(all(f"{i['id']}: {i['atual']}" in md for i in itens), 'pedido sem a lista')
 for f in {i['arquivo'] for i in itens}: shutil.copy(os.path.join(AQUI, '..', f), os.path.join(tmp, f))
 cp = json.loads(json.dumps(itens))
 resp = '\n'.join([
-    'fb_errado: Quase! "A certa" é <x>:',
+    'fb_errado: Quase! "A certa" é outra:',
     'res_100: Perfeito! Rendimento de 100%, coisa que nenhuma máquina térmica consegue.',  # longo demais (24)
-    'res_90: Excelente 🎉', 'res_70: Bora revisar', 'res_40:', 'xyz: texto', 'offline: Sem rede, & tudo segue <ok>.',
+    'res_90: Excelente 🎉', 'res_70: Bora revisar', 'res_40:', 'xyz: texto', 'offline: Sem rede, mas "tudo" segue.',
+    'sug_meta: Menos de 1 < 2 & pronto',
     'rev_vazio: Nada para revisar. Tudo em equilíbrio, como um corpo em repouso.',
 ])
 troc, av = T.aplicar(resp, cp, tmp)
 ok(set(troc) == {'fb_errado', 'offline', 'rev_vazio'}, ('trocados', troc))
 txt = ' '.join(av)
-for k in ('res_100: longo', 'res_90: tem emoji', 'res_70: tem gíria', 'xyz: id desconhecido', 'sug_meta: faltou'):
+for k in ('res_100: longo', 'res_90: tem emoji', 'res_70: tem gíria', 'xyz: id desconhecido', 'sug_meta: tem <, > ou &'):
     ok(k in txt, ('aviso', k, av))
 r = open(os.path.join(tmp, 'app-retorno.js'), encoding='utf-8').read()
-ok('"Quase! \\"A certa\\" é <x>:"' in r, 'aspas no JS')
+ok('"Quase! \\"A certa\\" é outra:"' in r, 'aspas no JS')
 h = open(os.path.join(tmp, 'index.html'), encoding='utf-8').read()
-ok('Sem rede, &amp; tudo segue &lt;ok&gt;.' in h, 'escape no HTML')
+ok('Sem rede, mas "tudo" segue.' in h, 'texto no HTML')
 v = open(os.path.join(tmp, 'app-revisar.js'), encoding='utf-8').read()
 ok('Nada para revisar. Tudo em equilíbrio, como um corpo em repouso.' in v, 'texto dentro de HTML do JS')
 ok(not T.conferir(cp, tmp), ('depois de aplicar, a lista continua batendo', T.conferir(cp, tmp)))

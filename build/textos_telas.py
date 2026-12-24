@@ -112,6 +112,8 @@ def validar(it, novo):
         return 'tem emoji'
     if GIRIAS.search(novo):
         return 'tem gíria'
+    if re.search(r'[<>&\\]', novo):  # vão para innerHTML e strings JS: escrever por extenso
+        return 'tem <, > ou &'
     falta = set(re.findall(r'\d+|\{\w+\}', it['atual'])) - set(re.findall(r'\d+|\{\w+\}', novo))
     if falta:
         return 'sumiu: ' + ', '.join(sorted(falta))

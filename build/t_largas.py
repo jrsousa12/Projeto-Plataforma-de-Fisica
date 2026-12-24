@@ -27,10 +27,15 @@ with sync_playwright() as p:
     c = pg.evaluate("document.querySelector('#landing .tcard').getBoundingClientRect().left")
     assert a <= c, ('Início em duas colunas: anéis à esquerda dos assuntos', a, c)
     assert colunas(pg) == 3, ('computador: 3 colunas', colunas(pg))
+    pg.set_viewport_size({'width': 1100, 'height': 768}); pg.wait_for_timeout(200)
+    x = pg.evaluate("document.getElementById('landing').getBoundingClientRect().left")
+    assert x >= 104, ('barra lateral cobre o Início', x)
+    pg.set_viewport_size({'width': 1366, 'height': 768})
     # pergunta
     pg.evaluate("localStorage.removeItem('eletro:sess')"); pg.goto('about:blank'); pg.goto(B + 'index.html?q=eletro'); pg.wait_for_timeout(500)
     pg.click('#go'); pg.wait_for_timeout(400)
     assert not pg.locator('#bnav').is_visible(), 'barra some na rodada'
+    assert pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.topbar')).paddingLeft)") < 60, 'topo com folga da barra na rodada'
     w = pg.evaluate("document.getElementById('q').getBoundingClientRect().width")
     assert w <= 760, ('pergunta em coluna central', w)
     pg.locator('#opts .opt').first.click(); pg.wait_for_timeout(500)

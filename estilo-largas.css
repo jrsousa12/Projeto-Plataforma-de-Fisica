@@ -10,7 +10,8 @@
 }
 @media (min-width:1024px){
  body:has(.bnav){padding-left:104px}
- body.pre,body:has(#quiz:not(.hidden)),body:has(#exitq:not(.hidden)){padding-left:0}
+ body:has(#quiz:not(.hidden)),body:has(#exitq:not(.hidden)){padding-left:0}
+ body:has(#quiz:not(.hidden)) .topbar,body:has(#exitq:not(.hidden)) .topbar{padding-left:16px}
  .bnav{top:0;bottom:0;right:auto;width:104px;flex-direction:column;justify-content:center;border-top:0;border-right:1px solid var(--line);box-shadow:none;padding:12px 8px}
  .bnav .in{flex-direction:column;gap:6px;max-width:none}
  .bnav button{flex:0 0 auto;min-height:64px}
@@ -42,7 +43,7 @@ html[data-proj] #quiz:not(.mostrou) .opt.wrong,html[data-proj] #quiz:not(.mostro
 html[data-proj] #quiz:not(.mostrou) .opt.right,html[data-proj] #quiz:not(.mostrou) .opt.wrong{box-shadow:none}
 html[data-proj] #quiz:not(.mostrou) .opt .l{font-size:1rem;background:var(--deep);border-color:var(--deep);color:#fff}
 html[data-proj] #quiz:not(.mostrou) .opt .l::after{content:none}
-html[data-proj] #quiz:not(.mostrou) #dots{visibility:hidden}
+html[data-proj] #quiz:not(.mostrou) .opt{animation:none!important}
 .mostrar{background:var(--deep)!important;box-shadow:none!important;border-color:var(--deep)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:14px;font-size:1.1rem}
 .mostrar[hidden]{display:none}
 #proj[aria-pressed="true"],#projb[aria-pressed="true"]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,var(--card))}

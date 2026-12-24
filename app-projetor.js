@@ -6,7 +6,8 @@
   var h = document.documentElement,
     K = "eletriz:proj",
     quiz = document.getElementById("quiz"),
-    pend = null;
+    pend = null,
+    fila = [];
   function on() {
     try {
       return localStorage.getItem(K) === "true";
@@ -62,12 +63,22 @@
     pend = null;
     quiz.classList.add("mostrou");
     this.hidden = true;
+    fila.splice(0).forEach(function (f) {
+      f();
+    });
     if (window.FX) FX.hit(ok);
     if (window.Painel) Painel.abrir(ok);
   }
   /* nova pergunta: tudo escondido de novo */
+  /* o que o script.js deixa para depois do toque (pontos, sequência, bolinhas) */
+  function depois(f) {
+    fila.push(f);
+  }
   function nova() {
     pend = null;
+    fila.splice(0).forEach(function (f) {
+      f();
+    });
     if (quiz) quiz.classList.remove("mostrou");
     var m = document.getElementById("mostrar");
     if (m) m.hidden = true;
@@ -82,5 +93,5 @@
   });
   var m = document.getElementById("mostrar");
   if (m) m.onclick = mostrar;
-  window.Projetor = { on: on, ligar: ligar, segurar: segurar, nova: nova };
+  window.Projetor = { on: on, ligar: ligar, segurar: segurar, nova: nova, depois: depois, aplicar: aplicar };
 })();

@@ -20,16 +20,26 @@ with sync_playwright() as p:
     assert pg.evaluate("localStorage.getItem('eletriz:proj')") == 'true' and pg.get_attribute('html', 'data-proj') is not None
     assert pg.get_attribute('html', 'data-theme') == 'light', 'projetor sempre claro'
     # estudo: errar sem revelar
+    # recarregar com o projetor ligado continua claro
+    pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
+    assert pg.get_attribute('html', 'data-theme') == 'light', 'projetor perdeu o tema claro ao recarregar'
     pg.click('#go'); pg.clock.run_for(400); pg.evaluate(ESPIA)
+    sinais = "[document.getElementById('pts').textContent,document.querySelectorAll('#dots .ok,#dots .bad').length,document.getElementById('seqbar')?document.getElementById('seqbar').className:'']" 
     fq = pg.evaluate("parseFloat(getComputedStyle(document.getElementById('q')).fontSize)")
     assert fq >= 1.3 * 19.2 - 0.5, ('letra maior', fq)
-    a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth((a + 1) % 4).click(); pg.clock.run_for(500)
-    assert not pg.locator('#painel.on').count() and pg.evaluate(CERTOS) == 0 and pg.evaluate('__hit') == 0, 'revelou antes de mostrar'
+    s0 = pg.evaluate(sinais)
+    a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth(a).click(); pg.clock.run_for(500)
+    assert pg.evaluate(sinais) == s0, ('pontos, bolinhas ou sequência entregaram o acerto', s0, pg.evaluate(sinais))
+    pg.click('#mostrar'); pg.clock.run_for(300); pg.click('#next'); pg.clock.run_for(400)
+    a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth((a + 1) % 4).click(); pg.clock.run_for(100)
+    assert 'shake' not in pg.evaluate("getComputedStyle(document.querySelector('#opts .opt.wrong')).animationName"), 'a errada treme'
+    pg.clock.run_for(400)
+    assert not pg.locator('#painel.on').count() and pg.evaluate(CERTOS) == 0 and pg.evaluate('__hit') == 1, 'revelou antes de mostrar'
     assert pg.locator('#mostrar').is_visible(), 'botão Mostrar resposta'
     ls = pg.evaluate("[...document.querySelectorAll('#opts .opt .l')].map(l=>getComputedStyle(l).backgroundColor)")
     assert len(set(ls)) == 1, ('letras diferentes entregam a resposta', ls)
     pg.click('#mostrar'); pg.clock.run_for(500)
-    assert pg.locator('#painel.on.no').count() == 1 and pg.evaluate(CERTOS) >= 1 and pg.evaluate('__hit') == 1
+    assert pg.locator('#painel.on.no').count() == 1 and pg.evaluate(CERTOS) >= 1 and pg.evaluate('__hit') == 2
     assert not pg.locator('#mostrar').is_visible()
     pg.click('#next'); pg.clock.run_for(400)
     assert not pg.locator('#mostrar').is_visible() and not pg.locator('#painel.on').count(), 'próxima pergunta começa escondida'

@@ -279,14 +279,23 @@ window.__boot = function (id) {
     if (ok) score += hinted && mode === "tempo" ? 0.5 : 1;
     res.push({ qi: order[i], pick: oi, ok: ok, hint: hinted, g: G, v: NV });
     streak = ok ? streak + 1 : 0;
-    seqUi();
     bkUpdate(order[i], ok);
-    if (ok) {
-      var ch = $("pts").parentNode;
-      ch.classList.remove("bump");
-      void ch.offsetWidth;
-      ch.classList.add("bump");
-    }
+    /* pontos, sequência e bolinhas: no modo projetor só aparecem em "Mostrar resposta" */
+    var revela = function () {
+      seqUi();
+      if (ok) {
+        var ch = $("pts").parentNode;
+        ch.classList.remove("bump");
+        void ch.offsetWidth;
+        ch.classList.add("bump");
+      }
+      if (mode !== "simulado") {
+        $("pts").textContent = num(score);
+        dots();
+      }
+    };
+    if (mode !== "simulado" && window.Projetor && Projetor.on()) Projetor.depois(revela);
+    else revela();
     if (mode === "simulado") {
       $("pts").textContent = "–";
       if (i < order.length - 1) {
@@ -297,10 +306,8 @@ window.__boot = function (id) {
       }
       return;
     }
-    $("pts").textContent = num(score);
     /* caixa de retorno (explicação, animação, "Você marcou", meta): app-retorno.js */
     RT.mostrar({ ok: ok, k: k, oi: oi, d: d, G: G, hinted: hinted, mode: mode, mf: mf, ultima: i >= order.length - 1 });
-    dots();
     save();
   }
   $("next").onclick = function () {

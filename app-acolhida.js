@@ -39,7 +39,8 @@
   function jaUsa() {
     if (ls("eletriz:bemvindo") || ls("eletriz:nick")) return true;
     try {
-      for (var k = 0; k < localStorage.length; k++) if (/:hist$/.test(localStorage.key(k))) return true;
+      for (var k = 0; k < localStorage.length; k++)
+        if (/:(hist|book|sess)$|^eletriz:(perfil|meta)$/.test(localStorage.key(k))) return true;
     } catch (e) {
       return true;
     }

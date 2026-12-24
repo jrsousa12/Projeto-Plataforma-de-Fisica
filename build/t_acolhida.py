@@ -28,8 +28,15 @@ with sync_playwright() as p:
     p2.goto(B + 'index.html'); p2.evaluate("localStorage.setItem('mec:hist','[{\"d\":1,\"s\":3,\"n\":10,\"a\":{}}]')")
     p2.goto('about:blank'); p2.goto(B + 'index.html'); p2.wait_for_timeout(600)
     assert not p2.locator('#bemvindo').is_visible(), 'quem tem histórico não vê boas-vindas'
+    # quem só tem caderno (sem rodada completa) também não vê
+    c4 = b.new_context(viewport={'width': 400, 'height': 820}); p4 = c4.new_page()
+    p4.goto(B + 'index.html'); p4.evaluate("localStorage.setItem('mec:book','{\"x1\":{\"w\":1,\"r\":0}}')")
+    p4.goto('about:blank'); p4.goto(B + 'index.html'); p4.wait_for_timeout(600)
+    assert not p4.locator('#bemvindo').is_visible(), 'quem tem caderno não vê boas-vindas'
     # sem internet
     c2.set_offline(True); p2.evaluate("dispatchEvent(new Event('offline'))"); p2.wait_for_timeout(200)
+    st = p2.evaluate("(()=>{const o=document.getElementById('offline'),r=o.getBoundingClientRect();return [getComputedStyle(o).pointerEvents,r.top>innerHeight/2,r.height]})()")
+    assert st[0] == 'none' and st[1] and st[2] < 60, ('aviso sem internet atrapalha', st)
     assert p2.locator('#offline').is_visible() and 'Sem internet, mas tudo continua funcionando.' in p2.inner_text('#offline')
     c2.set_offline(False); p2.evaluate("dispatchEvent(new Event('online'))"); p2.wait_for_timeout(200)
     assert not p2.locator('#offline').is_visible()
