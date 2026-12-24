@@ -95,7 +95,7 @@ body:has(#home.hidden) .hero{padding-bottom:66px}
 /* topo */
 .tools{gap:8px}
 .tools button{padding:7px 13px;font-size:.82rem;display:inline-flex;align-items:center;gap:5px;line-height:1}
-#th::before{content:"🌓"}#pal::before{content:"🎨"}
+#pal::before{content:"🎨"}
 #fz{font-weight:800;letter-spacing:-.02em}
 #homebtn::before{content:none}
 body:not(:has(#quiz:not(.hidden))):not(:has(#fontes:not(.hidden))) #homebtn{display:none}

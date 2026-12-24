@@ -9,11 +9,11 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':800,'height':1000}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8123/index.html?q=mec'); pg.wait_for_timeout(500)
     assert vis(pg,'#home') and pg.locator('#homebtn').is_hidden()
-    for h,s in (('caderno','#book'),('lista','#sheet'),('desempenho','#hist'),('cartoes','#cards')):
+    for h,s in (('caderno','#book'),('lista','#sheet'),('areas','#hist'),('cartoes','#cards'),('desempenho','#desemp'),('revisar','#revisar'),('perfil','#perfil')):
         pg.evaluate("location.hash='#%s'"%h); pg.wait_for_timeout(300)
         assert vis(pg,s), ('endereço não abriu', h)
-    pg.go_back(); pg.wait_for_timeout(300); assert vis(pg,'#hist'), 'voltar do navegador falhou'
-    pg.click('#back'); pg.wait_for_timeout(300); assert vis(pg,'#sheet'), 'botão ← falhou'
+    pg.go_back(); pg.wait_for_timeout(300); assert vis(pg,'#revisar'), 'voltar do navegador falhou'
+    pg.click('#back'); pg.wait_for_timeout(300); assert vis(pg,'#desemp'), 'botão ← falhou'
     pg.evaluate("location.hash='#inicio'"); pg.wait_for_timeout(300); assert vis(pg,'#home')
     # durante o quiz: voltar pede confirmação
     pg.click('#go'); pg.wait_for_timeout(300); assert pg.url.endswith('#quiz') and pg.locator('#homebtn').is_visible()

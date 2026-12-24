@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.goto(B+'index.html');pg.wait_for_timeout(1200)
     ck(pg.locator('#metabar').is_visible(),'meta visível')
     ck('0 de 10' in pg.inner_text('#metabar .mt'),'meta 0 de 10')
-    pg.locator('#metabar button[data-g="5"]').click()
+    pg.click('#bnav [data-aba=perfil]');pg.locator('#perfil button[data-g="5"]').click();pg.click('#bnav [data-aba=inicio]')
     ck('de 5' in pg.inner_text('#metabar .mt'),'meta muda p/ 5')
     # offline pronto
     pg.wait_for_timeout(1500)

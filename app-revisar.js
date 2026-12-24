@@ -111,6 +111,8 @@
     })[0];
     $("revbody").innerHTML = filtro() + (q ? assunto(q) : todos());
     if (window.Icone) Icone.preencher($("revbody"));
+    var on = $("revbody").querySelector('.rvfil [aria-pressed="true"]');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
     $("revbody")
       .querySelectorAll("[data-rq]")
       .forEach(function (b) {

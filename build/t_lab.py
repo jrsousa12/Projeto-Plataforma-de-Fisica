@@ -17,7 +17,7 @@ with sync_playwright() as p:
     assert pg.locator('#labopen').is_visible(), 'botão do laboratório não apareceu no quiz Ondas'
     pg.click('#labopen'); pg.wait_for_timeout(300)
     assert pg.locator('#lab:not(.hidden)').count() and pg.locator('#home.hidden').count(), 'tela do laboratório não abriu'
-    abas = pg.eval_on_selector_all('[data-aba]', 'l=>l.map(b=>b.textContent)')
+    abas = pg.eval_on_selector_all('#lab [data-aba]', 'l=>l.map(b=>b.textContent)')
     assert abas == ['Osciloscópio', 'Meios', 'Ressonância', 'Fenômeno', 'Meu som', 'Diário'], abas
     txt = lambda s: pg.text_content(s).strip()
     # Osciloscópio: λ = 340 / f e T = 1 / f
