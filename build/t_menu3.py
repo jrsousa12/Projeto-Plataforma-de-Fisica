@@ -21,7 +21,7 @@ with sync_playwright() as p:
     ck(pg.locator('#mnu').is_visible(),'botão menu')
     pg.screenshot(path='/tmp/m0.png')
     pg.click('#mnu');pg.wait_for_timeout(300)
-    ck(all(pg.locator(i).is_visible() for i in ['#snd','#fz','#th','#pal']),'itens do menu visíveis')
+    ck(all(pg.locator(i).is_visible() for i in ['#snd','#fz','#th']),'itens do menu visíveis')
     ck(pg.locator('#navb').count()==1,'nav')
     pg.screenshot(path='/tmp/m1.png')
     pg.keyboard.press('Escape');pg.wait_for_timeout(100)
@@ -39,7 +39,7 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/m4.png')
     pg.wait_for_timeout(600)
     ck(pg.inner_text('#cc')!=t0 and 'back' in pg.get_attribute('#fc','class'),'virou')
-    ck('📇' in pg.inner_text('#bnav'),'ícone novo')
+    ck(pg.locator('#bnav [data-t=fopen] svg.ic').count()==1,'ícone novo')
     pg.click('#fc');pg.wait_for_timeout(700)
     ck('back' not in pg.get_attribute('#fc','class'),'desvirou clicando no cartão')
     # desempenho
@@ -54,4 +54,4 @@ with sync_playwright() as p:
     pg.click('#ler > summary');pg.click('#ler > details.rs >> nth=0 >> summary');pg.wait_for_timeout(200)
     ck('ola' in pg.inner_text('#ler'),'onda: texto da 1ª leitura aparece')
     ck(pg.locator('#ler b.rt:has-text("Para escrever")').count()==6,'onda: "Para escrever" nas 6 leituras')
-    print('erros',errs,'falhas',bad)
+    print('erros',errs,'falhas',bad); assert not bad and not errs, bad

@@ -31,3 +31,8 @@ body,button,input,select,textarea{font-family:"Atkinson Hyperlegible","Segoe UI"
 h1,h2,h3,.hero h1,.score,.rv h3,.rk h3,.lv b{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}
 /* ícones desenhados (icones.js) */
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
+/* contorno do foco do teclado: cor forte no claro, dourado no escuro (3:1 sobre o cartão) */
+:root{--foco:var(--acc)}
+:root[data-theme="dark"]{--foco:var(--ouro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--foco:var(--ouro)}}
+:focus-visible{outline-color:var(--foco)!important}

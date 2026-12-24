@@ -41,6 +41,10 @@ with sync_playwright() as p:
             for var in ('--ink', '--acc'):
                 cor_txt = pg.evaluate(f"(()=>{{const d=document.createElement('i');d.style.color='var({var})';document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c}})()")
                 assert contraste(cor_txt, fundo) >= 4.5, (nome, q, var, cor_txt, fundo)
+            # contorno do foco do teclado visível (3:1 sobre o cartão)
+            foco = pg.evaluate("(()=>{const b=document.createElement('button');b.className='opt';b.textContent='x';document.querySelector('main').append(b);b.focus({focusVisible:true});const c=getComputedStyle(b).outlineColor;b.remove();return c})()")
+            card = pg.evaluate("(()=>{const d=document.createElement('i');d.style.color='var(--card)';document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c})()")
+            assert contraste(foco, card) >= 3, (nome, q, 'foco', foco, card)
         pg.evaluate("delete document.documentElement.dataset.quiz")
         corpo = pg.evaluate("getComputedStyle(document.body).fontFamily")
         titulo = pg.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")
