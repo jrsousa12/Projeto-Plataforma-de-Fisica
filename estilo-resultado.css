@@ -1,0 +1,24 @@
+/* Tela de resultado (visual premium, fase 5): anel na cor do assunto, faixa com ilustração, 3 números, selo novo,
+   botões e comemoração do 100% (anel dourado com brilho). Só tokens; parado com "reduzir movimento". */
+#end .rf.g,#end .rf.m,#end .rf.b{stroke:var(--assunto)}
+#end.perfeito .rf{stroke:var(--ouro)}
+#end.perfeito .ring{animation:anel-brilho 2.4s ease-in-out infinite;border-radius:50%}
+@keyframes anel-brilho{0%,100%{box-shadow:0 0 0 0 rgb(251 191 36 / 0)}50%{box-shadow:0 0 28px 6px rgb(251 191 36 / .45)}}
+#end .rbadge{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font-size:0;color:var(--assunto);background:color-mix(in srgb,var(--assunto) 14%,var(--card))}
+#end .rbadge .ic{width:34px;height:34px}
+#end.perfeito .rbadge{color:#B45309;background:color-mix(in srgb,var(--ouro) 30%,var(--card))}
+#end .rnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#end .rnums b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rselo{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 14px;border-radius:18px;background:var(--deep);color:#fff;--tam:84px}
+.rselo[hidden]{display:none}
+.rselo div{display:flex;flex-direction:column;gap:2px}
+.rselo small{color:var(--ouro);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem}
+.rselo b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.05rem}
+.rselo span:not(.selo){color:rgb(255 255 255 / .75);font-size:.82rem}
+#end #redo,#end #again,#end #gohome{min-height:50px}
+.racoes{display:flex;justify-content:center;gap:18px;margin-top:6px}
+.racoes .lnk{min-height:44px}
+.rtodas{margin:12px 0;border:1px solid var(--line);border-radius:16px;padding:0 12px}
+.rtodas summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.rtodas[open]{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){#end.perfeito .ring{animation:none;box-shadow:0 0 22px 4px rgb(251 191 36 / .4)}}

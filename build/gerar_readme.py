@@ -59,6 +59,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
     (["selos.js"], "Peças dos selos (gerado por build/gerar_selos.py; não editar)"),
     (["app-selos.js"], "Selos por assunto: contagem das rodadas perfeitas, níveis e desenho"),
     (["estilo-selos.css"], "Selos: tamanho, silhueta e movimento por nível"),
+    (["estilo-resultado.css"], "Visual da tela de resultado: anel, faixa, números, selo novo e comemorações"),
     (["estilo-inicio.css"], "Visual da tela inicial (anéis, sugestão, cartões de assunto) e da tela do assunto"),
     (["estilo-abas.css"], "Visual da barra de abas e das telas Revisar, Desempenho e Perfil"),
     (["icones.js"], "Ícones desenhados (Lucide, licença ISC), gerados por build/gerar_icones.py"),

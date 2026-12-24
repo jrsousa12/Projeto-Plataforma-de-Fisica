@@ -21,6 +21,7 @@ REGRAS = [
     (r'^app-assunto\.js$', ['t_assunto.py']),
     (r'^(app-painel|app-retorno|fx|app-relogio)\.js$|^estilo-pergunta\.css$', ['t_painel.py', 't_retorno.py', 't_som.py']),
     (r'^(selos|app-selos)\.js$|^estilo-selos\.css$|^build/selos/|^build/gerar_selos\.py$', ['t_selos.py']),
+    (r'^app-resultado\.js$|^estilo-resultado\.css$', ['t_resultado.py']),
     (r'^estilo-inicio\.css$', ['t_icones.py', 't_estilo.py']),
     (r'^app-(desempenho|historico)\.js$', ['t_desempenho.py', 't_hist.py', 't_perfil.py']),
     (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),

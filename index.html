@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="estilo-inicio.css">
 <link rel="stylesheet" href="estilo-pergunta.css">
 <link rel="stylesheet" href="estilo-selos.css">
+<link rel="stylesheet" href="estilo-resultado.css">
 <link rel="stylesheet" href="estilo-fontes.css">
 <link rel="stylesheet" href="estilo-tokens.css">
 </head>
@@ -59,12 +60,12 @@
     <div class="cnt">Resultado final</div>
     <div class="rhero"><div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="rfill" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="rc"><div class="score" id="final"></div><small id="rpct"></small></div></div>
 <div class="rtx"><span class="rbadge" id="rbadge"></span><b id="rtitle"></b><p id="msg"></p></div></div>
-<div class="stats"><div><i aria-hidden="true" data-ic="ok"></i>Acertos<b id="s1"></b></div><div><i aria-hidden="true" data-ic="dica"></i>Dicas usadas<b id="s2"></b></div><div><i aria-hidden="true" data-ic="relogio"></i>Tempo<b id="s3"></b></div><div><i aria-hidden="true" data-ic="fogo"></i>Melhor sequência<b id="s4"></b></div></div>
+<div id="rselo" class="rselo" hidden></div><div class="stats rnums"><div><i aria-hidden="true" data-ic="ok"></i>Acertos<b id="s1"></b></div><div><i aria-hidden="true" data-ic="relogio"></i>Tempo médio<b id="rn2"></b></div><div><i aria-hidden="true" data-ic="trofeu"></i>Pontos<b id="rn3"></b></div></div><div hidden><b id="s2"></b><b id="s3"></b><b id="s4"></b></div>
 <div class="rdots" id="rdots" aria-label="Resultado de cada pergunta"></div>
 <div class="rins" id="rins"></div>
-<div id="areas"></div><div id="rank2"></div><div id="rev"></div>
+<div id="areas"></div><div id="rank2"></div><details class="rtodas" id="rtodas" hidden><summary>Ver as questões que errei</summary><div id="rev"></div></details>
     <button class="btn hidden" id="redo">Refazer só os erros</button>
-    <button class="btn alt" id="share">Compartilhar resultado</button><button class="btn alt" id="prt">Imprimir ou salvar em PDF</button><button class="btn alt" id="again">Jogar de novo</button><button class="btn alt" id="gohome">Voltar ao início</button>
+    <button class="btn alt" id="again">Jogar de novo</button><button class="btn alt" id="gohome">Início</button><div class="racoes"><button class="lnk" id="share"><span data-ic="compartilhar"></span> Compartilhar</button><button class="lnk" id="prt"><span data-ic="imprimir"></span> Imprimir ou PDF</button></div>
   </section>
 </main>
 <nav class="bnav" id="bnav" aria-label="Menu principal"><div class="in">

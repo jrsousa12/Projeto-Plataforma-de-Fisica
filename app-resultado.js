@@ -17,14 +17,14 @@ window.AppResultado = function (c) {
       rf = $("rfill"),
       T =
         p === 1
-          ? ["🏆", "Perfeito!"]
+          ? ["trofeu", "Perfeito!"]
           : p >= 0.9
-            ? ["🥇", "Excelente"]
+            ? ["medalha", "Excelente"]
             : p >= 0.7
-              ? ["🥈", "Muito bom"]
+              ? ["estrela", "Muito bom"]
               : p >= 0.4
-                ? ["🥉", "No caminho certo"]
-                : ["📚", "Hora de revisar"];
+                ? ["subir", "No caminho certo"]
+                : ["livro", "Hora de revisar"];
     rf.style.strokeDashoffset = "100";
     rf.setAttribute("class", "rf " + (p >= 0.7 ? "g" : p >= 0.4 ? "m" : "b"));
     requestAnimationFrame(function () {
@@ -35,7 +35,8 @@ window.AppResultado = function (c) {
       });
     });
     $("rpct").textContent = pc + "% de acerto";
-    $("rbadge").textContent = T[0];
+    $("rbadge").innerHTML = Icone(T[0]); /* ilustração provisória da faixa (as do Gemini entram depois) */
+    $("end").classList.toggle("perfeito", p === 1);
     $("rtitle").textContent = T[1];
     var bs = 0,
       c = 0;
@@ -113,6 +114,22 @@ window.AppResultado = function (c) {
   }
   /* o: {res, n (total de perguntas), score, secs, right, hints, ranking (salvar no ranking?), nick}.
      Devolve {ag (acertos por área), wrong (respostas erradas)}. */
+  /* número que conta até o valor final (parado com "reduzir movimento") */
+  function contar(el, fim, f) {
+    if (!el) return;
+    var t0 = 0,
+      dur = 600;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !(fim > 0)) {
+      el.textContent = f(fim);
+      return;
+    }
+    (function passo(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      el.textContent = k < 1 ? f(Math.round(fim * (1 - Math.pow(1 - k, 3)))) : f(fim);
+      if (k < 1) requestAnimationFrame(passo);
+    })(performance.now());
+  }
   function mostrar(o) {
     res = o.res;
     n = o.n;
@@ -168,6 +185,19 @@ window.AppResultado = function (c) {
     $("s1").textContent = right + " de " + n;
     $("s2").textContent = hints;
     $("s3").textContent = fmt(secs);
+    contar($("rn2"), Math.round(secs / Math.max(1, n)), function (v) {
+      return v + " s";
+    });
+    contar($("rn3"), score, num);
+    var sl = o.selos || [],
+      rs = $("rselo");
+    if (rs) {
+      rs.hidden = !(sl.length && window.Selos);
+      if (sl.length && window.Selos) {
+        var nv = sl[sl.length - 1];
+        rs.innerHTML = Selos.svg(QZ.id || document.documentElement.getAttribute("data-quiz"), nv) + "<div><small>Novo selo</small><b>" + Selos.NIVEIS[nv - 1].nome + " em " + QZ.nome.replace(/[<>&]/g, "") + "</b><span>Ele fica guardado em Conquistas, no seu Perfil.</span></div>";
+      }
+    }
     var p = score / n;
     if (window.FX) FX.end(p);
     $("final").classList.toggle("party", p >= 0.7);
@@ -189,8 +219,7 @@ window.AppResultado = function (c) {
         '<div class="rv"><h3></h3><p><b>Você marcou:</b> <span class="a"></span></p><p><b>Correta:</b> <span class="b"></span></p><p class="x"></p></div>';
     });
     $("rev").innerHTML = wrong.length
-      ? '<h3 style="font-family:Georgia,serif;margin:16px 0 0">Revise estas perguntas</h3>' +
-        h
+      ? h
       : "";
     var cards = $("rev").querySelectorAll(".rv");
     wrong.forEach(function (r, n) {
@@ -211,6 +240,10 @@ window.AppResultado = function (c) {
       }
     });
     $("redo").classList.toggle("hidden", !wrong.length);
+    $("redo").textContent = wrong.length === 1 ? "Revisar meu erro" : "Revisar meus " + wrong.length + " erros";
+    $("again").classList.toggle("alt", !!wrong.length);
+    $("rtodas").hidden = !wrong.length;
+    $("rtodas").open = false;
     return { ag: ag, wrong: wrong };
   }
   function getRank() {

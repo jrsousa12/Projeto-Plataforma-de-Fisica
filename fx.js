@@ -42,7 +42,7 @@
       if (navigator.vibrate) navigator.vibrate(ms);
     } catch (e) {}
   }
-  function confetti(n) {
+  function confetti(n, cores) {
     if (reduce) return;
     var cv = document.createElement("canvas");
     cv.setAttribute("aria-hidden", "true");
@@ -52,7 +52,7 @@
       x = cv.getContext("2d");
     if (!x) return;
     document.body.appendChild(cv);
-    var cols = ["#5b3df5", "#ffc233", "#16a34a", "#e11d48", "#3b82f6", "#f97316"],
+    var cols = cores || ["#5b3df5", "#ffc233", "#16a34a", "#e11d48", "#3b82f6", "#f97316"],
       P = [];
     for (var i = 0; i < n; i++)
       P.push({
@@ -100,8 +100,9 @@
       }
     },
     end: function (p) {
-      if (p >= 0.7) {
-        confetti(p === 1 ? 170 : 90);
+      if (p === 1 && window.FX.perfeito) return window.FX.perfeito();
+      if (p >= 0.8) {
+        confetti(90);
         if (on) {
           [523, 659, 784, 1047].forEach(function (f, k) {
             tone(f, 0.22, "triangle", k * 0.12);
@@ -117,6 +118,14 @@
       if (on)
         [784, 988, 1319].forEach(function (f, k) {
           tone(f, 0.16, "triangle", 0.25 + k * 0.09, 0.14);
+        });
+    },
+    /* 100%: confete dourado maior (~2 s) e fanfarra própria */
+    perfeito: function () {
+      confetti(200, ["#FBBF24", "#F59E0B", "#FDE68A", "#FFFFFF", "#D97706"]);
+      if (on)
+        [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, k) {
+          tone(f, k > 4 ? 0.4 : 0.16, "triangle", k * 0.11 + (k > 4 ? 0.12 : 0), 0.16);
         });
     },
     confetti: confetti,

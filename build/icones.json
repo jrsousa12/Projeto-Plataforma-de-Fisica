@@ -35,5 +35,8 @@
  "atomo": "atom",
  "medalha": "medal",
  "ajuste": "sliders-horizontal",
- "vibrar": "vibrate"
+ "vibrar": "vibrate",
+ "estrela": "star",
+ "subir": "trending-up",
+ "compartilhar": "share-2"
 }
