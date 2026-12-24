@@ -132,7 +132,7 @@
       R.slice(0, 5)
         .map(function (r) {
           return (
-            '<li style="--cq:var(--c-' + r.q.id + ')"><b>' + esc(r.q.nome) + "</b><span>" + new Date(r.d).toLocaleDateString("pt-BR") + " · " + String(r.s).replace(".", ",") + " de " + r.n + "</span></li>"
+            '<li style="--cq:var(--c-' + r.q.id + ')"><b>' + esc(r.q.nome) + "</b><span>" + new Date(+r.d).toLocaleDateString("pt-BR") + " · " + esc(String(r.s).replace(".", ",")) + " de " + r.n + "</span></li>"
           );
         })
         .join("") +

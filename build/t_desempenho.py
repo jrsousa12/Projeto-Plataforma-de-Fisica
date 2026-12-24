@@ -7,7 +7,7 @@ from navegador import abrir, B
 agora = int(time.time() * 1000); ontem = agora - 864e5
 DADOS = {
     'termo:hist': [{'d': agora - 60000, 'a': {'x': [7, 10]}, 's': 7, 'n': 10}, {'d': agora, 'a': {'x': [9, 10]}, 's': 9, 'n': 10}],
-    'mec:hist': [{'d': ontem, 'a': {'y': [5, 10]}, 's': 5, 'n': 10}],
+    'mec:hist': [{'d': ontem, 'a': {'y': [5, 10]}, 's': '<img src=x onerror="window.__x=1">', 'n': 10}],
     'eletriz:perfil': {'t001': [4, 3], 't002': [4, 3], 'm001': [2, 1]},
 }
 
@@ -30,6 +30,7 @@ with sync_playwright() as p:
     assert cor('termo') == ref('termo') and cor('mec') == ref('mec'), (cor('termo'), ref('termo'))
     assert '75%' in pg.inner_text('.dbar[data-q=termo]') and '50%' in pg.inner_text('.dbar[data-q=mec]')
     assert pg.locator('#desemp .dult li').count() == 3
+    pg.wait_for_timeout(200); assert pg.locator('#desemp .dult img').count() == 0 and not pg.evaluate('window.__x'), 'nota vinda da nuvem entrou como HTML'
     assert 'Termologia' in pg.inner_text('#desemp .dult li >> nth=0')
     pg.click('.dbar[data-q=termo]'); pg.wait_for_timeout(1200)
     assert 'q=termo' in pg.url and pg.locator('#hist').is_visible(), pg.url

@@ -26,7 +26,7 @@ main{padding-bottom:84px}
 .pprefs button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 /* Revisar */
 .rvfil{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
-.rvfil button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem}
+.rvfil button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem}
 .rvfil button[aria-pressed="true"]{background:var(--cq,var(--pri));border-color:var(--cq,var(--pri));color:#fff}
 .rvlista{display:grid;gap:8px}
 .rvq{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:16px;border:1px solid var(--line);border-left:6px solid var(--cq);background:var(--card);color:var(--ink);font:inherit;text-align:left}

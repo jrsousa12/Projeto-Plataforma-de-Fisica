@@ -26,6 +26,7 @@ with sync_playwright() as p:
     assert pg.inner_text('#bdg') == '4', pg.inner_text('#bdg')
     pg.click('#bnav [data-aba=revisar]'); pg.wait_for_timeout(300)
     assert pg.locator('#revisar [data-rq=todos]').get_attribute('aria-pressed') == 'true'
+    assert pg.evaluate("Math.min(...[...document.querySelectorAll('.rvfil button')].map(b=>b.getBoundingClientRect().height))") >= 44, 'filtro abaixo de 44 px'
     t = pg.inner_text('#revbody'); print(t.replace('\n', ' | ')[:200])
     assert 'Termologia' in t and '3 erros' in t and '1 erro' in t, t
     # tocar Termologia na lista: escolhe o assunto; ação abre o assunto já na aba Revisar

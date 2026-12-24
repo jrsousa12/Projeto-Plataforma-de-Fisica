@@ -39,6 +39,9 @@ with sync_playwright() as p:
     pg.click('#perfil [data-g="20"]'); assert pg.evaluate("JSON.parse(localStorage.getItem('eletriz:meta')).goal") == 20
     pg.go_back(); pg.wait_for_timeout(300)
     assert pg.locator('#landing').is_visible() and not pg.locator('#perfil').is_visible(), 'voltar deveria ir à escolha'
+    h0 = pg.evaluate('history.length')
+    for _ in range(3): pg.locator('#bnav [data-aba=inicio]').click(); pg.wait_for_timeout(80)
+    assert pg.evaluate('history.length') == h0, 'tocar Início no Início enche o histórico'
     for a in ('revisar', 'desempenho'):
         pg.locator('#bnav [data-aba=%s]' % a).click(); pg.wait_for_timeout(250)
         assert pg.locator('#bnav [data-aba=%s]' % a).get_attribute('aria-current') == 'page', a

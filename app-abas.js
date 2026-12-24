@@ -63,7 +63,9 @@
     mostrar(aba);
     if (!NOH) {
       try {
-        if (aba === "inicio") history.pushState(null, "", location.pathname + location.search);
+        if (aba === "inicio") {
+          if (location.hash) history.pushState(null, "", location.pathname + location.search);
+        }
         else location.hash = aba;
       } catch (e) {}
     }
