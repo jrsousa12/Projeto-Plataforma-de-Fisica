@@ -332,7 +332,8 @@ window.__boot = function (id) {
     $("end").classList.remove("hidden");
     setHash("resultado", true);
     $("exitq").classList.add("hidden");
-    var R = RS.mostrar({ res: res, n: order.length, score: score, secs: secs, right: right, hints: hints, ranking: isFull && mode === "tempo", nick: nick }),
+    var novos = window.Selos ? Selos.registrar(id, order.length > 0 && score >= order.length) : [],
+      R = RS.mostrar({ res: res, n: order.length, score: score, secs: secs, right: right, hints: hints, ranking: isFull && mode === "tempo", nick: nick, selos: novos }),
       wrong = R.wrong;
     histAdd(R.ag);
     window.__wrong = wrong.map(function (r) {

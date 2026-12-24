@@ -1,0 +1,21 @@
+/* Selos (app-selos.js): tamanho, silhueta e movimento por nível. Só transform/opacity animados; parado com "reduzir movimento". */
+.selo{position:relative;display:inline-block;width:var(--tam,88px);aspect-ratio:1;flex:none;isolation:isolate}
+.selo svg{position:relative;z-index:2;display:block;width:100%;height:100%}
+.selo.apagado svg{filter:grayscale(1) brightness(.55) contrast(.9);opacity:.35}
+/* nível 3+: faixa de luz atravessa a moldura (~4 s) */
+.selo .brilho{position:absolute;z-index:3;inset:6% 9% 12%;border-radius:50%;overflow:hidden;pointer-events:none}
+.selo .brilho::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .55),transparent);transform:translateX(0) skewX(-18deg);animation:selo-brilho 4s ease-in-out infinite}
+@keyframes selo-brilho{0%,55%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+/* nível 4+: aura que respira (~3 s) */
+.selo .aura{position:absolute;z-index:0;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgb(125 211 252 / .55),rgb(125 211 252 / 0) 68%);animation:selo-aura 3s ease-in-out infinite}
+.selo.nv5 .aura{background:radial-gradient(circle,rgb(196 181 253 / .6),rgb(196 181 253 / 0) 68%)}
+@keyframes selo-aura{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.06);opacity:1}}
+/* nível 5: raios dourados girando (~26 s), estrelinhas e flutuação */
+.selo .raios{position:absolute;z-index:0;inset:-18%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgb(251 191 36 / .45) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:selo-gira 26s linear infinite}
+@keyframes selo-gira{to{transform:rotate(360deg)}}
+.selo.nv5 svg{animation:selo-flutua 3.2s ease-in-out infinite}
+@keyframes selo-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.selo .estrelas i{position:absolute;z-index:4;width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:selo-pisca 2.4s ease-in-out infinite;opacity:0}
+.selo .estrelas i:nth-child(1){top:6%;left:20%}.selo .estrelas i:nth-child(2){top:14%;right:12%;animation-delay:.5s}.selo .estrelas i:nth-child(3){top:48%;left:2%;animation-delay:1s}.selo .estrelas i:nth-child(4){bottom:22%;right:4%;animation-delay:1.5s}.selo .estrelas i:nth-child(5){bottom:8%;left:30%;animation-delay:1.9s}
+@keyframes selo-pisca{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.selo .brilho::before,.selo .aura,.selo .raios,.selo.nv5 svg,.selo .estrelas i{animation:none}.selo .estrelas i{opacity:.8}}
