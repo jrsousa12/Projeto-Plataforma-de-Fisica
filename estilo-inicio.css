@@ -5,3 +5,14 @@
 #landing .tic .ic{width:26px;height:26px}
 .hero h1 .ic{width:.95em;height:.95em;vertical-align:-.1em}
 .tm .ic.bronze{color:#B4703A}.tm .ic.prata{color:#8A93A6}.tm .ic.ouro{color:var(--ouro)}
+/* quadro de anéis */
+#landing #metabar .mt,#landing #metabar .mpb,#landing #metabar .ms,#landing #seqbar{display:none}
+.aneis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--deep);border-radius:22px;padding:16px 8px 14px;margin:2px 0 14px}
+.anel{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;font:inherit;padding:4px;border-radius:16px;min-height:44px;cursor:pointer}
+.anel svg{width:78px;height:78px}
+.anel .ab{fill:none;stroke:rgb(255 255 255 / .12);stroke-width:10}
+.anel .af{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+.anel b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:1.05rem;margin-top:4px}
+.anel small{color:rgb(255 255 255 / .72);font-size:.72rem;text-align:center;line-height:1.2}
+.anel:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.anel .af{transition:none}}

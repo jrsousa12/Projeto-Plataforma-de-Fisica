@@ -16,9 +16,11 @@ window.Meta = (function () {
     var m = rd() || { goal: 10, day: dk(), n: 0, met: [] };
     if (!(m.goal > 0)) m.goal = 10;
     if (!Array.isArray(m.met)) m.met = [];
+    if (!(m.ok >= 0)) m.ok = 0; /* acertos de hoje (anel dourado da tela inicial) */
     if (m.day !== dk()) {
       m.day = dk();
       m.n = 0;
+      m.ok = 0;
     }
     return m;
   }
@@ -30,9 +32,10 @@ window.Meta = (function () {
   function marca(m) {
     if (m.n >= m.goal && m.met.indexOf(m.day) < 0) m.met = m.met.concat(m.day).slice(-60);
   }
-  function inc() {
+  function inc(ok) {
     var m = get();
     m.n++;
+    if (ok) m.ok++;
     marca(m);
     put(m);
     ui();
@@ -56,6 +59,7 @@ window.Meta = (function () {
     return c;
   }
   function ui() {
+    if (window.Aneis) window.Aneis.desenhar();
     var m = get(),
       el = document.getElementById("metabar"),
       ch = document.getElementById("mtc"),
@@ -86,6 +90,10 @@ window.Meta = (function () {
     inc: inc,
     goal: goal,
     ui: ui,
+    hoje: function () {
+      var m = get();
+      return { n: m.n, goal: m.goal, ok: m.ok, met: m.met };
+    },
     semana: function () {
       return sem(get());
     },

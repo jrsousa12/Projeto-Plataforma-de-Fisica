@@ -267,7 +267,7 @@ window.__boot = function (id) {
       ok = nok !== undefined ? nok : oi === d.a,
       bs = $("opts").children;
     if (window.Perfil && !d.g) window.Perfil.registrar(d.id, ok);
-    var mf = window.Meta ? window.Meta.inc() : false;
+    var mf = window.Meta ? window.Meta.inc(ok) : false;
     for (var n = 0; n < bs.length; n++) {
       bs[n].disabled = true;
       if (perm[n] === d.a) bs[n].classList.add("right");
