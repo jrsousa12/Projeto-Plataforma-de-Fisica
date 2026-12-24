@@ -1,13 +1,55 @@
-# Visual premium: decisões do planejamento (rascunho)
+# Visual premium do Quiz de Física: documento de design
 
-Rascunho vivo, atualizado a cada bloco do planejamento com o dono. Vira o documento de design quando o planejamento terminar.
+Planejado com o dono em 24/12/2026, em 10 blocos. Tudo marcado "decisão do Claude" pode ser trocado pelo dono; o resto foi decidido por ele.
 Página do visual novo (privada do dono): https://claude.ai/artifact/MVNYzAojSPst63TAjJVcsx (substitui a primeira prévia em quadro, que o dono achou ruim).
 
 ## Por quê
-O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero.
+O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero. O app vai para um público maior que os alunos do dono (gente que nunca o viu), principalmente no celular e às vezes no projetor da sala.
 
-## Roteiro dos blocos
-1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (fechado) · 9. Textos de estudo (fechado) · 10. Ordem de execução e testes (em andamento)
+## Metas
+- Visual premium em todas as telas que o aluno vê, em celular, tablet, computador e projetor.
+- Organização: navegação por barra com 4 abas; cada coisa num lugar previsível.
+- Motivação: anéis do dia, comemoração no resultado e selos por assunto.
+- Conteúdo: textos das telas no tom combinado e "Textos para ler" nos 7 assuntos.
+
+## Não metas
+- Editor de questões (`editor.html`): fica como está (decisão do dono).
+- Não mexer no banco de questões nem na lógica de pontuação/níveis, além do necessário para "Continuar de onde parou", selos e anéis.
+- Exportar para o Kahoot continua em pausa.
+
+## Anti-metas (seria um fracasso mesmo funcionando)
+- Exagero de animação, confete ou som que canse ou distraia (exceto os selos, que podem ser exagerados).
+- App mais lento para abrir, ou que deixe de funcionar sem internet.
+- Perder dados dos alunos (histórico, caderno, meta, nuvem) na troca de visual.
+- Física errada em qualquer texto, imagem ou piada.
+- Visual quebrado em algum tamanho de tela ou no modo escuro.
+
+## Restrições
+- Site estático HTML/CSS/JS puro (PWA com `sw.js`), sem framework nem npm; GitHub Pages.
+- Regras do `CLAUDE.md`: arquivos até 300 linhas (ideal 200); `script.js` não se divide sem pedido do dono; ordem dos `<link>` de CSS decide; CSS novo entra em `index.html`, `editor.html` e `sw.js`; `sw.js` e README são gerados; testes guardados em `build/t_*.py` e mapa em `build/testes_mudou.py`.
+- Tudo funciona offline: fontes, ícones e imagens vão dentro do app.
+- Acessibilidade: contraste 4,5:1, toques de 44 px, "reduzir movimento" respeitado.
+- Chaves de dados guardados (localStorage e nuvem) mantidas ou convertidas, nunca perdidas.
+
+## Abordagens consideradas (para construir)
+- **A. Reformar o CSS e o HTML atuais aos poucos**, por cima das regras existentes. Menos arquivos novos, mas herda as regras antigas e a briga de ordem dos `<link>`; difícil chegar ao acabamento pedido.
+- **B. Nova camada visual com tokens (variáveis de cor, letra, espaço) e componentes**, em arquivos `estilo-*.css` novos e pequenos, substituindo os antigos tela por tela; telas novas em módulos `app-*.js` pequenos; `script.js` só recebe ganchos mínimos. **Escolhida (decisão do Claude; o dono deixou o "como" com o Claude):** dá acabamento consistente, respeita o limite de linhas e permite trocar tudo de uma vez.
+- **C. Reescrever o app com um framework.** Fora das restrições (sem framework nem npm) e arriscado para os dados.
+
+## Execução (bloco 10)
+- **Tudo de uma vez** (decisão do dono): o trabalho fica num ramo separado e só entra no app publicado quando as 7 fases estiverem prontas e testadas.
+- **Versão de teste para o dono** a cada fase: o arquivo único (`build/bundle.py` → `build/saida/quiz-arquivo-unico.html`) publicado como página privada no claude.ai, para abrir no celular. Limites dessa versão: sem modo offline e sem nuvem (o claude.ai bloqueia); o resto funciona.
+- Fases: 1 Base (fontes, tokens de cor, ícones Lucide, fim das paletas) · 2 Navegação (barra, abas Revisar/Desempenho/Perfil, transições) · 3 Início e assunto (anéis, Continuar/Sugestão, tela do assunto) · 4 Pergunta (painel, som e vibração, cronômetro) · 5 Resultado e selos (com desenhos provisórios até chegarem os do Gemini) · 6 Demais telas (tablet/computador, Modo projetor, vazias, boas-vindas) · 7 Textos (telas e estudo, via Gemini).
+- Pedidos ao Gemini andam em paralelo às fases; ficam em `docs/gemini/` com FAÇA e NÃO FAÇA.
+- Cada fase: testes guardados novos ou ampliados, `testes.py --mudou`; no fim, `testes.py` completo e conferência visual em celular, tablet, computador, claro, escuro e projetor.
+
+## Deixado para quem constrói
+- Nomes de arquivos, divisão em módulos e valores exatos de tokens (respeitando as cores e fontes decididas).
+- Biblioteca de confete e sons: feitos à mão, leves e offline (sem biblioteca externa).
+- Como guardar a rodada interrompida e a contagem dos selos, mantendo as chaves de dados atuais.
+
+## Decisões por bloco
+1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (fechado) · 9. Textos de estudo (fechado) · 10. Ordem de execução e testes (fechado; ver Execução)
 
 ## Bloco 1: sensação geral (fechado)
 - Estilo "Mistura": base limpa e espaçosa (Brilliant), cor e carinho em pontos certos (Duolingo), progresso em anéis (Apple Fitness).
@@ -26,14 +68,13 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 ## Bloco 3: pergunta e retorno (fechado)
 - Retorno num painel que sobe de baixo: verde (acertou: parabéns curto + explicação) ou vermelho (errou: mostra a certa + explicação); botão Continuar sempre no mesmo lugar; explicação longa rola dentro do painel.
 - Som: começa ligado (acerto, erro, fim da rodada, meta fechada; sem música). Vibração ligada (curta no erro, dupla no acerto; iPhone não vibra pelo navegador).
-- Prévia: quadro "Tela da pergunta" nas telas de exemplo (antes, acertou, errou no escuro).
 - Aprovada como na prévia. Decisões do Claude: cronometrado com barrinha fina que esvazia na cor do assunto + segundos (vermelha nos últimos 5 s); "Sair do quiz?" vira painel de baixo; figuras/animações em moldura arredondada com fundo claro na cor do assunto.
 
 ## Bloco 4: resultado e desempenho (fechado)
 - Resultado: ilustração do Gemini por faixa (5 faixas, no lugar das medalhas em emoji); anel grande na cor do assunto enchendo até a %; título da faixa; 3 números (acertos, tempo médio, pontos) contando; ponto forte e "para revisar"; botões "Revisar meus N erros" (principal), "Jogar de novo", "Início"; "Ver todas as questões" fechado.
 - Confete leve a partir de 80%.
 - 100%: anel dourado com brilho, confete maior dourado (~2 s), fanfarra própria, ilustração exclusiva "Perfeito!", e selo guardado na área de Conquistas do Perfil.
-- Selos por assunto: 1º perfeito, 10, 25, 50 e 100 rodadas perfeitas (5 níveis: bronze, prata, ouro, cristal, lendário). Gemini desenha 5 molduras (imagem parada, PNG/WebP); o app põe no centro o ícone Lucide e a cor do assunto.
+- Selos por assunto: 1º perfeito, 10, 25, 50 e 100 rodadas perfeitas (5 níveis: bronze, prata, ouro, cristal, lendário). Gemini desenha 5 molduras e 7 ilustrações de centro (uma por assunto), imagens paradas; o app combina as peças.
 - Movimento dos selos (CSS por cima, leve, offline; parado com "reduzir movimento"): 1 e 10 parados; 25 brilho que atravessa; 50 brilho + aura que respira; 100 brilho + aura + raios girando + estrelinhas + leve flutuação. Prévia aprovada (página do visual novo). Selos podem ser exagerados. Detalhes: `2026-12-24-selos-design.md`; pedidos ao Gemini: `docs/gemini/pedidos-selos.md`.
 - Selos: peças separadas (opção A): 5 molduras + 7 centros do Gemini = 12 imagens; os 3 modos contam; rodadas 100% antigas contam, com painel de recompensa retroativa.
 - Aba Desempenho (ordem aprovada): quadro escuro "Esta semana" (um anel por dia + questões, % e sequência); acerto por assunto em barras na cor de cada assunto (tocar abre acerto por área); evolução (semana | rodada); "O que melhorar" + "Treinar estas perguntas"; últimas rodadas e ranking. Conta (código, sincronizar, entrar/sair) vai para o Perfil. Saem os gráficos "Rodadas por quiz" e "Questões por dia".
@@ -63,3 +104,10 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 - Modelo de "Textos para ler" de Ondulatória: Som (aprovado): 6 leituras (~35 min) por assunto, com tempo estimado, subtítulos, exemplos do dia a dia, equações com exemplo resolvido, "Confira se entendeu" (3 perguntas com resposta escondida) e "Para escrever" (pergunta aberta + o que se espera).
 - Para Eletrostática, Fluidos, Termologia, Óptica, Mecânica e Eletrodinâmica. Temas tirados das áreas de cada quiz.
 - Gemini escreve num formato fixo; script coloca no app (reaproveitar `build/importar_leitura.py`). O Claude confere a física em fontes confiáveis (Toda Matéria, InfoEscola, GREF/USP) antes de entrar e mostra ao dono o que corrigiu. Pedido em `docs/gemini/pedidos-textos-estudo.md`.
+
+## Decisões do Claude na revisão final (o dono pode trocar)
+- "Sugestão do dia", nesta ordem: erros pendentes no assunto com mais erros → assunto ainda não começado → "falta pouco para a meta de hoje".
+- Contagem retroativa dos selos: conta as rodadas 100% que o histórico guardado tiver; se o histórico antigo for limitado, conta o que existir.
+- Sons gerados pelo próprio navegador (sem arquivos de áudio), curtos e suaves.
+- Vermelho de "errou" diferente do vermelho de Mecânica, sempre com ícone de ✕, para não depender só da cor.
+- Modo projetor vale nos três modos; no cronometrado o tempo continua, e "Mostrar resposta" aparece quando o tempo acaba ou ao tocar.
