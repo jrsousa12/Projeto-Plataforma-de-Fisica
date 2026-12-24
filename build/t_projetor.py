@@ -39,7 +39,7 @@ with sync_playwright() as p:
     a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth(a).click(); pg.clock.run_for(500)
     assert pg.evaluate(sinais) == s0, ('pontos, bolinhas ou sequência entregaram o acerto', s0, pg.evaluate(sinais))
     pg.click('#mostrar'); pg.clock.run_for(300); pg.click('#next'); pg.clock.run_for(400); pronta(pg)
-    a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth((a + 1) % 4).click(); pg.clock.run_for(100)
+    a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth((a + 1) % pg.locator('#opts .opt').count()).click()  # há questões de V ou F (2 alternativas); pg.clock.run_for(100)
     assert pg.locator('#opts .opt.wrong').count() == 1, ('clique não marcou', pg.evaluate("[...document.querySelectorAll('#opts .opt')].map(b=>b.className+(b.disabled?'*':'')).join('|')"))
     assert 'shake' not in pg.evaluate("getComputedStyle(document.querySelector('#opts .opt.wrong')).animationName"), 'a errada treme'
     pg.clock.run_for(400)

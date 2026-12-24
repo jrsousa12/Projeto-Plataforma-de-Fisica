@@ -36,7 +36,7 @@ with sync_playwright() as p:
         ck(pg.locator('#fpop .flk').evaluate_all("as=>as.every(a=>/todamateria|infoescola|fep\\.if\\.usp\\.br|phet\\.colorado\\.edu\\/pt_BR/.test(a.href))"),q+': quadro só com fontes em PT-BR')
         ck(pg.locator('#fpop .fmais').is_visible(),q+': três pontinhos')
         pg.locator('#fonteq').click();ck(not pg.locator('#fpop').is_visible(),q+': fecha ao tocar de novo')
-        pg.locator('#fonteq').click();pg.locator('#q').click();ck(not pg.locator('#fpop').is_visible(),q+': fecha ao tocar fora')
+        pg.locator('#fonteq').click();pg.locator('#q').dispatch_event('click');ck(not pg.locator('#fpop').is_visible(),q+': fecha ao tocar fora')  # toque direto: o painel de retorno pode cobrir a pergunta
         # 3) ⋯ leva à tela completa, quiz fica guardado com tempo pausado
         pg.locator('#fonteq').click();pg.locator('#fpop .fmais').click();pg.wait_for_timeout(300)
         ck(pg.locator('#fontes').is_visible() and not pg.locator('#quiz').is_visible(),q+': tela Fontes aberta pelo ⋯')
