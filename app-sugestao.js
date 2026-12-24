@@ -33,13 +33,18 @@
         sessionStorage.removeItem("qz-continuar");
         b.click();
       } else if (++n < 40) setTimeout(tenta, 100);
-      else sessionStorage.removeItem("qz-continuar");
+      else {
+        /* a rodada guardada não pôde ser retomada (perguntas mudaram): apaga para o cartão não insistir */
+        sessionStorage.removeItem("qz-continuar");
+        var q = (window.QuizLista ? QuizLista.lista : []).filter(function (x) { return x.id === id; })[0];
+        if (q) try { localStorage.removeItem(q.prefixo + "sess"); } catch (e) {}
+      }
     })();
   }
   function sessao() {
     for (var i = 0; i < L.length; i++) {
       var S = ler(L[i].prefixo + "sess");
-      if (S && S.v === 2 && Array.isArray(S.ids) && Array.isArray(S.r) && S.ids.length && Date.now() - S.at < 432e5)
+      if (S && S.v === 2 && /^(estudo|tempo|simulado)$/.test(S.m) && Array.isArray(S.ids) && Array.isArray(S.r) && S.ids.length && Date.now() - S.at < 432e5)
         return { q: L[i], n: Math.min(S.r.length + 1, S.ids.length), de: S.ids.length };
     }
     return null;

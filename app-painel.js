@@ -8,12 +8,15 @@
   function fechar() {
     p.classList.remove("on", "ok", "no");
     document.body.classList.remove("painel-on");
+    if (quiz) quiz.style.paddingBottom = "";
   }
   function abrir(ok) {
     p.classList.remove("ok", "no");
     p.classList.add("on", ok ? "ok" : "no");
     p.scrollTop = 0;
     document.body.classList.add("painel-on");
+    /* folga do tamanho do painel: dá para rolar e ver todas as alternativas acima dele */
+    if (quiz) quiz.style.paddingBottom = p.offsetHeight + 16 + "px";
     var n = document.getElementById("next");
     if (n)
       setTimeout(function () {

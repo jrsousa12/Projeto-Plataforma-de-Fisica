@@ -29,6 +29,9 @@ with sync_playwright() as p:
     assert pg.evaluate("document.activeElement.id") == 'next', 'foco no Continuar'
     assert pg.evaluate("(()=>{const e=document.getElementById('painel');return e.scrollHeight>e.clientHeight||getComputedStyle(e).overflowY!=='visible'})()"), 'painel deveria rolar por dentro'
     assert pg.evaluate("document.body.classList.contains('painel-on')")
+    pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)"); pg.wait_for_timeout(100)
+    cob = pg.evaluate("[document.querySelector('#opts .opt:last-child').getBoundingClientRect().bottom,document.getElementById('painel').getBoundingClientRect().top]")
+    assert cob[0] <= cob[1] + 1, ('painel cobre as alternativas', cob)
     pg.click('#next'); pg.wait_for_timeout(450)
     assert not pg.locator('#painel.on').count() and not pg.evaluate("document.body.classList.contains('painel-on')"), 'painel fechou'
     # acerto: verde; última pergunta → resultado sem painel
@@ -36,6 +39,12 @@ with sync_playwright() as p:
     pg.locator('#opts .opt').nth(a).click(); pg.wait_for_timeout(300)
     assert pg.locator('#painel.on.ok').count() == 1 and 'Correto' in pg.inner_text('#painel'), 'painel verde'
     assert pg.inner_text('#next') == 'Ver resultado'
+    def lum(c):
+        v = [int(x) / 255 for x in c[c.index('(') + 1:c.index(')')].split(',')[:3]]
+        v = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    fg, bg = pg.evaluate("(()=>{const s=getComputedStyle(document.getElementById('next'));return [s.color,s.backgroundColor]})()")
+    L = sorted([lum(fg), lum(bg)]); assert (L[1] + .05) / (L[0] + .05) >= 4.5, ('contraste do Continuar verde', fg, bg)
     pg.click('#next'); pg.wait_for_timeout(600)
     assert pg.locator('#end').is_visible() and not pg.locator('#painel.on').count(), 'painel preso no resultado'
     # simulado: o painel nunca abre

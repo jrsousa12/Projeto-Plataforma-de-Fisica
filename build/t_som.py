@@ -40,4 +40,9 @@ with sync_playwright() as p:
     assert pg.get_attribute('#snd', 'aria-pressed') == 'false'
     pg.click('#go'); pg.wait_for_timeout(300)
     v, t = responder(True); assert t == 0, ('som desligado tocou', t)
+    # simulado: som e vibração não entregam a resposta
+    pg.goto(B + 'index.html'); pg.evaluate("localStorage.removeItem('eletriz:snd');localStorage.removeItem('eletriz:vib');localStorage.removeItem('termo:sess')")
+    pg.goto(B + 'index.html?q=termo#debug'); pg.wait_for_timeout(500); pg.click('#mopen'); pg.wait_for_timeout(300)
+    pg.evaluate("window.__vib=[];window.__tons=0"); pg.locator('#opts .opt').nth(0).click(); pg.wait_for_timeout(150)
+    assert pg.evaluate("[window.__vib,window.__tons]") == [[], 0], 'simulado entregou a resposta pelo som'
     print('erros', errs); assert not errs; b.close()

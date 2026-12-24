@@ -12,6 +12,10 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     card = lambda: pg.inner_text('#sugestao')
+    pg.goto(B + 'index.html'); pg.evaluate("localStorage.setItem('mec:sess',JSON.stringify({v:2,m:'xyz',ids:['m001'],r:[],at:Date.now()}))")
+    pg.goto('about:blank'); pg.goto(B + 'index.html'); pg.wait_for_timeout(400)
+    assert 'Continuar' not in card(), 'rodada guardada inválida virou Continuar'
+    pg.evaluate("localStorage.removeItem('mec:sess')")
     # aluno novo: sugere começar por um assunto
     pg.goto(B + 'index.html'); pg.wait_for_timeout(400)
     assert 'Comece' in card() and 'Eletrostática' in card(), card()
