@@ -48,6 +48,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `estilo-lab.css` | Visual do laboratório de ondas |
 | `estilo-fontes.css`, `fontes/OFL-atkinson.txt`, `fontes/OFL-jakarta.txt`, `fontes/atkinson-400.woff2`, `fontes/atkinson-700.woff2`, `fontes/jakarta-600.woff2`, `fontes/jakarta-800.woff2` | Fontes embutidas (Plus Jakarta Sans e Atkinson Hyperlegible, licença OFL) |
 | `estilo-tokens.css` | Cores e fontes da identidade (visual premium) |
+| `icones.js` | Ícones desenhados (Lucide, licença ISC), gerados por build/gerar_icones.py |
 | `quiz-edin.js`, `quiz-eletro.js`, `quiz-fluidos.js`, `quiz-mec.js`, `quiz-onda.js`, `quiz-optica.js`, `quiz-termo.js` | Configuração de cada quiz: nome, áreas, cartões, resumo, mensagens e questões numéricas |
 | `figuras-fluidos.js`, `figuras-termo.js`, `figuras.js` | Figuras (SVG) usadas nas perguntas e retratos ilustrados dos cientistas (desenhos próprios) |
 | `figuras-anim.js` | Kit de animação (cenas, legendas, linha do tempo) |

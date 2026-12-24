@@ -1,0 +1,6 @@
+{
+  "menu": "menu", "casa": "house", "ok": "circle-check", "dica": "lightbulb", "cartoes": "layers",
+  "grafico": "chart-column", "caderno": "notebook-pen", "livro": "book-open", "mudo": "volume-x", "som": "volume-2",
+  "fogo": "flame", "lab": "flask-conical", "imprimir": "printer", "certo": "check", "errado": "x",
+  "brilho": "sparkles", "alvo": "target", "voltar": "arrow-left", "fechar": "x", "microscopio": "microscope"
+}
