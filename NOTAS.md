@@ -43,7 +43,7 @@ Todo arquivo novo do app entra em: `index.html` (`<script>`, na ordem certa), `s
 - CSS (quando dividir): manter a ordem dos `<link>` no `index.html` (cascata) e comparar telas antes/depois.
 
 ## Pendências
-- **Visual premium** (24/12/2026): Fase 1 (base: fontes, cores, ícones, fim das paletas) feita. Próximo: plano e execução da Fase 2 (navegação: barra com 4 abas). Emojis dos cartões de assunto e do título ficam para a Fase 3. Versão de teste do dono: página privada "Quiz de Física: versão de teste".
+- **Visual premium** (24/12/2026): Fase 1 (base: fontes, cores, ícones, fim das paletas) feita. Próximo: plano e execução da Fase 2 (navegação: barra com 4 abas). Emojis dos cartões de assunto e do título ficam para a Fase 3. Versão de teste do dono: página privada "Quiz de Física: versão de teste" (artefato 9a6d0e7f-9f42-48ab-84cb-b9811108f400; atualizar a cada fase).
 
 - **Sequência oficial das próximas tarefas (14/11/2026):** ver `CLAUDE.md`, seção 0, "Próximas tarefas".
 
