@@ -14,6 +14,7 @@ assert 'rel="stylesheet"' not in uni, 'o arquivo único ainda aponta para .css e
 import compactar   # no arquivo único o visual entra compactado
 for f in CSS:
     trecho=compactar.css(open(RAIZ+f,encoding='utf-8').read()).strip()[-80:]
+    if 'fontes/' in trecho: trecho=trecho.split('url(')[0]   # no arquivo único as fontes viram base64
     assert trecho in uni, f+' não entrou no arquivo único'
 with sync_playwright() as p:
     b=abrir(p); errs=[]
@@ -34,5 +35,16 @@ with sync_playwright() as p:
             assert v[1]=='#e0a800', 'cores das figuras (estilo-extras.css) não chegaram'
             cor=pg.evaluate("getComputedStyle(document.querySelector('#landing [data-q=mec]')).getPropertyValue('--c').trim()")
             print('cor do cartão da mecânica:',cor); assert cor=='#dc2626', 'cores por área (estilo-telas.css) não chegaram'
+        pg.close()
+    # fontes embutidas: carregam pelo servidor e no arquivo único (sem internet)
+    for f in ('fontes/jakarta-600.woff2','fontes/jakarta-800.woff2','fontes/atkinson-400.woff2','fontes/atkinson-700.woff2'):
+        assert '"%s"'%f in sw, f+' falta no sw.js'
+    assert 'url(fontes/' not in uni, 'arquivo único ainda aponta para fontes/ externas'
+    for url in ('http://localhost:8123/index.html','file://'+RAIZ+'build/saida/quiz-arquivo-unico.html'):
+        pg=b.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto(url); pg.wait_for_timeout(400)
+        pg.evaluate("document.fonts.load('800 20px \"Plus Jakarta Sans\"')"); pg.evaluate("document.fonts.load('400 16px \"Atkinson Hyperlegible\"')")
+        pg.wait_for_function("document.fonts.status==='loaded'")
+        ok=pg.evaluate("[document.fonts.check('800 20px \"Plus Jakarta Sans\"'),document.fonts.check('400 16px \"Atkinson Hyperlegible\"'),[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)]")
+        print('fontes',url.split('/')[-1],ok[2]); assert ok[0] and ok[1] and any('Jakarta' in x for x in ok[2]) and any('Atkinson' in x for x in ok[2]), 'fontes não carregaram em '+url
         pg.close()
     print('erros',errs); assert not errs; b.close()

@@ -6,7 +6,11 @@ for pat in (r'<!-- Segurança:.*?-->\n?',r'<meta http-equiv="Content-Security-Po
     h=re.sub(pat,'',h,flags=re.S)
 # o visual é dividido em vários arquivos .css: entram juntos, na ordem em que o index.html os carrega
 import compactar
-css=compactar.css(''.join(open(d+m,encoding='utf-8').read() for m in re.findall(r'<link rel="stylesheet" href="([^"]+)">',h)))
+css=''.join(open(d+m,encoding='utf-8').read() for m in re.findall(r'<link rel="stylesheet" href="([^"]+)">',h))
+# fontes embutidas: no arquivo único viram base64 (funciona sem internet e sem a pasta fontes/)
+import base64
+css=re.sub(r'url\((fontes/[^)]+\.woff2)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(d+m.group(1),'rb').read()).decode()+')',css)
+css=compactar.css(css)
 h=re.sub(r'(<link rel="stylesheet" href="[^"]+">\n?)+','<style>\n'+css.replace('\\','\\\\')+'</style>\n',h,count=1)
 # no arquivo único todos os quizzes vêm embutidos, antes do banco-extra
 from lista_quizzes import quizzes

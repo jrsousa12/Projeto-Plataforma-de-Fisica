@@ -45,6 +45,9 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["leitura-*.js"], "Textos para ler de cada quiz (gerados por `build/importar_leitura.py`)"),
  (["lab-*.js"], "Laboratório de ondas do quiz Ondas (painel em `lab-ondas.js`, som em `lab-audio.js`, uma aba por arquivo)"),
  (["estilo-lab.css"], "Visual do laboratório de ondas"),
+ (["estilo-fontes.css", "fontes/*.woff2", "fontes/*.txt"], "Fontes embutidas (Plus Jakarta Sans e Atkinson Hyperlegible, licença OFL)"),
+ (["estilo-tokens.css"], "Cores e fontes da identidade (visual premium)"),
+ (["icones.js"], "Ícones desenhados (Lucide, licença ISC), gerados por build/gerar_icones.py"),
  (["quiz-*.js"], "Configuração de cada quiz: nome, áreas, cartões, resumo, mensagens e questões numéricas"),
  (["figuras.js", "figuras-fluidos.js", "figuras-termo.js"], "Figuras (SVG) usadas nas perguntas e retratos ilustrados dos cientistas (desenhos próprios)"),
  (["figuras-anim.js"], "Kit de animação (cenas, legendas, linha do tempo)"),
@@ -72,7 +75,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
 def arquivos():
     r = []
     for raiz, ds, fs in os.walk(APP):
-        ds[:] = [d for d in ds if d not in (".git", "__pycache__") and not (raiz == APP and d == "build")]  # build/ são ferramentas, não o app
+        ds[:] = [d for d in ds if d not in (".git", "__pycache__") and not (raiz == APP and d in ("build", "docs", ".superpowers"))]  # ferramentas e documentos, não o app
         for f in fs:
             rel = os.path.relpath(os.path.join(raiz, f), APP).replace(os.sep, "/")
             if rel not in ("README.md", ".gitignore", "CLAUDE.md", "GEMINI.md", "NOTAS.md") and not f.startswith("_") and not f.endswith(".pyc"): r.append(rel)

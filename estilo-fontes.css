@@ -1,0 +1,6 @@
+/* Fontes embutidas (licença OFL, ver fontes/OFL-*.txt): Plus Jakarta Sans nos títulos, Atkinson Hyperlegible nos textos.
+   Arquivos baixados por build/baixar_fontes.sh; no arquivo único entram em base64 (build/bundle.py). */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fontes/jakarta-600.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fontes/jakarta-800.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(fontes/atkinson-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(fontes/atkinson-700.woff2) format("woff2")}

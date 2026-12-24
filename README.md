@@ -46,6 +46,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `leitura-onda.js` | Textos para ler de cada quiz (gerados por `build/importar_leitura.py`) |
 | `lab-audio.js`, `lab-diario.js`, `lab-fenomeno.js`, `lab-meios.js`, `lab-meusom.js`, `lab-ondas.js`, `lab-osciloscopio.js`, `lab-ressonancia.js` | Laboratório de ondas do quiz Ondas (painel em `lab-ondas.js`, som em `lab-audio.js`, uma aba por arquivo) |
 | `estilo-lab.css` | Visual do laboratório de ondas |
+| `estilo-fontes.css`, `fontes/OFL-atkinson.txt`, `fontes/OFL-jakarta.txt`, `fontes/atkinson-400.woff2`, `fontes/atkinson-700.woff2`, `fontes/jakarta-600.woff2`, `fontes/jakarta-800.woff2` | Fontes embutidas (Plus Jakarta Sans e Atkinson Hyperlegible, licença OFL) |
 | `quiz-edin.js`, `quiz-eletro.js`, `quiz-fluidos.js`, `quiz-mec.js`, `quiz-onda.js`, `quiz-optica.js`, `quiz-termo.js` | Configuração de cada quiz: nome, áreas, cartões, resumo, mensagens e questões numéricas |
 | `figuras-fluidos.js`, `figuras-termo.js`, `figuras.js` | Figuras (SVG) usadas nas perguntas e retratos ilustrados dos cientistas (desenhos próprios) |
 | `figuras-anim.js` | Kit de animação (cenas, legendas, linha do tempo) |
