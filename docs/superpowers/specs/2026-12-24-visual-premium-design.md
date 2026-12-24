@@ -7,7 +7,7 @@ Página do visual novo (privada do dono): https://claude.ai/artifact/MVNYzAojSPs
 O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero.
 
 ## Roteiro dos blocos
-1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (fechado) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
+1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (fechado) · 9. Textos de estudo (fechado) · 10. Ordem de execução e testes (em andamento)
 
 ## Bloco 1: sensação geral (fechado)
 - Estilo "Mistura": base limpa e espaçosa (Brilliant), cor e carinho em pontos certos (Duolingo), progresso em anéis (Apple Fitness).
@@ -58,3 +58,8 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 - Caminho: script reúne todos os textos da interface (onde aparece, texto atual, tamanho máximo) → gera `docs/gemini/pedidos-textos-telas.md` (FAÇA/NÃO FAÇA + lista para preencher) → o dono cola no Gemini → outro script aplica a lista devolvida no app.
 - Tom (aprovado): próximo e direto, um pouco de humor, sem gírias; público amplo (alunos que não conhecem o dono). "Você", PT-BR, neutro quanto a gênero; humor leve, de preferência com física, nunca às custas do aluno; sem piada interna, regionalismo ou ironia; física certa até na piada; frases curtas; sem emojis.
 - Exemplos aprovados: "Isso! Resposta certa." · "Em sequência! Nem a inércia te para." · "Quase! A certa é a B. Veja por quê:" · "Perfeito! Rendimento de 100%, coisa que nenhuma máquina térmica consegue." · "Toda grande descoberta começou com muitas tentativas. Vamos revisar?" · "Nenhum erro guardado. Por enquanto, tudo em equilíbrio." · "Sem internet, mas tudo continua funcionando." · Boas-vindas: "Que bom ter você aqui. Vamos colocar a física em movimento?" ("Bora" trocado por "Vamos" para cumprir o "sem gírias").
+
+## Bloco 9: textos de estudo (fechado)
+- Modelo de "Textos para ler" de Ondulatória: Som (aprovado): 6 leituras (~35 min) por assunto, com tempo estimado, subtítulos, exemplos do dia a dia, equações com exemplo resolvido, "Confira se entendeu" (3 perguntas com resposta escondida) e "Para escrever" (pergunta aberta + o que se espera).
+- Para Eletrostática, Fluidos, Termologia, Óptica, Mecânica e Eletrodinâmica. Temas tirados das áreas de cada quiz.
+- Gemini escreve num formato fixo; script coloca no app (reaproveitar `build/importar_leitura.py`). O Claude confere a física em fontes confiáveis (Toda Matéria, InfoEscola, GREF/USP) antes de entrar e mostra ao dono o que corrigiu. Pedido em `docs/gemini/pedidos-textos-estudo.md`.
