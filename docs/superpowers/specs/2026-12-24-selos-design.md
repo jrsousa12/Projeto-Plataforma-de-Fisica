@@ -1,3 +1,5 @@
+> **Atualização (24/12/2026):** os selos são definitivos em SVG (`build/selos/`): molduras da coleção de referência + 7 centros desenhados pelo Claude. Os pedidos ao Gemini ficam só como referência de ajustes.
+
 # Selos de conquista: a ideia completa
 
 Parte do planejamento do visual premium (`2026-12-24-visual-premium-design.md`, bloco 4). Decidido com o dono em 24/12/2026. Itens marcados **(decisão do Claude)** podem ser trocados pelo dono.

@@ -1,3 +1,5 @@
+> **Não é mais preciso** (24/12/2026): os selos ficaram definitivos em SVG. Guardado só como referência.
+
 # Pedidos ao Gemini: selos de conquista
 
 Textos prontos para copiar e colar no Gemini. São 12 imagens: **5 molduras** (uma por nível) e **7 centros** (um por assunto). O app junta as peças e monta os 35 selos. A ideia completa está em `docs/superpowers/specs/2026-12-24-selos-design.md`.
