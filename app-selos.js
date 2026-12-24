@@ -95,5 +95,22 @@
       '<svg viewBox="0 0 400 400" focusable="false">' + c + S.moldura[nivel - 1] + "</svg>" + (apagado ? "" : bri + est) + "</span>"
     );
   }
-  window.Selos = { NIVEIS: NIVEIS, estado: estado, registrar: registrar, svg: svg, gravar: gravar };
+  /* nuvem: junta os selos daqui e de lá; fica o maior número de perfeitas por assunto e a data mais antiga de cada nível */
+  function juntar(A, B) {
+    var r = {};
+    [A || {}, B || {}].forEach(function (S) {
+      Object.keys(S).forEach(function (q) {
+        var x = S[q];
+        if (!/^[a-z]{1,12}$/.test(q) || !x || typeof x !== "object") return;
+        var e = r[q] || (r[q] = { n: 0, d: {} });
+        e.n = Math.max(e.n, Math.min(99999, Math.max(0, Math.round(+x.n) || 0)));
+        Object.keys(x.d || {}).forEach(function (k) {
+          var v = x.d[k];
+          if (/^[1-5]$/.test(k) && /^\d{4}-\d\d-\d\d$/.test(v) && (!e.d[k] || v < e.d[k])) e.d[k] = v;
+        });
+      });
+    });
+    return r;
+  }
+  window.Selos = { NIVEIS: NIVEIS, estado: estado, registrar: registrar, svg: svg, gravar: gravar, juntar: juntar };
 })();

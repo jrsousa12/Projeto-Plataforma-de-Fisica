@@ -94,11 +94,12 @@
     QS.forEach(function (p) {
       q[p] = { book: ler(p + "book", {}), hist: ler(p + "hist", []) };
     });
-    return { perfil: ler("eletriz:perfil", {}), q: q };
+    var sl = window.Selos ? Selos.estado() : ler("eletriz:selos", {});
+    return { perfil: ler("eletriz:perfil", {}), q: q, selos: sl };
   }
   function juntar(a, b) {
     /* a = local, b = nuvem; devolve a união */
-    var r = { perfil: {}, q: {} };
+    var r = { perfil: {}, q: {}, selos: window.Selos ? Selos.juntar(a.selos, b.selos) : a.selos || {} };
     [a.perfil || {}, b.perfil || {}].forEach(function (P) {
       Object.keys(P).forEach(function (id) {
         var x = P[id];
@@ -164,6 +165,11 @@
   }
   function aplicarLocal(d) {
     setRaw.call(localStorage, "eletriz:perfil", JSON.stringify(d.perfil));
+    if (d.selos) {
+      var loc = ler("eletriz:selos", {}) || {};
+      d.selos._retro = loc._retro !== false;
+      setRaw.call(localStorage, "eletriz:selos", JSON.stringify(d.selos));
+    }
     QS.forEach(function (p) {
       setRaw.call(localStorage, p + "book", JSON.stringify(d.q[p].book));
       setRaw.call(localStorage, p + "hist", JSON.stringify(d.q[p].hist));
@@ -309,6 +315,7 @@
     },
     sincronizar: sincronizar,
     /* só para testes */ _juntar: juntar,
+    _coletar: coletar,
     _norm: norm,
   });
   /* ao abrir: se já houver sessão, sincroniza em segundo plano */

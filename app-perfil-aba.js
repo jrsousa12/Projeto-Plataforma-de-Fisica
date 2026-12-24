@@ -21,9 +21,10 @@
     var n = lerNick(),
       w = window.Meta && Meta.semana ? Meta.semana() : 0;
     $("pnome").textContent = n || "Seu perfil";
-    $("presumo").textContent = w
-      ? "Meta cumprida em " + w + (w === 1 ? " dia" : " dias") + " dos últimos 7."
-      : "Responda algumas questões e sua sequência aparece aqui.";
+    var sl = window.Conquistas ? Conquistas.total() : 0;
+    $("presumo").textContent =
+      (sl ? sl + (sl === 1 ? " selo · " : " selos · ") : "") +
+      (w ? "Meta cumprida em " + w + (w === 1 ? " dia" : " dias") + " dos últimos 7." : "Responda algumas questões e sua sequência aparece aqui.");
   }
   /* conta na nuvem: entrar com o código do professor, sincronizar, sair */
   function conta() {

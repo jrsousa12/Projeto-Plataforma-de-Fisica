@@ -58,6 +58,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
     (["estilo-pergunta.css"], "Visual da tela da pergunta: painel de retorno, barra de tempo, Sair do quiz, figuras"),
     (["selos.js"], "Peças dos selos (gerado por build/gerar_selos.py; não editar)"),
     (["app-selos.js"], "Selos por assunto: contagem das rodadas perfeitas, níveis e desenho"),
+    (["app-conquistas.js"], "Conquistas no Perfil: coleção de selos, selo grande e painel retroativo"),
     (["estilo-selos.css"], "Selos: tamanho, silhueta e movimento por nível"),
     (["estilo-resultado.css"], "Visual da tela de resultado: anel, faixa, números, selo novo e comemorações"),
     (["estilo-inicio.css"], "Visual da tela inicial (anéis, sugestão, cartões de assunto) e da tela do assunto"),
