@@ -45,3 +45,23 @@
 #home .ajuste summary::-webkit-details-marker{display:none}
 #home .ajuste summary .cnt{margin:0 0 0 auto;font-weight:500;color:var(--muted);font-size:.8rem;text-transform:none;letter-spacing:0;white-space:nowrap}
 #home .ajuste[open]{padding-bottom:12px}
+/* Acolhida (app-acolhida.js): abertura, boas-vindas e aviso sem internet */
+.abertura{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--deep);color:#fff;pointer-events:none;transition:opacity .45s ease}
+.abertura .ic{width:72px;height:72px;color:var(--ouro);animation:ab-gira 1.2s ease-out}
+.abertura b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.8rem;letter-spacing:-.02em}
+.abertura.sai{opacity:0}
+@keyframes ab-gira{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.bemvindo{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px;padding:18px;border-radius:20px;background:var(--deep);color:#fff}
+.bemvindo[hidden]{display:none}
+.bemvindo>b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.2rem;line-height:1.35}
+.bemvindo label,.bemvindo .nl{font-size:.9rem;color:rgb(255 255 255 / .82)}
+.bemvindo input{min-height:48px;border-radius:12px;border:1px solid rgb(255 255 255 / .3);background:rgb(255 255 255 / .1);color:#fff;padding:0 14px;font:inherit}
+.bemvindo input::placeholder{color:rgb(255 255 255 / .6)}
+.bvmeta{display:flex;gap:8px}
+.bvmeta button{flex:1;min-height:48px;border-radius:12px;border:1px solid rgb(255 255 255 / .3);background:none;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.bvmeta button[aria-pressed="true"]{background:var(--ouro);color:var(--deep);border-color:var(--ouro)}
+.bemvindo #bvok{min-height:52px;margin-top:4px}
+.offline{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--deep);color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px rgb(10 8 40 / .25)}
+.offline[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.abertura,.abertura .ic{animation:none;transition:none}}
+@media (min-width:1024px){#landing>.bemvindo{grid-column:1/-1}}

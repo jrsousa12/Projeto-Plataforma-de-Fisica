@@ -11,6 +11,7 @@
     if (quiz) quiz.style.paddingBottom = "";
   }
   function abrir(ok) {
+    if (window.Projetor && Projetor.segurar(ok)) return; /* modo projetor: espera "Mostrar resposta" */
     p.classList.remove("ok", "no");
     p.classList.add("on", ok ? "ok" : "no");
     p.scrollTop = 0;
@@ -28,6 +29,7 @@
       }, 50);
   }
   function nova() {
+    if (window.Projetor) Projetor.nova();
     var aberto = p.classList.contains("on");
     fechar();
     if (!quiz || !aberto) return;

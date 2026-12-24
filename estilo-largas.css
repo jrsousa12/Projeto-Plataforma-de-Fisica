@@ -1,0 +1,48 @@
+/* Telas largas (visual premium, fase 6). Tablet (600–1023 px): barra embaixo, assuntos em 3 colunas, mais respiro.
+   Computador (≥1024 px): barra em coluna à esquerda; Início em duas colunas (anéis e sugestão | assuntos);
+   pergunta em coluna central (~70 letras); painel de retorno vira cartão abaixo das alternativas. */
+@media (min-width:600px){
+ main{padding-left:24px;padding-right:24px}
+ #landing .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ #landing .tcard{min-height:150px;padding:16px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px}
+ #landing .tcard .tic{position:static;transform:none;flex:0 0 auto}
+ #landing .tcard::after,#landing .tcard .chev{display:none}
+}
+@media (min-width:1024px){
+ body:has(.bnav){padding-left:104px}
+ body.pre,body:has(#quiz:not(.hidden)),body:has(#exitq:not(.hidden)){padding-left:0}
+ .bnav{top:0;bottom:0;right:auto;width:104px;flex-direction:column;justify-content:center;border-top:0;border-right:1px solid var(--line);box-shadow:none;padding:12px 8px}
+ .bnav .in{flex-direction:column;gap:6px;max-width:none}
+ .bnav button{flex:0 0 auto;min-height:64px}
+ main,.hero .in{max-width:1080px}
+ #landing{display:grid;grid-template-columns:300px 1fr;column-gap:28px;align-items:start}
+ #landing>*{grid-column:2}
+ #landing>.cnt{grid-column:1/-1}
+ #landing>.aneis,#landing>.sugestao,#landing>.seqbar,#landing>.metabar,#landing>.offl{grid-column:1}
+ #landing>.bemvindo{grid-column:1/-1;grid-row:2}
+ #landing>.aneis{grid-row:3}#landing>.sugestao{grid-row:4}
+ #landing>.modes{grid-row:3/span 6;margin-top:0}
+ .bnav{z-index:75}.topbar{padding-left:120px}
+ #landing .aneis{grid-template-columns:repeat(3,1fr)}
+ body:has(#quiz:not(.hidden)) main{max-width:820px}
+ #quiz #q{max-width:70ch}
+ #quiz .painel{position:static;transform:none;max-width:none;max-height:none;margin:16px 0 0;border-radius:18px;border:1px solid var(--line);display:none;box-shadow:none}
+ #quiz .painel.on{display:block}
+ #quiz .painel #next{position:static;margin-bottom:0}
+ #quiz[style]{padding-bottom:20px!important}
+}
+/* ---- Modo projetor (app-projetor.js): letra grande, contraste reforçado, sem o que é pessoal ---- */
+html[data-proj]{--muted:#3F3D56;--line:#9C99B8;font-size:118%}
+html[data-proj] .q{font-size:1.6rem;line-height:1.45;font-weight:700}
+html[data-proj] .opt{font-size:1.2rem;border-width:2px}
+html[data-proj] #aneis,html[data-proj] #pnome,html[data-proj] #pconq,html[data-proj] #pconqt,html[data-proj] #presumo,html[data-proj] .seqbar,
+html[data-proj] #rselo,html[data-proj] #selret,html[data-proj] #th{display:none!important}
+html[data-proj] #quiz:not(.mostrou) .opt.right:not(.win){background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-proj] #quiz:not(.mostrou) .opt.wrong,html[data-proj] #quiz:not(.mostrou) .opt.win{background:color-mix(in srgb,var(--pri) 12%,var(--card));color:var(--ink);border-color:var(--pri);outline:3px solid var(--pri)}
+html[data-proj] #quiz:not(.mostrou) .opt.right,html[data-proj] #quiz:not(.mostrou) .opt.wrong{box-shadow:none}
+html[data-proj] #quiz:not(.mostrou) .opt .l{font-size:1rem;background:var(--deep);border-color:var(--deep);color:#fff}
+html[data-proj] #quiz:not(.mostrou) .opt .l::after{content:none}
+html[data-proj] #quiz:not(.mostrou) #dots{visibility:hidden}
+.mostrar{background:var(--deep)!important;box-shadow:none!important;border-color:var(--deep)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:14px;font-size:1.1rem}
+.mostrar[hidden]{display:none}
+#proj[aria-pressed="true"],#projb[aria-pressed="true"]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,var(--card))}

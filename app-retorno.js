@@ -1,4 +1,4 @@
-/* Retorno depois de responder: "Correto!"/"Não foi dessa vez", explicação (passo a passo nas contas), animação, "Você marcou" e meta do dia. */
+/* Retorno depois de responder: título de acerto ou erro, explicação (passo a passo nas contas), animação, "Você marcou" e meta do dia. */
 window.AppRetorno = function (c) {
   "use strict";
   var $ = c.$,

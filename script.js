@@ -275,7 +275,7 @@ window.__boot = function (id) {
     }
     if (!ok && k >= 0) bs[k].classList.add("wrong");
     if (ok && bs[k]) bs[k].classList.add("win");
-    if (window.FX && mode !== "simulado") FX.hit(ok); /* no simulado o som não entrega a resposta */
+    if (window.FX && mode !== "simulado" && !(window.Projetor && Projetor.on())) FX.hit(ok); /* no simulado o som não entrega a resposta */
     if (ok) score += hinted && mode === "tempo" ? 0.5 : 1;
     res.push({ qi: order[i], pick: oi, ok: ok, hint: hinted, g: G, v: NV });
     streak = ok ? streak + 1 : 0;

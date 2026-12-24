@@ -60,6 +60,9 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `selos.js` | Peças dos selos (gerado por build/gerar_selos.py; não editar) |
 | `app-selos.js` | Selos por assunto: contagem das rodadas perfeitas, níveis e desenho |
 | `app-conquistas.js` | Conquistas no Perfil: coleção de selos, selo grande e painel retroativo |
+| `app-acolhida.js` | Acolhida: abertura, boas-vindas na primeira vez e aviso sem internet |
+| `app-projetor.js` | Modo projetor: sempre claro, letra grande, resposta só em Mostrar resposta |
+| `estilo-largas.css` | Telas largas: tablet e computador (barra à esquerda, duas colunas, painel em cartão) |
 | `estilo-selos.css` | Selos: tamanho, silhueta e movimento por nível |
 | `estilo-resultado.css` | Visual da tela de resultado: anel, faixa, números, selo novo e comemorações |
 | `estilo-inicio.css` | Visual da tela inicial (anéis, sugestão, cartões de assunto) e da tela do assunto |
