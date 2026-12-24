@@ -97,7 +97,7 @@
     ligar: function (q) {
       A.quiz = q;
       var v = A.depois || inicial;
-      if (SEC[v] && q.ir && !(q.rodando && q.rodando())) q.ir(v);
+      if ((SEC[v] || v === "areas") && q.ir && !(q.rodando && q.rodando())) q.ir(v);
       inicial = A.depois = "";
       marcar();
     },
