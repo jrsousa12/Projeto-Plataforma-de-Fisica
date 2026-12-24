@@ -15,6 +15,7 @@ REGRAS = [
     (r'^build/(t_)?questao\.py$', ['t_questao.py']),
     (r'^estilo-tokens\.css$', ['t_tokens.py', 't_estilo.py']),
     (r'^(icones\.js|build/(gerar_icones\.py|icones\.json))$', ['t_icones.py']),
+    (r'^app-revisar\.js$', ['t_revisar.py']),
     (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),

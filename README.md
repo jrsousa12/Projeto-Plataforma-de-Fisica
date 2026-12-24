@@ -50,6 +50,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `estilo-tokens.css` | Cores e fontes da identidade (visual premium) |
 | `app-abas.js` | Barra de baixo com 4 abas (Início, Revisar, Desempenho, Perfil) |
 | `app-perfil-aba.js` | Aba Perfil: apelido, preferências, conta na nuvem e fontes |
+| `app-revisar.js` | Aba Revisar: caderno de erros e cartões, de todos os assuntos ou de um |
 | `estilo-abas.css` | Visual da barra de abas e das telas Revisar, Desempenho e Perfil |
 | `icones.js` | Ícones desenhados (Lucide, licença ISC), gerados por build/gerar_icones.py |
 | `quiz-edin.js`, `quiz-eletro.js`, `quiz-fluidos.js`, `quiz-mec.js`, `quiz-onda.js`, `quiz-optica.js`, `quiz-termo.js` | Configuração de cada quiz: nome, áreas, cartões, resumo, mensagens e questões numéricas |
