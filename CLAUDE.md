@@ -25,6 +25,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
   - `GEMINI.md` (raiz e `build/`, para a Antigravity) é gerado do `CLAUDE.md` por `build/gerar_gemini.py`: mudou um `CLAUDE.md`, rodar o script (o CI confere).
   - Público: o dono é professor e não programa; explicar em português simples.
+  - **Foco** (pedido do dono, 24/12/2026): aqui é só o app de física; nunca citar nem lembrar o app Ondulatória sem o dono pedir.
   - Protocolo de tokens reutilizável: `/protocolo-token` (`.claude/skills/protocolo-token/`); em outros projetos, buscar daqui.
   - **Sempre atualizar este `CLAUDE.md`** (pedido do dono) ao concluir uma tarefa, criar motor, arquivo ou regra nova; depois rodar `build/gerar_gemini.py`.
   - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit.
