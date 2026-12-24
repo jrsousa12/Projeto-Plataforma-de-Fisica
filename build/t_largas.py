@@ -33,6 +33,8 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width': 1366, 'height': 768})
     # pergunta
     pg.evaluate("localStorage.removeItem('eletro:sess')"); pg.goto('about:blank'); pg.goto(B + 'index.html?q=eletro'); pg.wait_for_timeout(500)
+    try: pg.wait_for_selector('#go', state='visible', timeout=10000)
+    except Exception: raise AssertionError(('#go não apareceu', pg.url, pg.evaluate("[...document.querySelectorAll('main>section:not(.hidden)')].map(s=>s.id)")))
     pg.click('#go'); pg.wait_for_timeout(400)
     assert not pg.locator('#bnav').is_visible(), 'barra some na rodada'
     assert pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.topbar')).paddingLeft)") < 60, 'topo com folga da barra na rodada'
