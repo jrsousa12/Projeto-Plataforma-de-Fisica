@@ -102,6 +102,7 @@
       if ((SEC[v] || v === "areas") && q.ir && !(q.rodando && q.rodando())) q.ir(v);
       inicial = A.depois = "";
       marcar();
+      if (window.Sugestao) Sugestao.retomarSePedido();
     },
   });
   /* transições: tela que entra esmaece (troca de aba) ou desliza (mais fundo pela direita, voltando pela esquerda) */

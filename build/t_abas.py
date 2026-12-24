@@ -69,8 +69,8 @@ with sync_playwright() as p:
     assert barra(f) == ABAS, barra(f)
     perfil_ok(f, 'prévia')
     f.locator('#bnav [data-aba=inicio]').click(); pg.wait_for_timeout(250)
-    f.locator('#landing [data-q=termo]').click(); pg.wait_for_timeout(800)
-    assert f.locator('#home').is_visible()
+    f.locator('#sugestao button').click(); pg.wait_for_timeout(800)
+    assert f.locator('#home').is_visible() and 'Eletrostática' in f.locator('.hero h1').inner_text(), 'Sugestão na prévia abre o assunto sem recarregar'
     perfil_ok(f, 'prévia no assunto')
     pg.close(); os.remove(w)
     # 4) transições: aba esmaece; ir mais fundo desliza da direita; voltar desliza da esquerda

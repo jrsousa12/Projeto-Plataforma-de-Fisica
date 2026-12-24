@@ -53,6 +53,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-revisar.js` | Aba Revisar: caderno de erros e cartões, de todos os assuntos ou de um |
 | `app-desempenho.js` | Aba Desempenho: semana em anéis, acerto por assunto e últimas rodadas |
 | `app-aneis.js` | Quadro de 3 anéis da tela inicial: meta, acertos de hoje e sequência |
+| `app-sugestao.js` | Cartão Continuar de onde parou / Sugestão do dia da tela inicial |
 | `estilo-inicio.css` | Visual da tela inicial (anéis, sugestão, cartões de assunto) e da tela do assunto |
 | `estilo-abas.css` | Visual da barra de abas e das telas Revisar, Desempenho e Perfil |
 | `icones.js` | Ícones desenhados (Lucide, licença ISC), gerados por build/gerar_icones.py |
