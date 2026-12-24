@@ -29,3 +29,5 @@
 body,button,input,select,textarea{font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
 .q,#q,.fc,.opt,.exp{font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
 h1,h2,h3,.hero h1,.score,.rv h3,.rk h3,.lv b{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}
+/* ícones desenhados (icones.js) */
+.ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}

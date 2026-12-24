@@ -33,7 +33,7 @@ window.AppRevisao = function (c) {
       ' <span class="rvs ' +
       (r.ok ? "ok" : "no") +
       '">' +
-      (r.ok ? "✓ certa" : "✗ errada") +
+      (r.ok ? Icone("certo") + " certa" : Icone("errado") + " errada") +
       '</span></p><p class="q">' +
       esc(g ? g.q : d.q) +
       "</p>";

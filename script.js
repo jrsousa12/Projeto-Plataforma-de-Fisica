@@ -352,7 +352,7 @@ window.__boot = function (id) {
         c.classList.add("hidden");
         return;
       }
-      c.textContent = "🔥 " + streak + " seguidas";
+      c.innerHTML = Icone("fogo") + " " + streak + " seguidas";
       c.classList.remove("hidden", "bump");
       void c.offsetWidth;
       c.classList.add("bump");

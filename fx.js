@@ -112,7 +112,7 @@
     confetti: confetti,
   };
   function paint(b) {
-    b.textContent = (on ? "🔊" : "🔇") + " Som";
+    b.innerHTML = Icone(on ? "som" : "mudo") + " Som";
     b.setAttribute("aria-pressed", on ? "true" : "false");
   }
   document.addEventListener("DOMContentLoaded", function () {

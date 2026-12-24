@@ -61,14 +61,14 @@ window.Meta = (function () {
       ch = document.getElementById("mtc"),
       pc = Math.min(100, Math.round((100 * m.n) / m.goal));
     if (ch) {
-      ch.textContent = "🎯 " + Math.min(m.n, m.goal) + "/" + m.goal;
+      ch.innerHTML = Icone("alvo") + " " + Math.min(m.n, m.goal) + "/" + m.goal;
       ch.classList.toggle("done", m.n >= m.goal);
     }
     if (!el) return;
-    el.querySelector(".mt").textContent =
+    el.querySelector(".mt").innerHTML =
       m.n >= m.goal
-        ? "✓ Meta de hoje cumprida! " + m.n + " questões respondidas."
-        : "🎯 Meta de hoje: " + m.n + " de " + m.goal + " questões";
+        ? Icone("certo") + " Meta de hoje cumprida! " + m.n + " questões respondidas."
+        : Icone("alvo") + " Meta de hoje: " + m.n + " de " + m.goal + " questões";
     el.querySelector(".mpb i").style.width = pc + "%";
     el.querySelector(".mpb").setAttribute("aria-valuenow", String(pc));
     var w = sem(m);

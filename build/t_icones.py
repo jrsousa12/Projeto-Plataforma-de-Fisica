@@ -8,6 +8,11 @@ nomes = json.load(open(RAIZ + 'build/icones.json', encoding='utf-8'))
 js = open(RAIZ + 'icones.js', encoding='utf-8').read()
 assert 'ISC' in js[:600], 'falta o aviso de licença do Lucide'
 assert len(js.splitlines()) <= 300
+# a interface não usa mais emojis (as medalhas do resultado e do ranking ficam até a fase 5)
+PERMITIDOS = {'app-resultado.js': set('🏆🥇🥈🥉📚'), 'app-escolha.js': set('🥇🥈🥉')}
+for f in [RAIZ + 'index.html', RAIZ + 'script.js'] + glob.glob(RAIZ + 'app-*.js'):
+    achados = set(re.findall('[\U0001F300-\U0001FAFF\u2600-\u27BF]', open(f, encoding='utf-8').read())) - PERMITIDOS.get(os.path.basename(f), set())
+    assert not achados, (os.path.basename(f), ''.join(sorted(achados)))
 with sync_playwright() as p:
     b = abrir(p); errs = []; avisos = []
     pg = b.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -20,4 +25,14 @@ with sync_playwright() as p:
     pg.wait_for_timeout(100)
     assert any('ícone desconhecido' in m for m in avisos), avisos
     assert sorted(pg.evaluate("Icone.nomes")) == sorted(nomes)
+    assert pg.locator('svg.ic').count() > 0, 'nenhum ícone na tela inicial'
+    pg.goto(B + 'index.html?q=eletro'); pg.wait_for_timeout(500); pg.locator('#go').click(); pg.wait_for_timeout(400)
+    for _ in range(12):
+        if pg.locator('#end:not(.hidden)').count(): break
+        if pg.locator('#num').count(): pg.locator('#num').fill('1'); pg.locator('#nsend').click()
+        else: pg.locator('#opts .opt').nth(0).click()
+        pg.wait_for_timeout(120)
+        if pg.locator('#next:not(.hidden)').count(): pg.locator('#next').click(); pg.wait_for_timeout(120)
+    pg.wait_for_timeout(800)
+    assert pg.locator('#end:not(.hidden)').count() == 1, 'rodada não terminou'
     print('ícones:', len(nomes), '| erros', errs); assert not errs; b.close()

@@ -77,7 +77,7 @@
       if (tent >= 10) m.push("🥉 Primeiros passos");
       if (tent >= 50 && pc >= 60) m.push("🥈 Pegando o jeito");
       if (tent >= 100 && pc >= 80 && dist >= 30) m.push("🥇 Mestre do tema");
-      if (dist >= 30 && nb === 0) m.push("✨ Caderno limpo");
+      if (dist >= 30 && nb === 0) m.push(Icone("brilho") + " Caderno limpo");
       var el = document.querySelector('.ts[data-s="' + id + '"]');
       if (!el) return;
       el.textContent = "";
@@ -101,7 +101,7 @@
       if (m.length) {
         var l2 = document.createElement("span");
         l2.className = "tm";
-        l2.textContent = m.join("  ");
+        l2.innerHTML = m.join("  ");
         el.appendChild(l2);
       }
     });
@@ -116,8 +116,8 @@
     var sb = document.getElementById("seqbar");
     if (sb) {
       if (n >= 1) {
-        sb.textContent =
-          "🔥 " + n + (n === 1 ? " dia" : " dias") + " seguidos estudando. Volte amanhã para manter a sequência!";
+        sb.innerHTML =
+          Icone("fogo") + " " + n + (n === 1 ? " dia" : " dias") + " seguidos estudando. Volte amanhã para manter a sequência!";
         sb.classList.remove("hidden");
       } else {
         sb.classList.add("hidden");
@@ -176,7 +176,7 @@
     function set(o) {
       p.classList.toggle("hidden", !o);
       b.setAttribute("aria-expanded", o ? "true" : "false");
-      b.textContent = o ? "✕ Fechar" : "☰ Menu";
+      b.innerHTML = o ? Icone("fechar") + " Fechar" : Icone("menu") + " Menu";
     }
     b.onclick = function (e) {
       e.stopPropagation();
@@ -197,7 +197,7 @@
       b = $("mnu");
     p.classList.add("hidden");
     b.setAttribute("aria-expanded", "false");
-    b.textContent = "☰ Menu";
+    b.innerHTML = Icone("menu") + " Menu";
     if (window.QzFonte) window.QzFonte.abrir();
     else window.Fontes.abrirEscolha();
   };
@@ -215,10 +215,11 @@
     go(q);
   }
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    var ofl = function (t, c) {
+    var ofl = function (t, c, ic) {
       var e = document.getElementById("offl");
       if (e) {
         e.textContent = t;
+        if (ic) e.insertAdjacentHTML("afterbegin", Icone(ic) + " ");
         e.className = "offl" + (c ? " " + c : "");
       }
     };
@@ -230,7 +231,7 @@
           return caches.keys();
         })
         .then(function (ks) {
-          if (ks.length) ofl("✓ Pronto para usar sem internet", "ok");
+          if (ks.length) ofl("Pronto para usar sem internet", "ok", "certo");
         })
         .catch(function () {});
       try {
@@ -244,7 +245,7 @@
       ofl("Sem internet agora: tudo continua funcionando e seu progresso fica neste aparelho.", "off");
     });
     window.addEventListener("online", function () {
-      ofl("✓ Pronto para usar sem internet", "ok");
+      ofl("Pronto para usar sem internet", "ok", "certo");
     });
   }
 })();
