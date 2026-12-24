@@ -54,6 +54,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["estilo-tokens.css"], "Cores e fontes da identidade (visual premium)"),
  (["app-abas.js"], "Barra de baixo com 4 abas (Início, Revisar, Desempenho, Perfil)"),
     (["app-perfil-aba.js"], "Aba Perfil: apelido, preferências, conta na nuvem e fontes"),
+    (["app-instalar.js"], "Instalar o app: seção no Perfil (botão do navegador, dica do iPhone, tela cheia)"),
     (["app-revisar.js"], "Aba Revisar: caderno de erros e cartões, de todos os assuntos ou de um"),
     (["app-desempenho.js"], "Aba Desempenho: semana em anéis, acerto por assunto e últimas rodadas"),
     (["app-aneis.js"], "Quadro de 3 anéis da tela inicial: meta, acertos de hoje e sequência"),
