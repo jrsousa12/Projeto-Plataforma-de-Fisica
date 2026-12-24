@@ -9,13 +9,37 @@ jobs:
         with:
           node-version: 20
       - name: Sintaxe dos arquivos JavaScript
-        run: for f in *.js; do node --check "$f" || exit 1; done
+        run: for f in *.js build/*.js; do node --check "$f" || exit 1; done
       - name: Validar bancos de perguntas
         run: node validar-banco.js
+      - name: Conferir Service Worker e manifesto
+        run: python3 build/t_sw.py
       - name: GEMINI.md em dia com o CLAUDE.md
         run: python3 build/gerar_gemini.py --verificar
       - name: Conferir a tabela de arquivos do README
         run: python3 build/gerar_readme.py --verificar
+
+  testes-vitest:
+    # Testes unitários e de integração com Vitest (jsdom): rápidos, rodam em segundos.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Instalar dependências
+        run: npm ci
+      - name: Rodar testes Vitest
+        run: npm test
+      - name: Cobertura de código
+        run: npm run test:coverage
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage/
 
   testes:
     # Testes de navegador (build/t_*.py): abrem o quiz no Chromium e conferem telas, fluxos, animações e nuvem simulada.
@@ -31,7 +55,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar Playwright
         run: |
-          pip install playwright pillow
+          pip install playwright pillow python-docx pymupdf
           python -m playwright install --with-deps chromium
       - name: Rodar os testes
         run: cd build && python3 testes.py

@@ -11,6 +11,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `quizzes.js` | **Lista única dos quizzes**: nome, arquivos e onde cada um guarda o progresso (veja "Acrescentar um quiz") |
 | `style.css` | Visual: base, paletas, tema minimalista e escolha do modo |
 | `estilo-escolar.css`, `estilo-extras.css`, `estilo-telas.css` | Visual, continuação (nesta ordem): visual escolar e menus; extras, cartões e animações; resultado, desempenho, fontes e cores de cada área |
+| `estilo-abas.css` | Visual das abas de navegação entre telas (Quiz, Laboratório, Textos) |
 | `script.js` | Lógica do quiz (início da rodada, pergunta, resposta, fim da rodada, níveis) |
 | `app-graficos.js` | Gráficos de desempenho do histórico |
 | `app-historico.js` | Tela de histórico e desempenho |
@@ -23,6 +24,9 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-sorteio.js` | Sorteio das questões da rodada (áreas, nível, reforço do caderno) |
 | `app-revisao.js` | Rever perguntas já respondidas (botão Anterior do modo estudo) |
 | `app-sessao.js` | Guardar e retomar o quiz de onde parou; tela de Fontes de referência |
+| `app-textos.js` | Biblioteca de textos explicativos (busca e filtros por assunto) |
+| `app-lab-audio.js`, `app-lab-campos.js`, `app-lab-circuitos.js`, `app-lab-diario.js`, `app-lab-eletro.js`, `app-lab-eletrodinamica.js`, `app-lab-fenomeno.js`, `app-lab-figuras.js`, `app-lab-fluidos-experimento.js`, `app-lab-mecanica.js`, `app-lab-meios.js`, `app-lab-microfone.js`, `app-lab-ondulatoria.js`, `app-lab-optica.js`, `app-lab-osciloscopio.js`, `app-lab-paineis.js`, `app-lab-ressonancia.js`, `app-lab-termo.js`, `app-lab.js` | Laboratório por área: experimentos interativos e animações reaproveitadas |
+| `estilo-lab.css` | Visual dos experimentos e animações do Laboratório |
 | `app-telas.js` | Navegação entre telas (endereços #nome, botão voltar, aviso de sair do quiz) |
 | `app-relogio.js` | Relógio do quiz (tempo da rodada, pausa e tempo por pergunta no cronometrado) |
 | `app-resultado.js` | Tela do resultado (nota, desempenho por área, revisão das erradas e ranking) |
@@ -44,8 +48,6 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `perguntas-mec.js` | **Banco de perguntas** de Mecânica (cinemática e dinâmica) |
 | `perguntas-edin.js` | **Banco de perguntas** de Eletrodinâmica |
 | `leitura-onda.js` | Textos para ler de cada quiz (gerados por `build/importar_leitura.py`) |
-| `lab-audio.js`, `lab-diario.js`, `lab-fenomeno.js`, `lab-meios.js`, `lab-meusom.js`, `lab-ondas.js`, `lab-osciloscopio.js`, `lab-ressonancia.js` | Laboratório de ondas do quiz Ondas (painel em `lab-ondas.js`, som em `lab-audio.js`, uma aba por arquivo) |
-| `estilo-lab.css` | Visual do laboratório de ondas |
 | `estilo-fontes.css`, `fontes/OFL-atkinson.txt`, `fontes/OFL-jakarta.txt`, `fontes/atkinson-400.woff2`, `fontes/atkinson-700.woff2`, `fontes/jakarta-600.woff2`, `fontes/jakarta-800.woff2` | Fontes embutidas (Plus Jakarta Sans e Atkinson Hyperlegible, licença OFL) |
 | `estilo-tokens.css` | Cores e fontes da identidade (visual premium) |
 | `app-abas.js` | Barra de baixo com 4 abas (Início, Revisar, Desempenho, Perfil) |
@@ -66,7 +68,6 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `estilo-selos.css` | Selos: tamanho, silhueta e movimento por nível |
 | `estilo-resultado.css` | Visual da tela de resultado: anel, faixa, números, selo novo e comemorações |
 | `estilo-inicio.css` | Visual da tela inicial (anéis, sugestão, cartões de assunto) e da tela do assunto |
-| `estilo-abas.css` | Visual da barra de abas e das telas Revisar, Desempenho e Perfil |
 | `icones.js` | Ícones desenhados (Lucide, licença ISC), gerados por build/gerar_icones.py |
 | `quiz-edin.js`, `quiz-eletro.js`, `quiz-fluidos.js`, `quiz-mec.js`, `quiz-onda.js`, `quiz-optica.js`, `quiz-termo.js` | Configuração de cada quiz: nome, áreas, cartões, resumo, mensagens e questões numéricas |
 | `figuras-fluidos.js`, `figuras-termo.js`, `figuras.js` | Figuras (SVG) usadas nas perguntas e retratos ilustrados dos cientistas (desenhos próprios) |
@@ -82,6 +83,8 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `fontes.js` | Lista de fontes de referência (botão FONTE e tela Fontes) |
 | `banco-extra.js`, `banco-proprio.js`, `editor.css`, `editor.html`, `editor.js` | Editor de questões; `banco-proprio.js` leva as perguntas próprias aos alunos |
 | `validar-banco.js` | Confere os bancos de perguntas (ids repetidos, gabarito, alternativas, áreas) e a lista quizzes.js |
+| `check_js.cjs` | Confere a sintaxe dos .js no computador do dono (Windows); na nuvem, usar o laço com node --check |
+| `REGISTRO-SESSION.md` | Registro de uma sessão de trabalho (correção do app-escolha.js, 23/12/2026) |
 | `.claude/hooks/barra-contexto.sh`, `.claude/hooks/bloquear-bancos.sh`, `.claude/hooks/session-start.sh`, `.claude/settings.json` | Configuração do Claude Code: trava que impede ler os bancos direto, barra com o uso do contexto e conferência das ferramentas ao abrir uma sessão na nuvem |
 | `.claude/skills/protocolo-token/SKILL.md`, `.claude/skills/protocolo-token/modelo-CLAUDE.md`, `.claude/skills/protocolo-token/motor-questao.md`, `.claude/skills/protocolo-token/motor-teoria.md`, `.claude/skills/protocolo-token/travas-e-barra.md` | Comando /protocolo-token: regras de economia de tokens e receitas (motores, travas) para aplicar em qualquer projeto |
 | `.agents/workflows/protocolo-token.md` | Comandos da Antigravity (Gemini): /protocolo-token; as regras do projeto ficam em GEMINI.md, gerado do CLAUDE.md por build/gerar_gemini.py |
@@ -91,6 +94,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `fx.js` | Som, vibração e confete |
 | `eq.js` | Mostra divisões "a / b" como fração empilhada (explicações, dicas, cartões e animações) |
 | `icon-192.png`, `icon-512.png`, `icon.svg`, `manifest.webmanifest`, `sw.js` | Instalação no celular e uso sem internet |
+| `package-lock.json`, `package.json`, `vitest.config.ts` | Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração |
 <!-- ARQUIVOS:FIM -->
 
 ## Publicar no GitHub Pages

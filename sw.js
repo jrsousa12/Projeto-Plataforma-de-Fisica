@@ -1,5 +1,5 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var CACHE = "quiz-fisica-ea41d68c";
+var CACHE = "quiz-fisica-bed3e342";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -47,6 +47,24 @@ var BASE = [
   "app-sorteio.js",
   "app-revisao.js",
   "app-sessao.js",
+  "app-textos.js",
+  "app-lab-audio.js",
+  "app-lab.js",
+  "app-lab-paineis.js",
+  "app-lab-figuras.js",
+  "app-lab-eletro.js",
+  "app-lab-fluidos-experimento.js",
+  "app-lab-termo.js",
+  "app-lab-optica.js",
+  "app-lab-mecanica.js",
+  "app-lab-eletrodinamica.js",
+  "app-lab-ondulatoria.js",
+  "app-lab-osciloscopio.js",
+  "app-lab-meios.js",
+  "app-lab-ressonancia.js",
+  "app-lab-fenomeno.js",
+  "app-lab-microfone.js",
+  "app-lab-diario.js",
   "app-telas.js",
   "app-relogio.js",
   "app-resultado.js",

@@ -33,13 +33,13 @@ var I={
  "x-3cae83":{n:"PrePara Enem",u:"https://www.preparaenem.com/",d:"",s:"PrePara Enem"}
 };
 var A={
- eletro:{nome:"Eletrostática",p:["tm-eletro","os","ph","hp"],t:["tm-eletro","os","ph","hp","is-eletro","gr-eletro","lt","x-3cae83"]},
- fluidos:{nome:"Mecânica dos Fluidos",p:["tm-fluidos","os","ph","hp"],t:["tm-fluidos","os","ph","hp","is-fluidos","gr","lt"]},
- termo:{nome:"Termologia",p:["tm-termo","os","ph","hp"],t:["tm-termo","os","ph","hp","is-termo","gr-termo","lt"]},
- onda:{nome:"Ondulatória: Som",p:["tm-onda","os","ph","hp"],t:["tm-onda","os","ph","hp","is-onda","gr","lt","x-3cae83"]},
- optica:{nome:"Óptica Geométrica",p:["tm-optica","os","ph","hp"],t:["tm-optica","os","ph","hp","is-optica","gr-optica","lt"]},
- mec:{nome:"Mecânica: Cinemática e Dinâmica",p:["tm-mec","os","ph","hp"],t:["tm-mec","tm-newton","os","ph","hp","is-mec","is-dinamica","gr-mec","lt","x-3cae83"]},
- edin:{nome:"Eletrodinâmica",p:["tm-edin","os","ph","hp"],t:["tm-edin","os","ph","hp","is-edin","gr-eletro","lt","x-3cae83"]}
+ eletro:{nome:"Eletrostática",p:["tm-eletro","is-eletro","gr-eletro","ph"],t:["tm-eletro","os","ph","hp","is-eletro","gr-eletro","lt","x-3cae83"]},
+ fluidos:{nome:"Mecânica dos Fluidos",p:["tm-fluidos","is-fluidos","gr","ph"],t:["tm-fluidos","os","ph","hp","is-fluidos","gr","lt"]},
+ termo:{nome:"Termologia",p:["tm-termo","is-termo","gr-termo","ph"],t:["tm-termo","os","ph","hp","is-termo","gr-termo","lt"]},
+ onda:{nome:"Ondulatória: Som",p:["tm-onda","is-onda","gr","ph"],t:["tm-onda","os","ph","hp","is-onda","gr","lt","x-3cae83"]},
+ optica:{nome:"Óptica Geométrica",p:["tm-optica","is-optica","gr-optica","ph"],t:["tm-optica","os","ph","hp","is-optica","gr-optica","lt"]},
+ mec:{nome:"Mecânica: Cinemática e Dinâmica",p:["tm-mec","is-mec","gr-mec","ph"],t:["tm-mec","tm-newton","os","ph","hp","is-mec","is-dinamica","gr-mec","lt","x-3cae83"]},
+ edin:{nome:"Eletrodinâmica",p:["tm-edin","is-edin","gr-eletro","ph"],t:["tm-edin","os","ph","hp","is-edin","gr-eletro","lt","x-3cae83"]}
 };
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function link(id,full){var f=I[id],a=el("a","flk");a.href=f.u;a.target="_blank";a.rel="noopener noreferrer";

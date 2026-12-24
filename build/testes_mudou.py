@@ -11,6 +11,9 @@ REGRAS = [
     (r'^build/(navegador\.py|run2\.sh|mockfb\.py|testes(_mudou)?\.py|lista_quizzes\.py)$', TODOS),
     (r'^build/(novas|fichas/|importar_app|importar_tipos)', ['t_novas.py']),
     (r'^build/(bundle|compactar)\.py$', ['t_flow.py', 't_estilo.py']),
+    (r'^build/converter\.py$', ['t_converter.py']),
+    (r'^build/catalogo_pecas\.py$', ['t_catalogo_pecas.py']),
+    (r'^build/corrigir_teoria_lote\.py$', ['t_corrigir_lote.py']),
     (r'^(perguntas-|banco-|quizzes\.js|validar-banco\.js)', ['t_valida.py', 't_lazy.py', 't_questao.py']),
     (r'^build/(t_)?questao\.py$', ['t_questao.py']),
     (r'^estilo-tokens\.css$', ['t_tokens.py', 't_estilo.py']),
@@ -35,11 +38,13 @@ REGRAS = [
     (r'^figuras', ['t_anim.py', 't_figs2.py']),
     (r'^(eq\.js|app-subscritos\.js)', ['t_eq.py']),
     (r'^(nuvem\.js|firebase-config\.js)', ['t_nuvem.py']),
-    (r'^editor\.', ['t_cod.py', 't_novo.py']),
+    (r'^editor\.', ['t_cod.py', 't_novo.py', 't_editor.py']),
+    (r'^fx\.js$', ['t_fx.py']),
     (r'^fontes\.js', ['t_fonte.py']),
-    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_abas.py']),
     (r'^(leitura-|build/importar_leitura)', ['t_menu3.py', 't_novas.py']),
-    (r'^(lab-|estilo-lab\.css)', ['t_lab.py', 't_estilo.py']),
+    (r'^app-textos\.js$', BASICOS + ['t_ui.py']),
+    (r'^app-lab.*\.js$|^estilo-lab\.css$', BASICOS + ['t_lab.py', 't_estilo.py']),
+    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_sw.py', 't_lab.py', 't_png_support.py', 't_abas.py']),
 ]
 
 

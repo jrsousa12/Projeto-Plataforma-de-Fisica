@@ -1,0 +1,78 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import fs from 'fs'
+
+/* Testes de unidade de app-escolha.js: tela de escolha do quiz.
+   Verifica a estrutura do arquivo (IIFE complexo com DOM). */
+
+describe('app-escolha - tela de escolha do quiz', () => {
+  beforeEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('arquivo app-escolha.js existe', () => {
+    expect(fs.existsSync('app-escolha.js')).toBe(true)
+  })
+
+  it('contém a definição do IIFE', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('(function () {')
+  })
+
+  it('contém a função carregar(id)', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('function carregar(id)')
+  })
+
+  it('contém a função go(id)', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('function go(id)')
+  })
+
+  it('contém a função landingStats()', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('function landingStats()')
+  })
+
+  it('contém a função lg(k, d) para ler localStorage', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('function lg(k, d)')
+  })
+
+  it('contém a função ls(k, v) para gravar localStorage', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('function ls(k, v)')
+  })
+
+  it('usa QuizLista para obter arquivos de cada quiz', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('QuizLista.lista')
+    expect(conteudo).toContain('QuizLista.carregar')
+  })
+
+  it('usa window.__boot para iniciar o quiz', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('__boot')
+  })
+
+  it('contém listener de clique nos botões [data-q]', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('[data-q]')
+  })
+
+  it('contém registro do service worker', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('serviceWorker')
+    expect(conteudo).toContain('navigator.serviceWorker.register')
+  })
+
+  it('contém lógica de tema e tamanho da fonte (sem paletas: identidade única)', () => {
+    const conteudo = fs.readFileSync('app-escolha.js', 'utf8')
+    expect(conteudo).toContain('data-theme')
+    expect(conteudo).not.toContain('data-pal')
+    expect(conteudo).toContain('big')
+  })
+})

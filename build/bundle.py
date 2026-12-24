@@ -17,7 +17,8 @@ from lista_quizzes import quizzes
 quiz=[]
 for _q in quizzes():
     quiz+=[f for f in _q['arquivos'] if f not in quiz]   # lista única em quizzes.js
-APP=('icones.js','quizzes.js','app-abas.js','firebase-config.js','perfil.js','fontes.js','nuvem.js','banco-proprio.js','banco-extra.js','fx.js','eq.js','app-meta.js','app-aneis.js','app-sugestao.js','app-assunto.js','app-painel.js','selos.js','app-selos.js','app-conquistas.js','app-projetor.js','app-acolhida.js','app-perfil-aba.js','app-revisar.js','app-desempenho.js','app-graficos.js','app-historico.js','app-folha.js','app-relatorio.js','app-cartoes.js','app-caderno.js','app-validacao.js','app-armazenamento.js','app-sorteio.js','app-revisao.js','app-sessao.js','app-telas.js','app-relogio.js','app-resultado.js','app-animacao.js','app-numeros.js','app-retorno.js','app-perfil.js','app-compartilhar.js','script.js','app-nav.js','app-escolha.js','app-subscritos.js','app-sombra.js')
+# scripts gerais: na mesma ordem do index.html (arquivo novo no index entra sozinho aqui)
+APP=tuple(f for f in re.findall(r'<script src="([^"]+)"></script>',h) if f not in quiz)
 # compacta tudo de uma vez (tira comentários e recuos; a lógica não muda)
 _todos=quiz+[f for f in APP if f not in quiz]
 COMPACTO=dict(zip(_todos,compactar.js([open(d+f,encoding='utf-8').read() for f in _todos])))

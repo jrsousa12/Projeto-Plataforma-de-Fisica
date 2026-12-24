@@ -51,4 +51,6 @@ with sync_playwright() as p:
     pg.click('#ler > summary');pg.click('#ler > details.rs >> nth=0 >> summary');pg.wait_for_timeout(200)
     ck('ola' in pg.inner_text('#ler'),'onda: texto da 1ª leitura aparece')
     ck(pg.locator('#ler b.rt:has-text("Para escrever")').count()==6,'onda: "Para escrever" nas 6 leituras')
-    print('erros',errs,'falhas',bad); assert not bad and not errs, bad
+    print('erros',errs,'falhas',bad)
+    b.close()
+    assert not errs and not bad, f'erros={errs} falhas={bad}'

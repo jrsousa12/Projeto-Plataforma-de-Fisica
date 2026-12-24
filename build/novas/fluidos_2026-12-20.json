@@ -1,0 +1,190 @@
+{
+ "quiz": "fluidos",
+ "areas": {
+  "de": "Densidade e massa específica",
+  "pr": "Pressão",
+  "pa": "Pressão atmosférica",
+  "em": "Empuxo e Arquimedes",
+  "pp": "Princípio de Pascal e prensa",
+  "to": "Experimento de Torricelli",
+  "cs": "Cientistas e história"
+ },
+ "questoes": [
+  {
+   "t": "de",
+   "q": "A massa específica de uma amostra é calculada pela razão entre:",
+   "o": [
+    "Volume e massa.",
+    "Peso e temperatura.",
+    "Massa e volume.",
+    "Pressão e área."
+   ],
+   "a": 2,
+   "h": "Use a definição que relaciona quantidade de matéria e espaço ocupado.",
+   "e": "A massa específica é μ = m/V: massa dividida pelo volume.",
+   "x": {
+    "0": "Inverteu a razão.",
+    "1": "Peso e temperatura não definem massa específica.",
+    "3": "Essa é a razão correta."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/hidrostatica/",
+    "titulo": "Hidrostática",
+    "conferido_em": "2026-12-20",
+    "base": "densidade, pressão e equilíbrio dos fluidos",
+    "verificar": [
+     "densidade",
+     "pressão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "pr",
+   "q": "Em um fluido em repouso, a pressão exercida por uma força normal depende da razão entre:",
+   "o": [
+    "Força e área de contato.",
+    "Área e densidade.",
+    "Massa e temperatura.",
+    "Volume e tempo."
+   ],
+   "a": 0,
+   "h": "Pense em como a mesma força se distribui sobre áreas diferentes.",
+   "e": "A pressão é a força normal dividida pela área: P = F/A.",
+   "x": {
+    "1": "Essa é a definição de pressão.",
+    "2": "Densidade não substitui a força na definição.",
+    "3": "Massa e temperatura não formam essa razão."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/hidrostatica/",
+    "titulo": "Hidrostática",
+    "conferido_em": "2026-12-20",
+    "base": "densidade, pressão e equilíbrio dos fluidos",
+    "verificar": [
+     "densidade",
+     "pressão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "pr",
+   "q": "Qual é a unidade SI de pressão?",
+   "o": [
+    "Newton (N).",
+    "Pascal (Pa).",
+    "Quilograma (kg).",
+    "Joule (J)."
+   ],
+   "a": 1,
+   "h": "Um pascal equivale a um newton por metro quadrado.",
+   "e": "A unidade SI de pressão é o pascal, equivalente a N/m².",
+   "x": {
+    "0": "Newton é unidade de força.",
+    "2": "Pascal é a unidade de pressão.",
+    "3": "Quilograma é unidade de massa."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/hidrostatica/",
+    "titulo": "Hidrostática",
+    "conferido_em": "2026-12-20",
+    "base": "densidade, pressão e equilíbrio dos fluidos",
+    "verificar": [
+     "densidade",
+     "pressão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "em",
+   "q": "Para um corpo totalmente imerso em um fluido, qual condição de densidades favorece que ele flutue na superfície?",
+   "o": [
+    "A densidade do corpo é maior que a do fluido.",
+    "As densidades precisam ser sempre iguais.",
+    "A densidade do corpo é menor que a do fluido.",
+    "A densidade do fluido não tem relação com a flutuação."
+   ],
+   "a": 2,
+   "h": "Compare a massa específica média do corpo com a do líquido.",
+   "e": "Quando a densidade do corpo é menor que a do fluido, o corpo flutua na superfície.",
+   "x": {
+    "0": "Nesse caso, a tendência é afundar.",
+    "1": "Densidades iguais correspondem a equilíbrio no interior do fluido.",
+    "3": "Essa relação favorece a flutuação."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/hidrostatica/",
+    "titulo": "Hidrostática",
+    "conferido_em": "2026-12-20",
+    "base": "densidade, pressão e equilíbrio dos fluidos",
+    "verificar": [
+     "densidade",
+     "pressão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "pr",
+   "q": "Uma força normal de 120 N atua sobre uma superfície de 0,04 m². Qual pressão é exercida?",
+   "o": "auto",
+   "c": 1,
+   "h": "Divida a força pela área.",
+   "e": "P = F/A = 120 N/0,04 m² = 3 000 Pa.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/hidrostatica/",
+    "titulo": "Hidrostática",
+    "conferido_em": "2026-12-20",
+    "base": "densidade, pressão e equilíbrio dos fluidos",
+    "verificar": [
+     "densidade",
+     "pressão"
+    ]
+   },
+   "calc": {
+    "vars": {
+     "F": "120 N",
+     "area": "0.04 m^2"
+    },
+    "expr": "F/area",
+    "expr2": "F*(1/area)",
+    "unidade": "Pa",
+    "tol": 0.005,
+    "simbolo": "P",
+    "formula": "P = F/A",
+    "rotulos": {
+     "F": "F",
+     "area": "A"
+    }
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "pressao"
+   }
+  }
+ ]
+}

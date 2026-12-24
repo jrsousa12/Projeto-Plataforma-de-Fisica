@@ -114,6 +114,7 @@ window.__boot = function (id) {
   }
   window.addEventListener("pagehide", save);
   function start(list, full, S) {
+    window.AppLab.cleanup();
     isFull = full !== false;
     order = list;
     i = 0;
@@ -130,7 +131,7 @@ window.__boot = function (id) {
       res = S.r;
       streak = S.st || 0;
     }
-    ["home", "book", "sheet", "cards", "hist", "fontes"].forEach(function (id) {
+    ["home", "book", "sheet", "cards", "hist", "fontes", "textos", "lab"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("bar").classList.remove("hidden");
@@ -214,8 +215,13 @@ window.__boot = function (id) {
     $("q").textContent = G ? G.q : d.q;
     var fg = $("fig");
     if (d.f) {
-      fg.innerHTML =
-        '<svg viewBox="0 0 320 140" role="img" aria-label="' + esc(FIG[d.f].a) + '">' + FIG[d.f].s + "</svg>";
+      if (/\.(png|jpg|jpeg|webp)$/i.test(d.f)) {
+        /* imagem externa (PNG/JPG) gerada pelo conversor de Word/PDF */
+        fg.innerHTML = '<img src="' + esc(d.f) + '" role="img" aria-label="figura da questão" style="max-width:100%;height:auto;border-radius:10px">';
+      } else {
+        fg.innerHTML =
+          '<svg viewBox="0 0 320 140" role="img" aria-label="' + esc(FIG[d.f].a) + '">' + FIG[d.f].s + "</svg>";
+      }
       fg.classList.remove("hidden");
     } else {
       fg.classList.add("hidden");
@@ -369,7 +375,8 @@ window.__boot = function (id) {
   function goHome() {
     RL.parar();
     if (!parked) ST.del("sess");
-    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "lab", "revisar", "desemp", "perfil"].forEach(function (id) {
+    window.AppLab.cleanup();
+    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "textos", "lab", "revisar", "desemp", "perfil"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("home").classList.remove("hidden");
@@ -499,7 +506,8 @@ window.__boot = function (id) {
   }).perfilUI;
   function openOnly(id) {
     if (id !== "quiz" && !parked) ST.del("sess");
-    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "lab", "revisar", "desemp", "perfil"].forEach(function (x) {
+    if (id !== "lab") window.AppLab.cleanup();
+    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "textos", "lab", "revisar", "desemp", "perfil"].forEach(function (x) {
       $(x).classList.add("hidden");
     });
     ["bar", "dots"].forEach(function (x) {
@@ -617,7 +625,18 @@ window.__boot = function (id) {
     start(pickSet(mode === "simulado" ? 20 : 10));
   };
   /* Navegação entre telas, botão voltar e aviso de sair do quiz: ver app-telas.js */
-  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "areas" };
+  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "areas", textos: "textos", lab: "lab" };
+  var TX = window.AppTextos({ $: $, lista: QuizLista.lista });
+  function openTextos() {
+    TX.abrir(id);
+    openOnly("textos");
+  }
+  $("textopen").onclick = openTextos;
+  function openLab() {
+    openOnly("lab");
+    window.AppLab.render(id);
+  }
+  $("labopen").onclick = openLab;
   var TE = window.AppTelas({
     $: $,
     openOnly: openOnly,
@@ -626,6 +645,8 @@ window.__boot = function (id) {
     abrirCartoes: abrirCartoes,
     renderHist: renderHist,
     openFontes: openFontes,
+    openTextos: openTextos,
+    openLab: openLab,
     retomar: retomar,
     goHome: goHome,
     pararRelogios: RL.parar,
@@ -694,12 +715,6 @@ window.__boot = function (id) {
   document.querySelector(".hero p").textContent = QZ.subt;
   document.querySelector("details.sum").innerHTML = QZ.resumo;
   $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */
-  $("labopen").hidden = !(QZ.lab && window.LabOndas); /* laboratório de ondas (lab-*.js) */
-  $("labopen").onclick = function () {
-    openOnly("lab");
-    window.LabOndas.abrir($("labbody"));
-  };
-  $("labback").onclick = goHome;
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");
@@ -722,6 +737,10 @@ window.__boot = function (id) {
       $("btrain").click();
     } });
   window.AppValidacao({ Q: Q, TN: TN, FIG: FIG });
+  /* endereço com #lab ou #textos abre direto o laboratório ou os textos */
+  var ABA0 = window.__abaInicial || location.hash.slice(1);
+  if (ABA0 === "lab") openLab();
+  else if (ABA0 === "textos") openTextos();
   if (DBGF) {
     window.__qz = function (c) {
       return eval(c);

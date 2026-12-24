@@ -33,6 +33,7 @@ with sync_playwright() as p:
         ck(pg.locator('#fonteq').is_visible(),q+': FONTE aparece após responder')
         pg.locator('#fonteq').click();pg.wait_for_timeout(150)
         ck(pg.locator('#fpop .flk').count()==4,q+': quadro com 4 fontes')
+        ck(pg.locator('#fpop .flk').evaluate_all("as=>as.every(a=>/todamateria|infoescola|fep\\.if\\.usp\\.br|phet\\.colorado\\.edu\\/pt_BR/.test(a.href))"),q+': quadro só com fontes em PT-BR')
         ck(pg.locator('#fpop .fmais').is_visible(),q+': três pontinhos')
         pg.locator('#fonteq').click();ck(not pg.locator('#fpop').is_visible(),q+': fecha ao tocar de novo')
         pg.locator('#fonteq').click();pg.locator('#q').click();ck(not pg.locator('#fpop').is_visible(),q+': fecha ao tocar fora')

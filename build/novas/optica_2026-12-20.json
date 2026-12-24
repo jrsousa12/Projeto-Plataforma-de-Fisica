@@ -1,0 +1,199 @@
+{
+ "quiz": "optica",
+ "areas": {
+  "fl": "Luz e seus princípios",
+  "ep": "Espelho plano",
+  "ee": "Espelhos esféricos",
+  "rf": "Refração da luz",
+  "rt": "Reflexão total e dispersão",
+  "ln": "Lentes esféricas",
+  "vi": "Visão e instrumentos ópticos",
+  "cx": "Cientistas e história"
+ },
+ "questoes": [
+  {
+   "t": "ep",
+   "q": "Na reflexão em um espelho plano, como se relacionam os ângulos de incidência e de reflexão?",
+   "o": [
+    "O ângulo de reflexão é o dobro do de incidência.",
+    "O ângulo de reflexão é igual ao de incidência.",
+    "O ângulo de incidência é sempre zero.",
+    "Os ângulos são medidos em relação à superfície e não à normal."
+   ],
+   "a": 1,
+   "h": "Os dois ângulos são medidos em relação à reta normal ao espelho.",
+   "e": "A lei da reflexão estabelece que o ângulo de reflexão é igual ao ângulo de incidência, ambos medidos em relação à normal.",
+   "x": {
+    "0": "Não há fator dois nessa lei.",
+    "2": "Essa é a relação correta.",
+    "3": "A incidência pode ocorrer em vários ângulos."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/espelhos-planos/",
+    "titulo": "Espelhos Planos: o que são e como as imagens se formam (com exemplos)",
+    "conferido_em": "2026-12-20",
+    "base": "lei da reflexão e propriedades da imagem",
+    "verificar": [
+     "ângulo de incidência",
+     "ângulo de reflexão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "ep",
+   "q": "Qual conjunto descreve a imagem formada por um espelho plano?",
+   "o": [
+    "Virtual, direita e do mesmo tamanho do objeto.",
+    "Real, invertida e sempre maior.",
+    "Virtual, invertida e sempre menor.",
+    "Real, direita e sempre do mesmo tamanho."
+   ],
+   "a": 0,
+   "h": "Considere a simetria entre objeto e imagem em relação ao espelho.",
+   "e": "A imagem em espelho plano é virtual, direita e tem o mesmo tamanho do objeto.",
+   "x": {
+    "1": "Essa é a descrição correta.",
+    "2": "A imagem não é real nem necessariamente invertida.",
+    "3": "Não fica menor nem invertida."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/espelhos-planos/",
+    "titulo": "Espelhos Planos: o que são e como as imagens se formam (com exemplos)",
+    "conferido_em": "2026-12-20",
+    "base": "lei da reflexão e propriedades da imagem",
+    "verificar": [
+     "ângulo de incidência",
+     "ângulo de reflexão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "ee",
+   "q": "Qual tipo de espelho esférico pode concentrar raios paralelos próximos ao eixo principal?",
+   "o": [
+    "Espelho plano.",
+    "Espelho convexo.",
+    "Espelho fosco.",
+    "Espelho côncavo."
+   ],
+   "a": 3,
+   "h": "Observe a forma da superfície refletora voltada para o objeto.",
+   "e": "O espelho côncavo pode convergir raios paralelos próximos ao eixo principal.",
+   "x": {
+    "0": "Um espelho plano não concentra os raios.",
+    "1": "O convexo tende a divergir os raios refletidos.",
+    "2": "Espelho fosco descreve acabamento, não o tipo esférico."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/espelhos-esfericos/",
+    "titulo": "Espelhos esféricos: o que são, os tipos e a formação de imagens",
+    "conferido_em": "2026-12-20",
+    "base": "classificação de espelhos côncavos e convexos",
+    "verificar": [
+     "côncavos",
+     "convexos"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "rf",
+   "q": "Quando a luz passa de um meio transparente para outro, qual grandeza permanece constante na refração?",
+   "o": [
+    "Velocidade de propagação.",
+    "Comprimento de onda.",
+    "Frequência.",
+    "Direção do raio em qualquer incidência."
+   ],
+   "a": 2,
+   "h": "A velocidade pode mudar, mas a frequência é determinada pela fonte.",
+   "e": "Na refração, a frequência da luz não se altera; a velocidade e o comprimento de onda podem variar com o meio.",
+   "x": {
+    "0": "A velocidade depende do meio.",
+    "1": "O comprimento de onda muda quando a velocidade muda e a frequência fica igual.",
+    "3": "Essa grandeza permanece constante."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/refracao-da-luz/",
+    "titulo": "Refração da Luz: o que é, leis e índice",
+    "conferido_em": "2026-12-20",
+    "base": "mudança de velocidade e conservação da frequência",
+    "verificar": [
+     "frequência não será alterada",
+     "meio de propagação"
+    ]
+   },
+   "animacao": {
+    "decisao": "conceito",
+    "molde": "comparacao",
+    "a": {
+     "titulo": "Meio 1",
+     "texto": "frequência f",
+     "icone": "onda"
+    },
+    "b": {
+     "titulo": "Meio 2",
+     "texto": "frequência f",
+     "icone": "onda"
+    },
+    "legendas": [
+     "A frequência da onda luminosa se conserva",
+     "Velocidade e comprimento de onda podem mudar"
+    ]
+   }
+  },
+  {
+   "t": "ep",
+   "q": "Em um espelho plano, a distância da imagem ao espelho é:",
+   "o": [
+    "Sempre o dobro da distância do objeto.",
+    "Igual à distância do objeto ao espelho.",
+    "Sempre metade da distância do objeto.",
+    "Independente da posição do objeto."
+   ],
+   "a": 1,
+   "h": "Use a simetria da imagem em relação ao plano do espelho.",
+   "e": "A imagem fica atrás do espelho à mesma distância que o objeto está à frente dele.",
+   "x": {
+    "0": "Não há fator dois nessa distância.",
+    "2": "Essa é a relação de simetria.",
+    "3": "A distância não é reduzida à metade."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/espelhos-planos/",
+    "titulo": "Espelhos Planos: o que são e como as imagens se formam (com exemplos)",
+    "conferido_em": "2026-12-20",
+    "base": "lei da reflexão e propriedades da imagem",
+    "verificar": [
+     "ângulo de incidência",
+     "ângulo de reflexão"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  }
+ ]
+}

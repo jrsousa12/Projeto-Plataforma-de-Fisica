@@ -7,22 +7,22 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
 
 ## 0. Contexto do Projeto
 
-- **Stack**: site estático HTML/CSS/JS puro (PWA com `sw.js`), sem framework nem npm; Firebase opcional (`nuvem.js`). Ferramentas e testes em Python 3.12 + Playwright (`build/`). Publicado no GitHub Pages.
+- **Stack**: site estático HTML/CSS/JS puro (PWA com `sw.js`), sem framework; Firebase opcional (`nuvem.js`). Ferramentas e testes de navegador em Python 3.12 + Playwright (`build/`); testes unitários e de integração em Vitest + jsdom (`npm test`, `tests/`). Publicado no GitHub Pages.
 - **Comandos úteis**:
   - Build: `bash build/tudo.sh` (arquivo único, versão do cache, validação, README)
-  - Testes: `node validar-banco.js` (rápido); `cd build && python3 testes.py --mudou` (só o que mudou, durante a tarefa); `python3 testes.py` (todos, ~15 min, no fim)
+  - Testes: `npm test` (Vitest, segundos); `node validar-banco.js` (rápido); `cd build && python3 testes.py --mudou` (só o que mudou, durante a tarefa); `python3 testes.py` (todos, ~15 min, no fim)
   - Lint: `for f in *.js; do node --check "$f"; done` (só sintaxe; não há linter)
 - **Convenções**:
   - Nomes e comentários em português; arquivos com prefixo por área (`perguntas-*`, `quiz-*`, `figuras-*`).
   - Novo quiz: registrar em `quizzes.js` e rodar `node validar-banco.js`.
   - Melhorias planejadas (lista numerada): `build/IDEIAS.md`; o que vem depois de cada uma: `NOTAS.md` (Pendências).
   - **Próximas tarefas (fazer nesta ordem; ao concluir, riscar aqui e anotar em `NOTAS.md`):**
-    1. ~~Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço~~ (10/12/2026).
-    2. **Em pausa** (pedido do dono, 10/12/2026): exportar questões para o Kahoot (`build/IDEIAS.md`); combinar os termos com o dono antes de começar.
-    3. Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2 (com o item 2 em pausa, a seleção nasce aqui).
-    4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); lembrar o dono a partir de 20/11/2026, ao mostrar o projeto; plano aprovado antes de codar.
-    5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4.
-    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório `lab-*.js` com 6 abas, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
+    1. ~~Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
+    2. Exportar questões para o próprio app: formato JSON (modelo de dados) para o dono guardar em banco de dados no Brasil (`build/IDEIAS.md`); substitui a exportação para o Kahoot.
+    3. ~~Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.~~ (passou para ideias futuras em `build/IDEIAS.md`, a pedido do dono em 17/12/2026).
+    4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); criar o motor; plano aprovado antes de codar.
+    5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4; criar o motor.
+    6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório com 6 abas, hoje dentro do LAB `app-lab-*.js`, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e, no Claude Code, rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/GEMINI.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
@@ -46,7 +46,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
 - **`script.js` (~705 linhas)**: exceção tolerada por decisão do dono (13/11/2026). É o núcleo do quiz (início da rodada, `show`/`pick`, `finish`, níveis), muito ligado entre si; não dividir sem pedido do dono. Ao editar, leia só o trecho necessário.
 - **Motor de questões (`build/novas.py`)**: só os comandos; o resto fica em `build/novas_*.py`, um assunto por arquivo (`unidades`, `checagens`, `fonte`, `animacao`, `moldes`, `conceito`, `distratores`, `teoria`, `fichas`, `comum`). Calibração por área: `build/fichas/<quiz>.json` (dados, não código). Novidade vai no módulo do assunto; teste em `build/t_novas.py`.
 - **Visual (`style.css` + `estilo-*.css`)**: a ordem dos `<link>` decide qual regra vale; não reordenar. Arquivo `.css` novo: `index.html`, `editor.html` e `sw.js`. Por último: `estilo-fontes.css` (fontes embutidas em `fontes/`) e `estilo-tokens.css` (cores e fontes da identidade; vale por cima das antigas). Sem paletas (identidade única).
-- **Visual premium** (em andamento, ramo de trabalho; só vai ao ar com as 7 fases): design `docs/superpowers/specs/2026-12-24-visual-premium-design.md`; um plano por fase em `docs/superpowers/plans/`. As 7 fases feitas (24/12/2026); próximos passos e pendências em `NOTAS.md`; decisões em `docs/superpowers/decisoes-visual-premium.md`. Falta o dono testar a versão de teste e trazer os textos do Gemini (fase 7). Próxima tarefa: juntar ao `main` (24 arquivos em conflito com o trabalho paralelo; plano em `NOTAS.md`).
+- **Visual premium** (em andamento, ramo de trabalho; só vai ao ar com as 7 fases): design `docs/superpowers/specs/2026-12-24-visual-premium-design.md`; um plano por fase em `docs/superpowers/plans/`. As 7 fases feitas (24/12/2026); próximos passos e pendências em `NOTAS.md`; decisões em `docs/superpowers/decisoes-visual-premium.md`. Falta o dono testar a versão de teste e trazer os textos do Gemini (fase 7). Junção com o trabalho do `main` feita no ramo (24/12/2026; decisões em `NOTAS.md`); falta o aval do dono para publicar.
 - **Novas Funcionalidades**: Ao criar novas funcionalidades, já as estruture em módulos pequenos, seguindo o princípio da responsabilidade única.
 
 ## 2. Hierarquia de Contexto (GEMINI.md)
@@ -105,6 +105,24 @@ Nunca prossiga editando um arquivo acima do limite sem antes **perguntar** se o 
 - Este `GEMINI.md` deve permanecer **abaixo de 200 linhas**. Se crescer além disso, mova seções específicas para os `GEMINI.md` dos subdiretórios.
 - Revise este arquivo a cada mudança estrutural relevante no projeto (nova stack, novo módulo, novo fluxo de build).
 
+## 7.5. Registro da sessão atual (23/12/2026)
+
+- **Bug corrigido em `app-escolha.js`**: o loop `QuizLista.lista.forEach(function (q) {` sobrescrevia a variável `q` do parâmetro da URL (`?q=mec`), impedindo `go(q)` de receber o id correto. Renomeado para `qz`. A função `carregar(id)` foi simplificada para não depender de `QuizLista.carregar` (scripts já estão no `index.html` via `<script>`). Confirme limpar o cache do navegador antes de testar `http://localhost:8000/?q=mec`.
+- **Arquivos não versionados revisados e commitados**: `build/debug_quiz.py`, `build/test_regex.py`, `correcoes_loteC.json`, `REGISTRO-SESSION.md`, `check_js.cjs`.
+- **Commit publicado**: `b137a52` (38 arquivos, `main` → `origin/main`).
+- **Tela inicial vazia corrigida (23/12/2026, Claude Code)**: `estilo-abas.css` escondia todo `.tab-content` (a lista de assuntos e o resultado sumiam). Agora os blocos não escondem nada (`display: contents`); quem mostra telas continua sendo o `openOnly` do `script.js`. (`app-navegacao.js` saiu na junção com o visual novo, 24/12/2026: navegação só pela barra de 4 abas.) `app-escolha.js`: voltaram `BancoExtra.registrar` e `ls("pal")`, saiu a mensagem falsa "Quiz desconhecido". `package.json` sem `"type": "module"` (quebrava `build/*.py` e `tudo.sh`); `validar-banco.js` voltou a `require`. Teste: `build/t_abas.py`.
+
+### Plano — o que falta fazer (em ordem)
+
+1. **Verificar o bug corrigido**: limpar cache do navegador e testar `http://localhost:8000/?q=mec` para confirmar que o quiz carrega direto (não fica na tela de escolha).
+2. **Criar testes Vitest** para módulos sem cobertura: `nuvem.js`, `quizzes.js`, `sw.js`, `app-escolha.js`, `editor.js`, todos `app-lab-*` (13 módulos).
+3. **Fechar cobertura parcial**: `app-telas.js` (68.88%), `app-perfil.js` (98.96%), `app-relatorio.js` (92%).
+4. **Migrar `t_*.py` prioritários para Vitest**; manter `t_novas.py` e `t_questao.py`.
+5. **Atualizar `GEMINI.md`**: rodar `python3 build/gerar_gemini.py` (gera do `GEMINI.md`).
+6. **Validar README**: rodar `python3 build/gerar_readme.py --verificar`.
+7. **Rodar `npm test`**: garantir que nenhum teste quebrou (522+ testes).
+8. **Atualizar `NOTAS.md`** com decisões tomadas nesta sessão.
+
 ## 8. Motores e Automações
 
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar quando a tarefa se repete; propor ao dono antes (plano aprovado) e manter cada motor pequeno (seção 1). Usar o que já existe antes de ler arquivos:
@@ -123,7 +141,8 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Tela da pergunta**: `app-painel.js` (painel de retorno que sobe; `Painel.abrir/fechar/nova`), `fx.js` (som ligado de início; vibração `eletriz:vib`, botão `#vib`), `app-relogio.js` (barra com segundos `#tseg`); visual em `estilo-pergunta.css`; testes `t_painel.py`, `t_som.py`.
 - **Telas largas e acolhida**: `estilo-largas.css` (tablet e computador; regras do Modo projetor), `app-projetor.js` (`eletriz:proj`; resposta só em "Mostrar resposta", via `Painel.abrir` → `Projetor.segurar`), `app-acolhida.js` (abertura, boas-vindas `eletriz:bemvindo`, aviso sem internet); testes `t_largas.py`, `t_projetor.py`, `t_acolhida.py`.
 - **Textos pelo Gemini**: `build/textos_telas.py` (`conferir`/`gerar`/`aplicar`; lista em `build/textos/telas.json`; texto novo de tela entra na lista) e `build/importar_estudo.py` (resposta → `leitura-<quiz>.js`; só grava com `--conferido`, depois de conferir a física); pedidos em `docs/gemini/`; teste `t_textos.py`.
-- **Laboratório de ondas**: `lab-ondas.js` (painel; aba nova = `lab-<aba>.js` com `LabOndas.aba({...})` + `quizzes.js`); teste `build/t_lab.py`.
+- **Laboratório (LAB)**: `app-lab.js` (painel das 7 áreas; `AppLab.render/cleanup`) + um experimento por arquivo `app-lab-*.js` (`AppLabExperimentos.<id> = function(area){...; return limpar}`); Ondulatória lista os seus em `app-lab-ondulatoria.js` (inclui o Diário de sons, `app-lab-diario.js`); entra pelo botão Laboratório da tela do assunto; teste `build/t_lab.py`.
+- **Textos**: `app-textos.js` (biblioteca `#textos`, botão Textos explicativos da tela do assunto); os "Textos para ler" de cada quiz (`leitura-<quiz>.js`) ficam no `#ler` da tela do assunto.
 - **Importar de outro app** (formato trilhas): questões `build/importar_app.py` + `build/importar_app_dados.json` (tipos especiais viram múltipla escolha em `build/importar_tipos.py`; pula o já importado); textos `build/importar_leitura.py` (gera `leitura-<quiz>.js`, bloco "Textos para ler"; não editar à mão).
 - **Conferir fontes**: `python3 build/conferir_fontes.py` (todo link de `fontes.js` responde e é de site confiável).
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
@@ -135,6 +154,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Revisão em lote**: `build/revisao.py`, `build/captura_real.py ID...`.
 - **Memória**: `build/IDEIAS.md` e `NOTAS.md` (Pendências).
 - **Travas e barra**: `.claude/settings.json` + `.claude/hooks/` (bloqueia ler bancos; barra mostra % do contexto; `session-start.sh` confere Playwright e TypeScript na nuvem). Só funcionam no Claude Code: na Antigravity, seguir a trava à mão (nunca abrir nem dar `grep` nos `perguntas-*.js`).
+- **Testes Vitest**: testes unitários e de integração em `tests/` (unit/ e integration/), rodam com `npm test`. Configuração em `vitest.config.ts` e `tests/setup.ts`. Cobertura com `npm run test:coverage`. CI em `.github/workflows/validar.yml` (job `testes-vitest`).
 
 ## 9. Recursos de Apoio (usar antes de criar ou pesquisar)
 

@@ -8,8 +8,13 @@ with sync_playwright() as p:
     pg.click('#bnav [data-v=lista]') if pg.locator('#bnav [data-v=lista]').count() else pg.evaluate("document.getElementById('sopen').click()")
     pg.wait_for_timeout(300)
     pg.select_option('#sn','15'); pg.select_option('#sfm','prova'); pg.fill('#sh','Escola ATL · 1º ano A'); pg.wait_for_timeout(200)
-    print('questões:',pg.locator('.sq').count(),'| cabeçalho:', 'Escola ATL' in pg.inner_text('#sheetbody'))
+    nq=pg.locator('.sq').count(); cab='Escola ATL' in pg.inner_text('#sheetbody')
+    print('questões:',nq,'| cabeçalho:',cab)
+    assert nq==15 and cab, f'nq={nq} cab={cab}'
     print('gabarito:',pg.locator('.pb').inner_text()[:120].replace('\n',' '))
-    pg.uncheck('#sg'); print('sem gabarito:',pg.locator('.pb').count()); pg.check('#sg'); pg.uncheck('#scc')
+    assert pg.locator('.pb').count()==1
+    pg.uncheck('#sg'); sem_gab=pg.locator('.pb').count(); print('sem gabarito:',sem_gab); assert sem_gab==0
+    pg.check('#sg'); pg.uncheck('#scc')
     print('sem cálculo, questões:',pg.locator('.sq').count())
     pg.check('#scc'); pg.pdf(path='/tmp/prova.pdf',format='A4'); print('erros',errs); b.close()
+    assert not errs, f'erros={errs}'

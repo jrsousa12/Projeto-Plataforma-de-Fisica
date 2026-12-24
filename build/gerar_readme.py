@@ -10,6 +10,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["quizzes.js"], "**Lista única dos quizzes**: nome, arquivos e onde cada um guarda o progresso (veja \"Acrescentar um quiz\")"),
  (["style.css"], "Visual: base, paletas, tema minimalista e escolha do modo"),
  (["estilo-escolar.css", "estilo-extras.css", "estilo-telas.css"], "Visual, continuação (nesta ordem): visual escolar e menus; extras, cartões e animações; resultado, desempenho, fontes e cores de cada área"),
+ (["estilo-abas.css"], "Visual das abas de navegação entre telas (Quiz, Laboratório, Textos)"),
  (["script.js"], "Lógica do quiz (início da rodada, pergunta, resposta, fim da rodada, níveis)"),
  (["app-graficos.js"], "Gráficos de desempenho do histórico"),
  (["app-historico.js"], "Tela de histórico e desempenho"),
@@ -22,6 +23,9 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["app-sorteio.js"], "Sorteio das questões da rodada (áreas, nível, reforço do caderno)"),
  (["app-revisao.js"], "Rever perguntas já respondidas (botão Anterior do modo estudo)"),
  (["app-sessao.js"], "Guardar e retomar o quiz de onde parou; tela de Fontes de referência"),
+ (["app-textos.js"], "Biblioteca de textos explicativos (busca e filtros por assunto)"),
+ (["app-lab*.js"], "Laboratório por área: experimentos interativos e animações reaproveitadas"),
+ (["estilo-lab.css"], "Visual dos experimentos e animações do Laboratório"),
  (["app-telas.js"], "Navegação entre telas (endereços #nome, botão voltar, aviso de sair do quiz)"),
  (["app-relogio.js"], "Relógio do quiz (tempo da rodada, pausa e tempo por pergunta no cronometrado)"),
  (["app-resultado.js"], "Tela do resultado (nota, desempenho por área, revisão das erradas e ranking)"),
@@ -32,6 +36,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["app-compartilhar.js"], "Botão Compartilhar resultado (compartilha, copia ou mostra o texto)"),
  (["app-meta.js"], "Meta diária de questões"),
  (["app-nav.js"], "Barra de navegação inferior e seleção de áreas"),
+ (["app-navegacao.js"], "Navegação entre abas (Quiz, Laboratório e Textos)"),
  (["app-escolha.js"], "Tela de escolha do quiz e início (?q=...)"),
  (["app-subscritos.js"], "Subscritos nas temperaturas (TC, TF, TK)"),
  (["app-sombra.js"], "Sombra da barra superior ao rolar"),
@@ -81,6 +86,8 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["fontes.js"], "Lista de fontes de referência (botão FONTE e tela Fontes)"),
  (["banco-extra.js", "banco-proprio.js", "editor.html", "editor.js", "editor.css"], "Editor de questões; `banco-proprio.js` leva as perguntas próprias aos alunos"),
  (["validar-banco.js"], "Confere os bancos de perguntas (ids repetidos, gabarito, alternativas, áreas) e a lista quizzes.js"),
+ (["check_js.cjs"], "Confere a sintaxe dos .js no computador do dono (Windows); na nuvem, usar o laço com node --check"),
+ (["REGISTRO-SESSION.md"], "Registro de uma sessão de trabalho (correção do app-escolha.js, 23/12/2026)"),
  ([".claude/settings.json", ".claude/hooks/*.sh"], "Configuração do Claude Code: trava que impede ler os bancos direto, barra com o uso do contexto e conferência das ferramentas ao abrir uma sessão na nuvem"),
  ([".claude/skills/protocolo-token/*.md"], "Comando /protocolo-token: regras de economia de tokens e receitas (motores, travas) para aplicar em qualquer projeto"),
  ([".agents/workflows/*.md"], "Comandos da Antigravity (Gemini): /protocolo-token; as regras do projeto ficam em GEMINI.md, gerado do CLAUDE.md por build/gerar_gemini.py"),
@@ -90,11 +97,15 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["fx.js"], "Som, vibração e confete"),
  (["eq.js"], "Mostra divisões \"a / b\" como fração empilhada (explicações, dicas, cartões e animações)"),
  (["manifest.webmanifest", "sw.js", "icon-*.png", "icon.svg"], "Instalação no celular e uso sem internet"),
+ (["package.json", "package-lock.json", "vitest.config.ts"], "Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração"),
+ (["tests/setup.ts", "tests/utils/*.ts", "tests/fixtures/*.ts"], "Testes Vitest: ajudantes (DOM simulado, banco de teste e mocks globais)"),
+ (["tests/unit/*.test.ts"], "Testes Vitest unitários dos módulos do quiz"),
+ (["tests/integration/*.test.ts"], "Testes Vitest de integração entre módulos (rodada, relógio, caderno, histórico)"),
 ]
 def arquivos():
     r = []
     for raiz, ds, fs in os.walk(APP):
-        ds[:] = [d for d in ds if d not in (".git", "__pycache__") and not (raiz == APP and d in ("build", "docs", ".superpowers"))]  # ferramentas e documentos, não o app
+        ds[:] = [d for d in ds if d not in (".git", "__pycache__", "node_modules", "coverage", ".vscode") and not (raiz == APP and d in ("build", "docs", ".superpowers", "tests"))]  # ferramentas, documentos e pastas geradas, não o app
         for f in fs:
             rel = os.path.relpath(os.path.join(raiz, f), APP).replace(os.sep, "/")
             if rel not in ("README.md", ".gitignore", "CLAUDE.md", "GEMINI.md", "NOTAS.md") and not f.startswith("_") and not f.endswith(".pyc"): r.append(rel)

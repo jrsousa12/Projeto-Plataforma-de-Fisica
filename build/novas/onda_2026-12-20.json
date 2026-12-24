@@ -1,0 +1,194 @@
+{
+ "quiz": "onda",
+ "areas": {
+  "on": "Ondas e grandezas",
+  "vs": "Velocidade do som",
+  "qs": "Qualidades do som",
+  "db": "Intensidade e decibéis",
+  "ec": "Eco, reverberação e reforço",
+  "fn": "Fenômenos ondulatórios",
+  "dp": "Efeito Doppler e onda de choque",
+  "oe": "Ondas estacionárias",
+  "cv": "Cordas vibrantes",
+  "ts": "Tubos sonoros",
+  "cn": "Cientistas e história"
+ },
+ "questoes": [
+  {
+   "t": "on",
+   "q": "Em uma onda, o que é transportado de um ponto a outro sem transporte líquido de matéria?",
+   "o": [
+    "Energia.",
+    "Matéria em repouso.",
+    "A fonte que produziu a onda.",
+    "Apenas a amplitude."
+   ],
+   "a": 0,
+   "h": "Distinga o que a perturbação leva do que permanece no meio.",
+   "e": "Ondas propagam energia sem transportar matéria de forma líquida junto com a perturbação.",
+   "x": {
+    "1": "Essa é a grandeza transportada pela onda.",
+    "2": "O meio pode oscilar, mas não é levado junto em bloco.",
+    "3": "A fonte não acompanha a propagação."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas/",
+    "titulo": "Ondas",
+    "conferido_em": "2026-12-20",
+    "base": "transporte de energia e grandezas ondulatórias",
+    "verificar": [
+     "sem transporte de matéria",
+     "comprimento de onda"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "qs",
+   "q": "Por que o som é classificado como onda mecânica?",
+   "o": [
+    "Porque se propaga no vácuo sem interação com matéria.",
+    "Porque sua frequência é sempre constante.",
+    "Porque precisa de um meio material para se propagar.",
+    "Porque é uma onda eletromagnética transversal."
+   ],
+   "a": 2,
+   "h": "Compare o som com a luz quanto à necessidade de meio.",
+   "e": "O som é uma onda mecânica e precisa de um meio material para se propagar.",
+   "x": {
+    "0": "O som não se propaga no vácuo.",
+    "1": "Frequência constante não define uma onda mecânica.",
+    "3": "Essa é a propriedade definidora."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas Sonoras",
+    "conferido_em": "2026-12-20",
+    "base": "natureza mecânica e frequência audível",
+    "verificar": [
+     "ondas mecânicas",
+     "20 Hz"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "qs",
+   "q": "A sensação de som mais agudo está associada principalmente a uma:",
+   "o": [
+    "Amplitude menor.",
+    "Frequência maior.",
+    "Velocidade menor em qualquer meio.",
+    "Intensidade nula."
+   ],
+   "a": 1,
+   "h": "Altura sonora não é o mesmo que intensidade.",
+   "e": "A altura do som está relacionada à frequência: frequências maiores são percebidas como sons mais agudos.",
+   "x": {
+    "0": "Amplitude está mais relacionada à intensidade.",
+    "2": "Essa relação determina a altura sonora.",
+    "3": "A velocidade depende do meio, não define por si só o agudo."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-sonoras/",
+    "titulo": "Ondas Sonoras",
+    "conferido_em": "2026-12-20",
+    "base": "natureza mecânica e frequência audível",
+    "verificar": [
+     "ondas mecânicas",
+     "20 Hz"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "on",
+   "q": "O comprimento de onda é a distância entre:",
+   "o": [
+    "Duas cristas consecutivas ou dois vales consecutivos.",
+    "Uma crista e a crista seguinte de outra onda diferente.",
+    "A fonte e o primeiro ponto do meio.",
+    "Dois pontos quaisquer, mesmo sem repetição de fase."
+   ],
+   "a": 0,
+   "h": "Procure pontos consecutivos que estejam na mesma fase.",
+   "e": "O comprimento de onda λ é a distância entre duas cristas sucessivas ou dois vales sucessivos.",
+   "x": {
+    "1": "Essa é a definição de comprimento de onda.",
+    "2": "A medida é feita na mesma onda.",
+    "3": "A distância depende da posição da fonte e não define λ."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas/",
+    "titulo": "Ondas",
+    "conferido_em": "2026-12-20",
+    "base": "transporte de energia e grandezas ondulatórias",
+    "verificar": [
+     "sem transporte de matéria",
+     "comprimento de onda"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "Questão de definição ou lei, sem processo físico temporal a ilustrar."
+   }
+  },
+  {
+   "t": "on",
+   "q": "Uma onda tem comprimento de onda de 0,8 m e frequência de 5 Hz. Qual é sua velocidade de propagação?",
+   "o": "auto",
+   "c": 1,
+   "h": "Use a relação entre velocidade, comprimento de onda e frequência.",
+   "e": "v = λf = 0,8 m × 5 Hz = 4 m/s.",
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas/",
+    "titulo": "Ondas",
+    "conferido_em": "2026-12-20",
+    "base": "transporte de energia e grandezas ondulatórias",
+    "verificar": [
+     "sem transporte de matéria",
+     "comprimento de onda"
+    ]
+   },
+   "calc": {
+    "vars": {
+     "lambda": "0.8 m",
+     "f": "5 Hz"
+    },
+    "expr": "lambda*f",
+    "expr2": "f*lambda",
+    "unidade": "m/s",
+    "tol": 0.005,
+    "simbolo": "v",
+    "formula": "v = λf",
+    "rotulos": {
+     "lambda": "λ",
+     "f": "f"
+    }
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   }
+  }
+ ]
+}

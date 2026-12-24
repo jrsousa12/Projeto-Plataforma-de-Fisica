@@ -29,6 +29,8 @@
         "figuras-animq-conceito.js",
         "figuras-fenomeno-base.js",
         "figuras-fenomeno-eletro.js",
+        "app-lab-circuitos.js",
+        "app-lab-campos.js"
       ],
     },
     {
@@ -85,14 +87,6 @@
         "perguntas-onda.js",
         "quiz-onda.js",
         "leitura-onda.js",
-        "lab-ondas.js",
-        "lab-audio.js",
-        "lab-osciloscopio.js",
-        "lab-meios.js",
-        "lab-ressonancia.js",
-        "lab-fenomeno.js",
-        "lab-meusom.js",
-        "lab-diario.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",

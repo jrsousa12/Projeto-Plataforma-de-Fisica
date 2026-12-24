@@ -26,17 +26,29 @@ with sync_playwright() as p:
     t=A.inner_text('#perfilbox');print('A: tem O que melhorar:','O que melhorar' in t,'| treinar piores:',A.locator('#trpior').count());A.screenshot(path='/tmp/conta.png',full_page=True)
     A.click('#bnav [data-aba=perfil]');A.wait_for_timeout(300)
     A.fill('#ncod','abcd-2345');A.click('#nent');A.wait_for_timeout(1200);print('A entrar:',A.inner_text('#nmsg'))
-    bkA=A.evaluate("localStorage.getItem('fluidos:book')");print('A caderno:',len(json.loads(bkA)) if bkA else 0)
+    bkA=A.evaluate("localStorage.getItem('fluidos:book')");bkAn=len(json.loads(bkA)) if bkA else 0
+    print('A caderno:',bkAn)
+    assert nA>0 and bkAn>0, f'A sem dados locais: nA={nA} bkAn={bkAn}'
     A.wait_for_timeout(500)
     docs=json.loads(urllib.request.urlopen(FB+'/__docs').read());print('documentos na nuvem:',list(docs.keys()))
+    assert len(docs)>0, 'nenhum documento gravado na nuvem simulada'
     # aparelho B (vazio) entra com o mesmo código
     cB,Bp=novo();Bp.goto(B+'index.html?q=fluidos');Bp.wait_for_timeout(400);Bp.click('#bnav [data-aba=perfil]');Bp.wait_for_timeout(300)
     Bp.fill('#ncod','ABCD2345');Bp.click('#nent');Bp.wait_for_timeout(1500);print('B entrar:',Bp.inner_text('#nmsg') if Bp.locator('#nmsg').count() else '(tela recarregada)')
-    print('B perfil:',Bp.evaluate("Object.keys(JSON.parse(localStorage.getItem('eletriz:perfil')||'{}')).length"),'| caderno:',len(json.loads(Bp.evaluate("localStorage.getItem('fluidos:book')||'{}'"))),'| hist:',len(json.loads(Bp.evaluate("localStorage.getItem('fluidos:hist')||'[]'"))))
+    nB=Bp.evaluate("Object.keys(JSON.parse(localStorage.getItem('eletriz:perfil')||'{}')).length")
+    bkB=len(json.loads(Bp.evaluate("localStorage.getItem('fluidos:book')||'{}'")))
+    hB=len(json.loads(Bp.evaluate("localStorage.getItem('fluidos:hist')||'[]'")))
+    print('B perfil:',nB,'| caderno:',bkB,'| hist:',hB)
+    assert nB==nA and bkB==bkAn, f'B não sincronizou dados de A: nB={nB}/{nA} bkB={bkB}/{bkAn}'
     # código errado em outro usuário não vê dados
     cC,C=novo();C.goto(B+'index.html?q=fluidos');C.wait_for_timeout(400);C.click('#bnav [data-aba=perfil]');C.fill('#ncod','ZZZZ-9999');C.click('#nent');C.wait_for_timeout(1200)
-    print('C (outro código) perfil vazio:',C.evaluate("localStorage.getItem('eletriz:perfil')")in(None,'{}'))
+    c_vazio=C.evaluate("localStorage.getItem('eletriz:perfil')")in(None,'{}')
+    print('C (outro código) perfil vazio:',c_vazio)
+    assert c_vazio, 'outro código não deveria ver dados de A'
     # sem configuração
     cD,D=novo('window.NUVEM_CONFIG={apiKey:"",projectId:""};');D.goto(B+'index.html?q=fluidos');D.wait_for_timeout(400);D.click('#bnav [data-aba=perfil]');D.wait_for_timeout(300)
-    print('D sem config, sem campo de código:',D.locator('#ncod').count()==0)
+    sem_cfg=D.locator('#ncod').count()==0
+    print('D sem config, sem campo de código:',sem_cfg)
+    assert sem_cfg, 'sem config não deveria mostrar campo #ncod'
     print('erros',errs);b.close()
+    assert not errs, f'erros={errs}'
