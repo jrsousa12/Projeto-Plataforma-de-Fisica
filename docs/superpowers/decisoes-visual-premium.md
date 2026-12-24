@@ -89,3 +89,7 @@ Juntado dos registros de cada fase (24/12/2026). "Ruling" = decisão que o Claud
 - Task 1: Ruling: o aplicar avisa e segue (não para no primeiro erro), e atualiza telas.json com o texto novo — custo: o dono precisa ler os avisos.
 - Task 2: Ruling: código do importar_estudo.py escrito antes do teste; teste rodado em seguida e passou de primeira — custo: RED não observado.
 - Task 2: Ruling: 'Equação:' entra como parágrafo comum (o formato de leitura não tem bloco de equação) — custo: equação sem destaque visual.
+
+## depois do fechamento
+- Conferência visual no tema escuro e no celular (pulada no fechamento da fase 6): cartão de boas-vindas e aviso sem internet quase sumiam no fundo escuro; ganharam contorno (commit 276cc27; `t_acolhida` e `t_estilo` ok).
+- Bateria completa não foi repetida depois dos últimos ajustes (só os testes ligados ao que mudou); repetir antes de ir ao `main`.
