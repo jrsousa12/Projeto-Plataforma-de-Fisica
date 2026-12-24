@@ -42,7 +42,8 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
 - **Exceções Toleradas** (pouco acima de 300 linhas; dividir só se a tarefa exigir mexer muito neles): `editor.js`, `nuvem.js`, `figuras-animq-eletro.js`, `figuras-animq-fluidos2.js`.
 - **`script.js` (~705 linhas)**: exceção tolerada por decisão do dono (13/11/2026). É o núcleo do quiz (início da rodada, `show`/`pick`, `finish`, níveis), muito ligado entre si; não dividir sem pedido do dono. Ao editar, leia só o trecho necessário.
 - **Motor de questões (`build/novas.py`)**: só os comandos; o resto fica em `build/novas_*.py`, um assunto por arquivo (`unidades`, `checagens`, `fonte`, `animacao`, `moldes`, `conceito`, `distratores`, `teoria`, `fichas`, `comum`). Calibração por área: `build/fichas/<quiz>.json` (dados, não código). Novidade vai no módulo do assunto; teste em `build/t_novas.py`.
-- **Visual (`style.css` + `estilo-*.css`)**: a ordem dos `<link>` decide qual regra vale; não reordenar. Arquivo `.css` novo: `index.html`, `editor.html` e `sw.js`.
+- **Visual (`style.css` + `estilo-*.css`)**: a ordem dos `<link>` decide qual regra vale; não reordenar. Arquivo `.css` novo: `index.html`, `editor.html` e `sw.js`. Por último: `estilo-fontes.css` (fontes embutidas em `fontes/`) e `estilo-tokens.css` (cores e fontes da identidade; vale por cima das antigas). Sem paletas (identidade única).
+- **Visual premium** (em andamento, ramo de trabalho; só vai ao ar com as 7 fases): design `docs/superpowers/specs/2026-12-24-visual-premium-design.md`; um plano por fase em `docs/superpowers/plans/`. Fase 1 (base) feita.
 - **Novas Funcionalidades**: Ao criar novas funcionalidades, já as estruture em módulos pequenos, seguindo o princípio da responsabilidade única.
 
 ## 2. Hierarquia de Contexto (CLAUDE.md)
@@ -111,6 +112,8 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Moldes e kit**: `figuras-anim-kit.js` + moldes (`build/CLAUDE.md`); nunca recopiar peças.
 - **Catálogo**: `build/CENAS.md` (gerado por `build/catalogo_cenas.js`): achar cena sem abrir `figuras-animq-*.js`.
 - **Questão única**: `build/questao.py` (mostrar, buscar e alterar uma questão sem abrir o banco).
+- **Ícones**: `build/gerar_icones.py` (Lucide → `icones.js`; nomes em `build/icones.json`); usar `Icone('nome')` no JS e `<span data-ic="nome">` no HTML; nada de emoji na interface. Teste `build/t_icones.py`.
+- **Fontes e selos**: `build/baixar_fontes.sh` (fontes OFL); `build/selos/gerar_centros.py` (centros dos selos em SVG; molduras em `build/selos/`).
 - **Laboratório de ondas**: `lab-ondas.js` (painel; aba nova = `lab-<aba>.js` com `LabOndas.aba({...})` + `quizzes.js`); teste `build/t_lab.py`.
 - **Importar de outro app** (formato trilhas): questões `build/importar_app.py` + `build/importar_app_dados.json` (tipos especiais viram múltipla escolha em `build/importar_tipos.py`; pula o já importado); textos `build/importar_leitura.py` (gera `leitura-<quiz>.js`, bloco "Textos para ler"; não editar à mão).
 - **Conferir fontes**: `python3 build/conferir_fontes.py` (todo link de `fontes.js` responde e é de site confiável).
