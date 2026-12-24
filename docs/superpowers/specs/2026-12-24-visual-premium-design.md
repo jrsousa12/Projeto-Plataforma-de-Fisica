@@ -7,7 +7,7 @@ Página do visual novo (privada do dono): https://claude.ai/artifact/MVNYzAojSPs
 O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero.
 
 ## Roteiro dos blocos
-1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (pedidos ao Gemini) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
+1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (fechado) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
 
 ## Bloco 1: sensação geral (fechado)
 - Estilo "Mistura": base limpa e espaçosa (Brilliant), cor e carinho em pontos certos (Duolingo), progresso em anéis (Apple Fitness).
@@ -53,3 +53,8 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 - Uso real: principalmente celular; às vezes projetor na sala. O dono quer o visual otimizado para todas as telas.
 - Celular: como desenhado. Tablet: barra embaixo, assuntos em 3 colunas, mais respiro. Computador: barra vira coluna fixa à esquerda; Início em duas colunas (anéis e sugestão | assuntos em 3–4 colunas); pergunta em coluna central (~70 letras por linha); painel de retorno vira cartão abaixo das alternativas.
 - Modo projetor (aprovado): botão no Perfil e na tela do assunto; letra bem maior; sempre claro com contraste reforçado; esconde apelido, anéis, sequência e selos; retorno só aparece ao tocar "Mostrar resposta".
+
+## Bloco 8: textos das telas (fechado)
+- Caminho: script reúne todos os textos da interface (onde aparece, texto atual, tamanho máximo) → gera `docs/gemini/pedidos-textos-telas.md` (FAÇA/NÃO FAÇA + lista para preencher) → o dono cola no Gemini → outro script aplica a lista devolvida no app.
+- Tom (aprovado): próximo e direto, um pouco de humor, sem gírias; público amplo (alunos que não conhecem o dono). "Você", PT-BR, neutro quanto a gênero; humor leve, de preferência com física, nunca às custas do aluno; sem piada interna, regionalismo ou ironia; física certa até na piada; frases curtas; sem emojis.
+- Exemplos aprovados: "Isso! Resposta certa." · "Em sequência! Nem a inércia te para." · "Quase! A certa é a B. Veja por quê:" · "Perfeito! Rendimento de 100%, coisa que nenhuma máquina térmica consegue." · "Toda grande descoberta começou com muitas tentativas. Vamos revisar?" · "Nenhum erro guardado. Por enquanto, tudo em equilíbrio." · "Sem internet, mas tudo continua funcionando." · Boas-vindas: "Que bom ter você aqui. Vamos colocar a física em movimento?" ("Bora" trocado por "Vamos" para cumprir o "sem gírias").
