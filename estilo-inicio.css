@@ -65,3 +65,9 @@
 .offline[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.abertura,.abertura .ic{animation:none;transition:none}}
 @media (min-width:1024px){#landing>.bemvindo{grid-column:1/-1}}
+/* Textos para ler (app-leitura.js) */
+#ler .lcont{margin-left:auto;padding-left:8px;font-size:.8rem;font-weight:600;color:var(--muted)}
+#ler .llida{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--acc-soft,rgba(91,75,255,.12));color:var(--acc);font-size:.75rem;font-weight:700}
+#ler .llida .ic{width:14px;height:14px}
+#ler .lrod{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+#ler .lrod .btn{flex:1 1 180px;min-height:48px}
