@@ -1,7 +1,7 @@
 # Visual premium: decisões do planejamento (rascunho)
 
 Rascunho vivo, atualizado a cada bloco do planejamento com o dono. Vira o documento de design quando o planejamento terminar.
-Telas de exemplo (privadas do dono): https://claude.ai/artifact/7JqKTrWjKY9v4qD4Fk3gno
+Página do visual novo (privada do dono): https://claude.ai/artifact/MVNYzAojSPst63TAjJVcsx (substitui a primeira prévia em quadro, que o dono achou ruim).
 
 ## Por quê
 O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero.
