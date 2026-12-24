@@ -21,11 +21,11 @@ with sync_playwright() as p:
         if pg.locator('#next:not(.hidden)').count(): pg.locator('#next').click();pg.wait_for_timeout(80)
     pg.wait_for_timeout(300)
     pg.evaluate("document.getElementById('homebtn').click()");pg.wait_for_timeout(200)
-    pg.click('#bopen');pg.wait_for_timeout(300)
+    pg.eval_on_selector('#bopen','b=>b.click()');pg.wait_for_timeout(300)
     n=pg.locator('#bookbody .rv').count();print('erros no caderno:',n)
     pg.click('#btrain');pg.wait_for_timeout(300);print('treino dos erros iniciou:',pg.locator('#quiz:not(.hidden)').count())
     pg.goto('about:blank');pg.goto(B+'index.html?q=eletro');pg.evaluate("(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(!/sess$/.test(k))o.call(this,k,v)};Object.keys(localStorage).filter(k=>/sess$/.test(k)).forEach(k=>localStorage.removeItem(k))})()");pg.goto(B+'index.html?q=eletro');pg.wait_for_timeout(500)
-    pg.click('#hopen');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
+    pg.eval_on_selector('#hopen','b=>b.click()');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
     pg.wait_for_timeout(300);t=pg.inner_text('#perfilbox') if pg.locator('#perfilbox').count() else '';print('perfil sem nuvem:','nuvem' not in t.lower(), '| tem treino adaptativo:','adaptativo' in t.lower())
     ext=[u for u in reqs if not u.startswith(B) and not u.startswith('data:')];print('requisições externas:',ext)
     # editor -> arquivo para alunos

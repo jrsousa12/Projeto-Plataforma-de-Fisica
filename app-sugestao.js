@@ -52,7 +52,7 @@
       if (n && (!mais || n > mais.n)) mais = { q: q, n: n };
     });
     if (mais)
-      return { t: "Revise seus erros", s: mais.n + (mais.n === 1 ? " erro" : " erros") + " guardados em " + mais.q.nome + ".", ic: "revisar", id: mais.q.id, h: "revisar", bt: "Revisar agora" };
+      return { t: "Revise seus erros", s: mais.n + (mais.n === 1 ? " erro guardado" : " erros guardados") + " em " + mais.q.nome + ".", ic: "revisar", id: mais.q.id, h: "revisar", bt: "Revisar agora" };
     var P = ler("eletriz:perfil") || {},
       novo = L.filter(function (q) {
         for (k in P) if (k.charAt(0) === q.letra) return false;

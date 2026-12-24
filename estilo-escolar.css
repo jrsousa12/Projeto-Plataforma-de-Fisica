@@ -66,7 +66,7 @@ body:has(#home.hidden) .hero h1{font-size:1.15rem;color:#fff}
 .modes{gap:12px}
 .modes .btn,:root .modes .btn:not(.alt),:root[data-theme] .modes .btn:not(.alt){background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px;padding:14px 40px 14px 62px;position:relative;min-height:64px}
 .modes .btn::before{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;content:none}
-#go::before{content:none;background:#dbeafe}#go2::before{content:"⏱️";background:#ffedd5}
+#go::before{content:none;background:#dbeafe}#go2::before{content:none;background:#ffedd5}
 .modes .btn::after{color:var(--acc);font-weight:800}@media (hover:hover){
 .modes .btn:hover{border-color:var(--acc)}}
 .modes .btn small{color:var(--muted);font-weight:600}

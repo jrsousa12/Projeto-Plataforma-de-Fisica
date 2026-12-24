@@ -18,6 +18,7 @@ REGRAS = [
     (r'^app-revisar\.js$', ['t_revisar.py']),
     (r'^app-(aneis|meta)\.js$', ['t_aneis.py', 't_novo2.py']),
     (r'^app-sugestao\.js$', ['t_sugestao.py']),
+    (r'^app-assunto\.js$', ['t_assunto.py']),
     (r'^estilo-inicio\.css$', ['t_icones.py', 't_estilo.py']),
     (r'^app-(desempenho|historico)\.js$', ['t_desempenho.py', 't_hist.py', 't_perfil.py']),
     (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),

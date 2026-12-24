@@ -9,10 +9,10 @@ with sync_playwright() as p:
     ctx=b.new_context(viewport={'width':400,'height':820});errs=[]
     pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B+'index.html');pg.wait_for_timeout(1200)
-    ck(pg.locator('#metabar').is_visible(),'meta visível')
-    ck('0 de 10' in pg.inner_text('#metabar .mt'),'meta 0 de 10')
+    ck(pg.locator('#aneis').is_visible(),'meta visível')
+    ck('0 de 10' in pg.inner_text('#aneis [data-anel=meta]'),'meta 0 de 10')
     pg.click('#bnav [data-aba=perfil]');pg.locator('#perfil button[data-g="5"]').click();pg.click('#bnav [data-aba=inicio]')
-    ck('de 5' in pg.inner_text('#metabar .mt'),'meta muda p/ 5')
+    ck('de 5' in pg.inner_text('#aneis [data-anel=meta]'),'meta muda p/ 5')
     # offline pronto
     pg.wait_for_timeout(1500)
     ck('Pronto' in pg.inner_text('#offl'),'aviso offline pronto: '+pg.inner_text('#offl'))
@@ -20,7 +20,7 @@ with sync_playwright() as p:
     # nível
     ck(pg.locator('#lvs button').count()==4,'4 botões de nível')
     tot=[pg.locator('#lvs button').nth(k).inner_text() for k in range(4)];print(tot)
-    pg.locator('#lvs button').nth(3).click()
+    pg.evaluate("document.getElementById('ajuste').open=true");pg.locator('#lvs button').nth(3).click()
     pg.locator('#go').click();pg.wait_for_timeout(300)
     ns=pg.evaluate("__qz('order.map(function(k){return Q[k].n})')")
     ck(all(n==3 for n in ns),'só difíceis '+str(ns))

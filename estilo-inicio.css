@@ -1,12 +1,14 @@
 /* Tela inicial (cartões de assunto, anéis, sugestão) e tela do assunto (visual premium, fase 3). Só tokens. */
-#landing .tcard{display:flex;align-items:center;gap:14px}
 #landing [data-q]::before{display:none}
-#landing .tic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
-#landing .tic .ic{width:26px;height:26px}
+.modes .btn .tic,.modes .btn .mic{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+#landing .tic{color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.modes .btn .tic .ic,.modes .btn .mic .ic{width:22px;height:22px}
+#go .mic{color:var(--roxo);background:color-mix(in srgb,var(--roxo) 12%,var(--card))}#go2 .mic{color:#C2410C;background:color-mix(in srgb,#F97316 14%,var(--card))}#mopen .mic{color:var(--menta);background:color-mix(in srgb,var(--menta) 14%,var(--card))}
+#go::before,#go2::before,#mopen::before{content:none!important}
 .hero h1 .ic{width:.95em;height:.95em;vertical-align:-.1em}
 .tm .ic.bronze{color:#B4703A}.tm .ic.prata{color:#8A93A6}.tm .ic.ouro{color:var(--ouro)}
 /* quadro de anéis */
-#landing #metabar .mt,#landing #metabar .mpb,#landing #metabar .ms,#landing #seqbar{display:none}
+#landing #metabar,#landing #seqbar{display:none!important}
 .aneis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--deep);border-radius:22px;padding:16px 8px 14px;margin:2px 0 14px}
 .anel{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;font:inherit;padding:4px;border-radius:16px;min-height:44px;cursor:pointer}
 .anel svg{width:78px;height:78px}
@@ -17,11 +19,29 @@
 .anel:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.anel .af{transition:none}}
 /* cartão Continuar / Sugestão do dia */
-.sugestao{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 16px;box-shadow:0 2px 0 color-mix(in srgb,var(--roxo) 14%,transparent)}
+.sugestao{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 16px;box-shadow:0 2px 0 color-mix(in srgb,var(--roxo) 14%,transparent)}
 .sugestao:empty{display:none}
 .sgic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none;color:var(--roxo);background:color-mix(in srgb,var(--roxo) 12%,var(--card))}
 .sgtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .sgtx small{color:var(--roxo);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem}
 .sgtx b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1rem;line-height:1.25}
 .sgtx span{color:var(--muted);font-size:.85rem;line-height:1.3}
-.sugestao .btn{flex:none;min-height:44px;padding:0 16px;width:auto;margin:0}
+.sugestao .btn{grid-column:1/-1;min-height:44px;padding:0 16px;width:100%;margin:0}
+/* tela do assunto */
+.atopo{display:flex;align-items:center;gap:12px;margin:-4px 0 12px;padding:14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--assunto),color-mix(in srgb,var(--assunto) 70%,#000))}
+.atopo:empty{display:none}
+.atic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;flex:none;background:rgb(255 255 255 / .18)}
+.atic .ic{width:26px;height:26px}
+.attx{flex:1;min-width:0;display:flex;flex-direction:column}
+.attx b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.15rem}
+.attx small{opacity:.88;font-size:.8rem}
+.atanel{position:relative;width:56px;height:56px;flex:none}
+.atanel svg{width:56px;height:56px}
+.atanel .ab{fill:none;stroke:rgb(255 255 255 / .25);stroke-width:6}
+.atanel .af{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}
+.atanel b{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+#home .ajuste{margin:12px 0 4px;border:1px solid var(--line);border-radius:16px;padding:0 12px}
+#home .ajuste summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none}
+#home .ajuste summary::-webkit-details-marker{display:none}
+#home .ajuste summary .cnt{margin:0 0 0 auto;font-weight:500;color:var(--muted);font-size:.8rem;text-transform:none;letter-spacing:0;white-space:nowrap}
+#home .ajuste[open]{padding-bottom:12px}

@@ -11,6 +11,7 @@ with sync_playwright() as p:
         pg.goto('http://localhost:8123/index.html?q='+q); pg.wait_for_timeout(500)
         areas=pg.evaluate("[...document.querySelectorAll('#chips [data-a]')].map(b=>b.getAttribute('data-a'))")
         alvo=areas[-1]
+        pg.evaluate("document.getElementById('ajuste').open=true")
         for a in areas[:-1]: pg.click('#chips [data-a="%s"]'%a)
         pg.evaluate("document.getElementById('sopen').click()"); pg.wait_for_timeout(400)
         pg.select_option('#sn','15'); pg.wait_for_timeout(300)

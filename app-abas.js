@@ -102,6 +102,7 @@
       if ((SEC[v] || v === "areas") && q.ir && !(q.rodando && q.rodando())) q.ir(v);
       inicial = A.depois = "";
       marcar();
+      if (window.Assunto) Assunto.desenhar(q);
       if (window.Sugestao) Sugestao.retomarSePedido();
     },
   });

@@ -17,7 +17,7 @@ with sync_playwright() as p:
             if pg.locator('#next:not(.hidden)').count(): pg.locator('#next').click();pg.wait_for_timeout(80)
         pg.wait_for_timeout(300)
     def desemp(pg):
-        pg.goto('about:blank');pg.goto(B+'index.html?q=fluidos');pg.evaluate("(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(!/sess$/.test(k))o.call(this,k,v)};Object.keys(localStorage).filter(k=>/sess$/.test(k)).forEach(k=>localStorage.removeItem(k))})()");pg.goto(B+'index.html?q=fluidos');pg.wait_for_timeout(500);pg.click('#hopen');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
+        pg.goto('about:blank');pg.goto(B+'index.html?q=fluidos');pg.evaluate("(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(!/sess$/.test(k))o.call(this,k,v)};Object.keys(localStorage).filter(k=>/sess$/.test(k)).forEach(k=>localStorage.removeItem(k))})()");pg.goto(B+'index.html?q=fluidos');pg.wait_for_timeout(500);pg.eval_on_selector('#hopen','b=>b.click()');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
     # aparelho A
     cA,A=novo();A.goto(B+'index.html?q=fluidos');A.wait_for_timeout(500);jogar(A);jogar_ok=True
     A.evaluate("document.getElementById('homebtn').click()");A.wait_for_timeout(200)

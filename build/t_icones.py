@@ -16,7 +16,7 @@ for f in [RAIZ + 'index.html', RAIZ + 'script.js'] + glob.glob(RAIZ + 'app-*.js'
 # nem nos .css (content:"…"); ficam só ✓ ✕ ✎ (sinais de texto)
 for f in glob.glob(RAIZ + '*.css'):
     for m in re.finditer(r'content:"([^"]*)"', open(f, encoding='utf-8').read()):
-        resto = set(re.findall('[\U0001F300-\U0001FAFF\u2600-\u27BF]', m.group(1))) - set('✓✕✎')
+        resto = set(re.findall('[\U0001F300-\U0001FAFF\u2300-\u23FF\u2600-\u27BF]', m.group(1))) - set('✓✕✎')
         assert not resto, (os.path.basename(f), m.group(0))
 with sync_playwright() as p:
     b = abrir(p); errs = []; avisos = []

@@ -31,7 +31,7 @@ with sync_playwright() as p:
     pg.locator('details.sum:not(#ler)').scroll_into_view_if_needed();pg.screenshot(path='/tmp/m3.png')
     ck(pg.locator('#ler').is_hidden(),'quiz sem textos: bloco de leitura oculto')
     # cartões
-    pg.locator('#fopen').click();pg.wait_for_timeout(200)
+    pg.eval_on_selector('#fopen','b=>b.click()');pg.wait_for_timeout(200)
     t0=pg.inner_text('#cc');pg.click('#cflip');pg.wait_for_timeout(250)
     pg.screenshot(path='/tmp/m4.png')
     pg.wait_for_timeout(600)
@@ -42,7 +42,7 @@ with sync_playwright() as p:
     # desempenho
     pg.evaluate("h=>localStorage.setItem('eletriz:hist',JSON.stringify(h))",hist)
     pg.reload();pg.wait_for_timeout(700)
-    pg.locator('#hopen').click();pg.wait_for_timeout(900)
+    pg.eval_on_selector('#hopen','b=>b.click()');pg.wait_for_timeout(900)
     ck(pg.locator('#histbody .gr svg').count()>=2,'gráficos '+str(pg.locator('#histbody .gr svg').count()))
     pg.screenshot(path='/tmp/m5.png',full_page=True)
     # textos para ler (leitura-onda.js)
