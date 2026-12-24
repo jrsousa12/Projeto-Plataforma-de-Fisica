@@ -146,7 +146,7 @@
               if (/^[a-z]{1,4}$/.test(k) && Array.isArray(v))
                 a2[k] = [Math.max(0, Math.round(+v[0]) || 0), Math.max(0, Math.round(+v[1]) || 0)];
             });
-          hs[+x.d] = { d: +x.d, a: a2, s: Math.max(0, Math.round(+x.s) || 0), n: Math.max(0, Math.round(+x.n) || 0) };
+          hs[+x.d] = { d: +x.d, a: a2, s: Math.max(0, Math.round(+x.s * 2) / 2 || 0), n: Math.max(0, Math.round(+x.n) || 0) };
         });
       });
       r.q[p] = {

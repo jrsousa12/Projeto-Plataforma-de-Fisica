@@ -58,7 +58,30 @@
     });
   }
   /* selo grande: nome, data em que foi ganho ou o que falta */
+  var origem = null;
+  function fechaGrande() {
+    var g = $("selog");
+    g.hidden = true;
+    document.removeEventListener("keydown", teclas);
+    [].forEach.call(document.querySelectorAll("main,.bnav"), function (e) {
+      e.inert = false;
+    });
+    if (origem) origem.focus();
+  }
+  /* janela de verdade: Escape fecha, Tab não sai dela */
+  function teclas(ev) {
+    var g = $("selog");
+    if (ev.key === "Escape") fechaGrande();
+    else if (ev.key === "Tab") {
+      var bs = g.querySelectorAll("button");
+      if (bs.length === 1) {
+        ev.preventDefault();
+        bs[0].focus();
+      }
+    }
+  }
   function grande(q, nv) {
+    origem = document.activeElement;
     var g = $("selog"),
       s = Selos.estado()[q] || { n: 0, d: {} },
       v = Selos.NIVEIS[nv - 1],
@@ -68,16 +91,21 @@
       (ganho ? "Ganho em " + data(ganho) + "." : "Faltam " + (v.n - s.n) + (v.n - s.n === 1 ? " rodada perfeita." : " rodadas perfeitas.")) +
       '</p><button type="button" class="btn">Fechar</button></div>';
     g.hidden = false;
-    g.querySelector(".btn").onclick = function () {
-      g.hidden = true;
+    [].forEach.call(document.querySelectorAll("main,.bnav"), function (e) {
+      e.inert = true;
+    });
+    g.querySelector(".btn").onclick = fechaGrande;
+    g.onclick = function (ev) {
+      if (ev.target === g) fechaGrande();
     };
+    document.addEventListener("keydown", teclas);
     g.querySelector(".btn").focus();
   }
   /* recompensa retroativa: um selo de cada vez */
   function retro() {
     var e = Selos.estado(),
       fila = [];
-    if (e._retro !== false) return;
+    if (e._retro !== false || /[?&]q=/.test(location.search)) return; /* só na tela inicial */
     L.forEach(function (q) {
       Object.keys((e[q.id] || {}).d || {}).sort().forEach(function (nv) {
         fila.push([q.id, +nv]);
@@ -97,19 +125,19 @@
         "<small>Surpresa</small><b>Você já tinha conquistado estes selos!</b>" + Selos.svg(it[0], it[1]) +
         "<p>" + esc(v.nome + " em " + nome(it[0])) + "</p><span>" + (k + 1) + " de " + fila.length + '</span><button type="button" class="btn">' +
         (k < fila.length - 1 ? "Próximo" : "Fechar") + "</button>";
+      p.querySelector(".btn").focus();
       p.querySelector(".btn").onclick = function () {
         if (++k < fila.length) passo();
         else {
           p.classList.remove("on");
-          var x = Selos.estado();
-          x._retro = true;
-          Selos.gravar(x);
           colecao();
         }
       };
     }
-    passo();
+    e._retro = true; /* mostrado uma vez: recarregar no meio não repete */
+    Selos.gravar(e);
     p.classList.add("on");
+    passo();
   }
   window.Conquistas = { desenhar: colecao, total: function () { return total(Selos.estado()); } };
   colecao();

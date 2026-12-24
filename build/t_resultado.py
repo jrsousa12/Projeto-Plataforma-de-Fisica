@@ -29,11 +29,11 @@ with sync_playwright() as p:
     pg.close(); ctx = b.new_context(viewport={'width': 400, 'height': 820}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)))
     EMO = re.compile('[\U0001F300-\U0001FAFF\u2300-\u23FF\u2600-\u27BF]')
-    def rodada(certas, total):
+    def rodada(certas, total, cheia=True):
         pg.goto('about:blank'); pg.goto('http://localhost:8123/index.html?q=mec#debug'); pg.wait_for_timeout(500)
         pg.evaluate("window.__end=[];window.__perf=0;const e=FX.end,f=FX.perfeito;FX.end=function(p){__end.push(p);return e.apply(this,arguments)};FX.perfeito=function(){__perf++;return f&&f.apply(this,arguments)};0")
         pg.click('#go'); pg.wait_for_timeout(300)
-        pg.evaluate("t=>__qz('order=Q.map(function(d,k){return k}).filter(function(k){return !Q[k].g}).slice(0,'+t+');i=0;res=[];score=0;show()')", total)
+        pg.evaluate("a=>__qz('order=Q.map(function(d,k){return k}).filter(function(k){return !Q[k].g}).slice(0,'+a[0]+');i=0;res=[];score=0;'+a[1]+'show()')", [total, '' if cheia else 'isFull=false;'])
         for k in range(total):
             alvo = "perm.indexOf(Q[order[i]].a)" if k < certas else "perm.findIndex(function(o){return o!==Q[order[i]].a})"
             pg.locator('#opts .opt').nth(pg.evaluate("c=>__qz(c)", alvo)).click(); pg.wait_for_timeout(120)
@@ -56,4 +56,8 @@ with sync_playwright() as p:
     assert 'alt' in pg.get_attribute('#again', 'class'), 'com erros, Jogar de novo é secundário'
     assert pg.locator('#rtodas').is_visible() and not pg.evaluate("document.getElementById('rtodas').open"), 'Ver as questões fechado'
     assert pg.inner_text('#s1') == '2 de 4' and pg.locator('#rn2').is_visible() and pg.inner_text('#rn3') == '2', 'três números'
+    # revisão (só os erros) não é rodada completa: acertar tudo nela não vale selo
+    n0 = pg.evaluate("JSON.parse(localStorage.getItem('eletriz:selos')).mec.n")
+    rodada(1, 1, cheia=False)
+    assert pg.evaluate("JSON.parse(localStorage.getItem('eletriz:selos')).mec.n") == n0 and not pg.locator('#rselo').is_visible(), 'revisão de 1 questão contou como perfeita'
     print('erros',errs); assert not errs; b.close()
