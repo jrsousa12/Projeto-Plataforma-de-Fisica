@@ -46,4 +46,26 @@ with sync_playwright() as p:
         else: pg.locator('#opts .opt').nth(0).click()
         pg.wait_for_timeout(250)
         assert not pg.locator('#painel.on').count(), 'painel abriu no simulado'
+    # cronometrado: segundos na barra; vermelha só nos últimos 5 s; tempo esgotado → painel vermelho com a certa
+    ctx2 = b.new_context(viewport={'width': 400, 'height': 740}); pg2 = ctx2.new_page(); pg2.clock.install()
+    pg2.on('pageerror', lambda e: errs.append(str(e)))
+    pg2.goto(B + 'index.html?q=termo#debug'); pg2.clock.run_for(800)
+    pg2.evaluate("__qz(\"order=[Q.findIndex(function(d){return !d.g&&!d.c})].concat(order.slice(1))\")")
+    pg2.click('#go2'); pg2.clock.run_for(400)
+    pg2.evaluate("__qz(\"i=0;res=[];show()\")"); pg2.clock.run_for(300)
+    n = int(pg2.inner_text('#tseg')); assert 10 <= n <= 60, n
+    assert pg2.evaluate("getComputedStyle(document.querySelector('#tbar i')).backgroundColor") == pg2.evaluate("(()=>{const d=document.createElement('i');d.style.color='var(--assunto)';document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c})()"), 'barra na cor do assunto'
+    pg2.clock.run_for((n - 7) * 1000); assert 'low' not in pg2.get_attribute('#tbar', 'class'), 'vermelha cedo demais'
+    pg2.clock.run_for(2600); assert 'low' in pg2.get_attribute('#tbar', 'class') and int(pg2.inner_text('#tseg')) <= 5, pg2.inner_text('#tseg')
+    pg2.clock.run_for(6000)
+    assert pg2.locator('#painel.on.no').count() == 1 and 'Tempo esgotado' in pg2.inner_text('#painel') and 'Resposta certa:' in pg2.inner_text('#painel'), pg2.inner_text('#painel')[:120]
+    # "Sair do quiz?" como painel de baixo
+    pg2.click('#next'); pg2.clock.run_for(400); pg2.click('#back'); pg2.clock.run_for(400)
+    assert pg2.locator('#exitq').is_visible() and pg2.get_attribute('#exitq', 'role') == 'alertdialog'
+    st = pg2.evaluate("(()=>{const s=getComputedStyle(document.getElementById('exitq'));return s.position+' '+s.bottom})()"); assert st == 'fixed 0px', st  # (o relógio falso congela a animação de subida)
+    assert pg2.evaluate("parseFloat(getComputedStyle(document.getElementById('exitq')).borderTopLeftRadius)") >= 16
+    ctx2.close()
+    # figuras em moldura arredondada
+    pg.goto('about:blank'); pg.goto(B + 'index.html?q=eletro#debug'); pg.wait_for_timeout(500)
+    assert pg.evaluate("(()=>{const f=document.getElementById('fig');return parseFloat(getComputedStyle(f).borderTopLeftRadius)})()") >= 16, 'moldura da figura'
     print('erros', errs); assert not errs; b.close()

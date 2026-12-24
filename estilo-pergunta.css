@@ -19,3 +19,24 @@ body.painel-on #quiz{padding-bottom:48vh}
 #quiz.q-entra .q,#quiz.q-entra .opts,#quiz.q-entra .fig{animation:q-entra .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes q-entra{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.painel,.painel.on{transition:none}#quiz.q-entra .q,#quiz.q-entra .opts,#quiz.q-entra .fig{animation:none}}
+/* barra do cronometrado: fina, na cor do assunto, com os segundos; vermelha nos últimos 5 s */
+#quiz .tbar{display:flex;align-items:center;gap:10px;height:auto;background:none;border-radius:0;overflow:visible;margin-bottom:12px}
+#quiz .tbar.hidden{display:none}
+#quiz .tbar .trk{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--assunto) 16%,var(--line));overflow:hidden}
+#quiz .tbar i{display:block;height:100%;background:var(--assunto);border-radius:3px;transition:width .2s linear}
+#quiz .tbar #tseg{min-width:2.2em;text-align:right;font:800 .95rem "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+#quiz .tbar.low i{background:#E11D48}
+#quiz .tbar.low #tseg{color:#E11D48}
+/* "Sair do quiz?" como painel de baixo, com o fundo escurecido */
+#exitq{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;padding:22px 18px max(18px,env(safe-area-inset-bottom));
+  box-shadow:0 0 0 100vmax rgb(10 8 40 / .45),0 -10px 40px rgb(15 13 50 / .25);animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
+#exitq.hidden{display:none}
+#exitq b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.2rem}
+#exitq .btn{width:100%;min-height:50px;margin-top:10px}
+@keyframes sobe{from{transform:translateY(100%)}to{transform:none}}
+/* figuras em moldura arredondada, fundo claro na cor do assunto */
+#quiz .fig,#painel .anim{border-radius:18px;border:1px solid color-mix(in srgb,var(--assunto) 22%,var(--line));background:color-mix(in srgb,var(--assunto) 6%,var(--card))}
+/* botões encolhem levemente ao toque */
+.btn,.opt,#bnav button{transition:transform .12s ease}
+.btn:active,.opt:active,#bnav button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){#exitq{animation:none}.btn:active,.opt:active,#bnav button:active{transform:none}#quiz .tbar i{transition:none}}

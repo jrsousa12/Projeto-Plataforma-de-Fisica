@@ -82,13 +82,14 @@ window.AppRelogio = function (c) {
     var tb = $("tbar");
     qt = setInterval(function () {
       var l = qTL * 1000 - (Date.now() - qs);
+      $("tseg").textContent = Math.max(0, Math.ceil(l / 1000));
       if (l <= 0) {
         $("tfill").style.width = "0%";
         c.pick(-1);
         return;
       }
       $("tfill").style.width = l / (qTL * 10) + "%";
-      tb.classList.toggle("low", l < 8000);
+      tb.classList.toggle("low", l <= 5000);
     }, 200);
   }
   function startQ() {
@@ -108,6 +109,7 @@ window.AppRelogio = function (c) {
       qs = Date.now() - (qTL * 1000 - qrest);
       qrest = 0;
     }
+    $("tseg").textContent = Math.ceil((qTL * 1000 - (Date.now() - qs)) / 1000);
     runQt();
   }
   function parar() {
