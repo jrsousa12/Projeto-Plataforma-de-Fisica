@@ -111,3 +111,7 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 - Sons gerados pelo próprio navegador (sem arquivos de áudio), curtos e suaves.
 - Vermelho de "errou" diferente do vermelho de Mecânica, sempre com ícone de ✕, para não depender só da cor.
 - Modo projetor vale nos três modos; no cronometrado o tempo continua, e "Mostrar resposta" aparece quando o tempo acaba ou ao tocar.
+
+## Aprovação (24/12/2026)
+- Documento aprovado pelo dono. Peças do Gemini que não chegarem a tempo: o visual vai com os provisórios e elas entram depois (decisão do dono).
+- Selos: prévia "Coleção dos 35 selos de física" (https://claude.ai/artifact/VDxFq3g8rX2iJifFLKZjhM): molduras da coleção de Matemática + 7 centros de física desenhados em SVG pelo Claude, no mesmo estilo. Aguarda o dono dizer se os centros em SVG substituem os do Gemini.
