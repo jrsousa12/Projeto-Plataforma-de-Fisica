@@ -3,6 +3,7 @@
   var $ = function (i) {
     return document.getElementById(i);
   };
+  if (!$("allareas")) return; /* página sem a tela do assunto (ex.: testes): nada a fazer */
   function upd() {
     var chips = document.querySelectorAll(".chip2[data-a]"),
       all = document.querySelectorAll(".chip2[data-a].on").length === chips.length;
