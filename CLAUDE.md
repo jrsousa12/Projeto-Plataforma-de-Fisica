@@ -15,7 +15,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
   - Melhorias planejadas (lista numerada): `build/IDEIAS.md`; o que vem depois de cada uma: `NOTAS.md` (Pendências).
   - **Próximas tarefas (fazer nesta ordem; ao concluir, riscar aqui e anotar em `NOTAS.md`):**
     1. ~~Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
-    2. Exportar questões para o próprio app: formato JSON (modelo de dados) para o dono guardar em banco de dados no Brasil (`build/IDEIAS.md`); substitui a exportação para o Kahoot.
+    2. Painel do professor dentro do app (`build/IDEIAS.md`); substitui a exportação JSON e o planejamento do Kahoot (decisão do dono, 24/12/2026); desenho aprovado antes de codar.
     3. ~~Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.~~ (passou para ideias futuras em `build/IDEIAS.md`, a pedido do dono em 17/12/2026).
     4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); criar o motor; plano aprovado antes de codar.
     5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4; criar o motor.

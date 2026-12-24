@@ -1,13 +1,7 @@
 # Ideias para o futuro
 
-## Exportar questões para o próprio app (JSON para banco de dados no Brasil) — PRÓXIMA
-> Decisão do dono em 17/12/2026: substitui a exportação para o Kahoot. O dono vai guardar as questões em um banco de dados no Brasil e usar pelo próprio app.
-
-Criar um script `build/exportar_banco.py`:
-- entrada: área (`eletro`, `fluidos`, `termo`, `onda`, `optica`, `mec`, `edin`) e/ou lista de ids, nível e quantidade;
-- saída: JSON com o modelo de dados das questões (enunciado, alternativas, gabarito, dica, explicação, figura/animação, área, nível, tipo de cálculo) pronto para importar no banco de dados do dono;
-- regras: só questões de 2 a 4 alternativas, sem figura obrigatória (ou avisar quais dependem de figura), sem questões numéricas de digitar (`g`);
-- extra: registrar em `build/novas/exportadas.jsonl` o que já foi exportado, para não repetir questões entre turmas.
+## Painel do professor (no próprio app) — PRÓXIMA
+> Decisão do dono em 24/12/2026: substitui a exportação de questões (JSON) e o planejamento do Kahoot. O dono vai construir o painel do professor dentro do app; conversar o desenho com ele antes de codar.
 
 ## Outras
 - ~~Fontes em português do Brasil na lista FONTE (Toda Matéria, InfoEscola, GREF) depois de conferir cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
