@@ -31,10 +31,10 @@ with sync_playwright() as p:
             v=pg.evaluate("""()=>{const r=getComputedStyle(document.documentElement),b=getComputedStyle(document.body);
               return [b.fontFamily,r.getPropertyValue('--f-amar').trim(),getComputedStyle(document.querySelector('.anim')||document.body).overflow]}""")
             print('estilos aplicados:',v)
-            assert 'Nunito' in v[0], 'fonte do visual escolar (estilo-escolar.css) não chegou'
+            assert 'Atkinson' in v[0], 'fonte da identidade (estilo-tokens.css) não chegou'
             assert v[1]=='#e0a800', 'cores das figuras (estilo-extras.css) não chegaram'
-            cor=pg.evaluate("getComputedStyle(document.querySelector('#landing [data-q=mec]')).getPropertyValue('--c').trim()")
-            print('cor do cartão da mecânica:',cor); assert cor=='#dc2626', 'cores por área (estilo-telas.css) não chegaram'
+            cor=pg.evaluate("getComputedStyle(document.querySelector('#landing [data-q=mec]')).getPropertyValue('--c').trim().toLowerCase()")
+            print('cor do cartão da mecânica:',cor); assert cor=='#ef4444', 'cores por área (estilo-telas.css) não chegaram'
         pg.close()
     # fontes embutidas: carregam pelo servidor e no arquivo único (sem internet)
     for f in ('fontes/jakarta-600.woff2','fontes/jakarta-800.woff2','fontes/atkinson-400.woff2','fontes/atkinson-700.woff2'):

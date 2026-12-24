@@ -31,9 +31,6 @@ sup,sub{font-size:.72em;line-height:0}
 }
 @keyframes splashout{to{opacity:0;visibility:hidden}}
 /* Eletrostática: identidade âmbar (mesmo padrão de fluidos/termo) */
-:root[data-quiz="eletro"][data-pal="indigo"]{--bg:#fffbeb;--line:#fde68a;--acc:#d97706;--acc2:#b45309;--hero:#b45309;--ink:#2b1a05;--muted:#7a5b2e}
-:root[data-quiz="eletro"][data-pal="indigo"][data-theme="dark"]{--bg:#1a1405;--surface:#271d08;--line:#4a3a14;--acc:#fbbf24;--acc2:#f59e0b;--hero:#78350f;--ink:#fff7e0;--muted:#d9c08a}
-@media (prefers-color-scheme: dark){:root[data-quiz="eletro"][data-pal="indigo"]:not([data-theme="light"]){--bg:#1a1405;--surface:#271d08;--line:#4a3a14;--acc:#fbbf24;--acc2:#f59e0b;--hero:#78350f;--ink:#fff7e0;--muted:#d9c08a}}
 .fb .fbx{margin-top:8px;font-size:.92rem;color:var(--muted)}
 /* Animações explicativas */
 .fig.anim{margin-top:12px}

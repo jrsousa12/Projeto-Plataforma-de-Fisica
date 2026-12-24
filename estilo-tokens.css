@@ -1,0 +1,31 @@
+/* Identidade do visual premium: cores da marca (roxo, dourado, verde-menta), cor de cada assunto e fontes.
+   Fica por último na lista de <link>: vale por cima das folhas antigas. Valores do documento de design (2026-12-24). */
+:root{color-scheme:light;--pri:#5B4CF0;--roxo:#8B7CFF;--ouro:#FBBF24;--menta:#34D399;--deep:#15133A;--assunto:var(--pri);--c-eletro:#E5A400;--c-fluidos:#0EA5E9;--c-termo:#F97316;--c-onda:#8B5CF6;--c-optica:#14B8A6;--c-mec:#EF4444;--c-edin:#2563EB;--bg:#F5F4FA;--surface:#FFFFFF;--card:#FFFFFF;--ink:#17153B;--muted:#5D5A80;--line:#E6E4F2;--acc:#5B4CF0;--acc2:#4A3BD9;--hero:#5B4CF0;--herotxt:#fff;--spark:#FBBF24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E0C22;--surface:#18163A;--card:#18163A;--ink:#ECEAFF;--muted:#ABA7D4;--line:#2C2858;--acc:#8B7CFF;--acc2:#7565F5;--hero:#241F66;--herotxt:#fff;--spark:#FBBF24}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E0C22;--surface:#18163A;--card:#18163A;--ink:#ECEAFF;--muted:#ABA7D4;--line:#2C2858;--acc:#8B7CFF;--acc2:#7565F5;--hero:#241F66;--herotxt:#fff;--spark:#FBBF24}
+/* dentro de um assunto, o app ganha a cor dele (texto e botões com contraste de 4,5:1) */
+:root[data-quiz="eletro"]{--assunto:#E5A400;--acc:#A16207;--acc2:#A16207;--hero:#A16207}
+@media (prefers-color-scheme:dark){:root[data-quiz="eletro"]:not([data-theme="light"]){--acc:#FBBF24;--acc2:#FBBF24}}:root[data-quiz="eletro"][data-theme="dark"]{--acc:#FBBF24;--acc2:#FBBF24}
+#landing [data-q=eletro]{--c:#E5A400}
+:root[data-quiz="fluidos"]{--assunto:#0EA5E9;--acc:#0369A1;--acc2:#0369A1;--hero:#0369A1}
+@media (prefers-color-scheme:dark){:root[data-quiz="fluidos"]:not([data-theme="light"]){--acc:#38BDF8;--acc2:#38BDF8}}:root[data-quiz="fluidos"][data-theme="dark"]{--acc:#38BDF8;--acc2:#38BDF8}
+#landing [data-q=fluidos]{--c:#0EA5E9}
+:root[data-quiz="termo"]{--assunto:#F97316;--acc:#C2410C;--acc2:#C2410C;--hero:#C2410C}
+@media (prefers-color-scheme:dark){:root[data-quiz="termo"]:not([data-theme="light"]){--acc:#FB923C;--acc2:#FB923C}}:root[data-quiz="termo"][data-theme="dark"]{--acc:#FB923C;--acc2:#FB923C}
+#landing [data-q=termo]{--c:#F97316}
+:root[data-quiz="onda"]{--assunto:#8B5CF6;--acc:#6D28D9;--acc2:#6D28D9;--hero:#6D28D9}
+@media (prefers-color-scheme:dark){:root[data-quiz="onda"]:not([data-theme="light"]){--acc:#A78BFA;--acc2:#A78BFA}}:root[data-quiz="onda"][data-theme="dark"]{--acc:#A78BFA;--acc2:#A78BFA}
+#landing [data-q=onda]{--c:#8B5CF6}
+:root[data-quiz="optica"]{--assunto:#14B8A6;--acc:#0F766E;--acc2:#0F766E;--hero:#0F766E}
+@media (prefers-color-scheme:dark){:root[data-quiz="optica"]:not([data-theme="light"]){--acc:#2DD4BF;--acc2:#2DD4BF}}:root[data-quiz="optica"][data-theme="dark"]{--acc:#2DD4BF;--acc2:#2DD4BF}
+#landing [data-q=optica]{--c:#14B8A6}
+:root[data-quiz="mec"]{--assunto:#EF4444;--acc:#B91C1C;--acc2:#B91C1C;--hero:#B91C1C}
+@media (prefers-color-scheme:dark){:root[data-quiz="mec"]:not([data-theme="light"]){--acc:#F87171;--acc2:#F87171}}:root[data-quiz="mec"][data-theme="dark"]{--acc:#F87171;--acc2:#F87171}
+#landing [data-q=mec]{--c:#EF4444}
+:root[data-quiz="edin"]{--assunto:#2563EB;--acc:#1D4ED8;--acc2:#1D4ED8;--hero:#1D4ED8}
+@media (prefers-color-scheme:dark){:root[data-quiz="edin"]:not([data-theme="light"]){--acc:#60A5FA;--acc2:#60A5FA}}:root[data-quiz="edin"][data-theme="dark"]{--acc:#60A5FA;--acc2:#60A5FA}
+#landing [data-q=edin]{--c:#2563EB}
+/* fontes: Plus Jakarta Sans nos títulos; Atkinson Hyperlegible nos textos e na pergunta (sai a Georgia) */
+body,button,input,select,textarea{font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+.q,#q,.fc,.opt,.exp{font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.hero h1,.score,.rv h3,.rk h3,.lv b{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}

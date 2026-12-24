@@ -166,8 +166,9 @@
   var sv = lg("theme", "");
   if (sv) h.setAttribute("data-theme", sv);
   if (lg("big", false)) h.classList.add("big");
-  var PALS = ["indigo", "floresta", "grafite"];
-  h.setAttribute("data-pal", lg("pal", "indigo"));
+  try {
+    localStorage.removeItem("eletriz:pal"); // paletas saíram (identidade única)
+  } catch (e) {}
   (function () {
     var b = $("mnu"),
       p = $("mnup");
@@ -209,17 +210,6 @@
       n = c === "dark" ? "light" : "dark";
     h.setAttribute("data-theme", n);
     ls("theme", n);
-  };
-  $("pal").onclick = function () {
-    var c = h.getAttribute("data-pal") || "indigo",
-      n = PALS[(PALS.indexOf(c) + 1) % PALS.length];
-    h.setAttribute("data-pal", n);
-    ls("pal", n);
-    var bt = $("pal");
-    bt.textContent = { indigo: "Índigo", floresta: "Floresta", grafite: "Grafite" }[n];
-    setTimeout(function () {
-      bt.textContent = "Cores";
-    }, 1400);
   };
   if (q && ARQ[q]) {
     go(q);
