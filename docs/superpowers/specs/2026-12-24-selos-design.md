@@ -22,7 +22,7 @@ Prévia na página do visual novo, seção "Selos": https://claude.ai/artifact/M
 | 4 | Cristal | 50 | brilho + aura que "respira" |
 | 5 | Lendário | 100 | brilho + aura + raios girando + estrelinhas + flutuação leve |
 
-- Valem os três modos (estudo, cronometrado e simulado) **(decisão do Claude; confirmar com o dono)**.
+- Valem os três modos: estudo, cronometrado e simulado (decisão do dono).
 - Total da coleção: 7 assuntos × 5 níveis = **35 selos**.
 
 ## Como o selo é montado (opção A, escolhida pelo dono)
@@ -56,14 +56,14 @@ O app combina duas peças desenhadas pelo Gemini:
 
 ## Onde a contagem fica guardada
 - No aparelho, junto com o histórico do aluno, e incluída na sincronização com a nuvem que o app já tem, para não se perder ao trocar de celular (a confirmar na implementação).
-- Quem já tem rodadas 100% no histórico: a contagem começa a partir do histórico existente **(decisão do Claude; confirmar com o dono)**.
+- Rodadas 100% que já estão no histórico **entram na contagem** (decisão do dono). Os selos já merecidos abrem como **recompensa retroativa**: na primeira vez que o aluno abrir o app com os selos, aparece um painel (o mesmo que sobe de baixo) com "Você já tinha conquistado estes selos!", mostrando cada selo ganho, um de cada vez, com a animação do nível.
 
-## Pedidos ao Gemini (rascunho; a versão final sai no bloco 8)
+## Pedidos ao Gemini
+Os pedidos prontos para copiar e colar, com o que fazer e o que não fazer, estão em `docs/gemini/pedidos-selos.md`. Resumo:
 - **Moldura (um pedido por nível):** "Moldura de medalha de conquista para um app educativo de física, estilo ilustração de jogo premium, nível <bronze/prata/ouro/cristal/lendário>, rica em detalhes, brilho metálico e pedras; centro circular vazio e transparente ocupando 45% do diâmetro; fitas embaixo; vista de frente; luz de cima à esquerda; fundo transparente; 1024 × 1024; sem texto."
   - Subir a riqueza a cada nível: bronze simples e robusto; prata com relevos; ouro com louros; cristal com facetas e transparência; lendário com asas ou coroa, pedras coloridas e raios.
 - **Centro (um pedido por assunto):** "Ilustração circular para o centro de uma medalha, tema <assunto: ex. Termologia, termômetro com chamas e vapor>, cores <cor do assunto>, mesmo estilo de ilustração premium de jogo, luz de cima à esquerda, fundo transparente, 1024 × 1024, sem texto."
 - Conferir cada imagem antes de entrar no app: estilo igual entre as peças, encaixe do centro, nitidez, fundo transparente.
 
-## Em aberto (perguntar ao dono)
-- Os três modos contam para os selos, ou só alguns?
-- As rodadas 100% que já existem no histórico entram na contagem?
+## Em aberto
+- Nada por enquanto.

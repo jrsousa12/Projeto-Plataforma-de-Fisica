@@ -7,7 +7,7 @@ Página do visual novo (privada do dono): https://claude.ai/artifact/MVNYzAojSPs
 O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero.
 
 ## Roteiro dos blocos
-1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (em andamento) · 5. Menu, perfil e demais telas · 6. Movimento · 7. Celular e computador · 8. Textos das telas (pedidos ao Gemini) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
+1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas · 6. Movimento · 7. Celular e computador · 8. Textos das telas (pedidos ao Gemini) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
 
 ## Bloco 1: sensação geral (fechado)
 - Estilo "Mistura": base limpa e espaçosa (Brilliant), cor e carinho em pontos certos (Duolingo), progresso em anéis (Apple Fitness).
@@ -29,9 +29,12 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 - Prévia: quadro "Tela da pergunta" nas telas de exemplo (antes, acertou, errou no escuro).
 - Aprovada como na prévia. Decisões do Claude: cronometrado com barrinha fina que esvazia na cor do assunto + segundos (vermelha nos últimos 5 s); "Sair do quiz?" vira painel de baixo; figuras/animações em moldura arredondada com fundo claro na cor do assunto.
 
-## Bloco 4: resultado e desempenho (em andamento)
+## Bloco 4: resultado e desempenho (fechado)
 - Resultado: ilustração do Gemini por faixa (5 faixas, no lugar das medalhas em emoji); anel grande na cor do assunto enchendo até a %; título da faixa; 3 números (acertos, tempo médio, pontos) contando; ponto forte e "para revisar"; botões "Revisar meus N erros" (principal), "Jogar de novo", "Início"; "Ver todas as questões" fechado.
 - Confete leve a partir de 80%.
 - 100%: anel dourado com brilho, confete maior dourado (~2 s), fanfarra própria, ilustração exclusiva "Perfeito!", e selo guardado na área de Conquistas do Perfil.
 - Selos por assunto: 1º perfeito, 10, 25, 50 e 100 rodadas perfeitas (5 níveis: bronze, prata, ouro, cristal, lendário). Gemini desenha 5 molduras (imagem parada, PNG/WebP); o app põe no centro o ícone Lucide e a cor do assunto.
-- Movimento dos selos (CSS por cima, leve, offline; parado com "reduzir movimento"): 1 e 10 parados; 25 brilho que atravessa; 50 brilho + aura que respira; 100 brilho + aura + raios girando + estrelinhas + leve flutuação. Prévia: quadro "Selos com movimento" nas telas de exemplo (aguardando aprovação do dono).
+- Movimento dos selos (CSS por cima, leve, offline; parado com "reduzir movimento"): 1 e 10 parados; 25 brilho que atravessa; 50 brilho + aura que respira; 100 brilho + aura + raios girando + estrelinhas + leve flutuação. Prévia aprovada (página do visual novo). Selos podem ser exagerados. Detalhes: `2026-12-24-selos-design.md`; pedidos ao Gemini: `docs/gemini/pedidos-selos.md`.
+- Selos: peças separadas (opção A): 5 molduras + 7 centros do Gemini = 12 imagens; os 3 modos contam; rodadas 100% antigas contam, com painel de recompensa retroativa.
+- Aba Desempenho (ordem aprovada): quadro escuro "Esta semana" (um anel por dia + questões, % e sequência); acerto por assunto em barras na cor de cada assunto (tocar abre acerto por área); evolução (semana | rodada); "O que melhorar" + "Treinar estas perguntas"; últimas rodadas e ranking. Conta (código, sincronizar, entrar/sair) vai para o Perfil. Saem os gráficos "Rodadas por quiz" e "Questões por dia".
+- Gemini: todo pedido fica em `docs/gemini/` com FAÇA e NÃO FAÇA (pedido do dono).
