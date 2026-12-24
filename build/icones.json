@@ -24,5 +24,14 @@
  "perfil": "user-round",
  "trofeu": "trophy",
  "letra": "a-large-small",
- "tema": "sun-moon"
+ "tema": "sun-moon",
+ "eletro": "zap",
+ "fluidos": "droplet",
+ "termo": "thermometer",
+ "onda": "audio-waveform",
+ "optica": "eye",
+ "mec": "rocket",
+ "edin": "plug-zap",
+ "atomo": "atom",
+ "medalha": "medal"
 }

@@ -16,6 +16,7 @@ REGRAS = [
     (r'^estilo-tokens\.css$', ['t_tokens.py', 't_estilo.py']),
     (r'^(icones\.js|build/(gerar_icones\.py|icones\.json))$', ['t_icones.py']),
     (r'^app-revisar\.js$', ['t_revisar.py']),
+    (r'^estilo-inicio\.css$', ['t_icones.py', 't_estilo.py']),
     (r'^app-(desempenho|historico)\.js$', ['t_desempenho.py', 't_hist.py', 't_perfil.py']),
     (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),
     (r'\.css$', ['t_estilo.py']),

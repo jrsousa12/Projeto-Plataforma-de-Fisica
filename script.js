@@ -223,7 +223,7 @@ window.__boot = function (id) {
     $("fb").innerHTML = "";
     $("hint").innerHTML = "";
     $("hbtn").classList.remove("hidden");
-    $("hbtn").textContent = mode === "tempo" ? "Ver dica (vale meio ponto)" : "Ver dica";
+    $("hbtn").innerHTML = Icone("dica") + (mode === "tempo" ? " Ver dica (vale meio ponto)" : " Ver dica");
     if (mode === "simulado") $("hbtn").classList.add("hidden");
     RL.startQ();
     $("next").classList.add("hidden");
@@ -571,7 +571,7 @@ window.__boot = function (id) {
       if (d.g || d.o.length < 4) {
         $("hbtn").classList.add("hidden");
       } else {
-        $("hbtn").textContent = "Eliminar duas alternativas";
+        $("hbtn").innerHTML = Icone("dica") + " Eliminar duas alternativas";
       }
     } else {
       var bs = $("opts").children,
@@ -681,7 +681,7 @@ window.__boot = function (id) {
   $("navb").classList.remove("off");
   $("homebtn").hidden = true;
   document.title = "Quiz: " + QZ.nome;
-  document.querySelector(".hero h1").textContent = QZ.nome;
+  document.querySelector(".hero h1").innerHTML = Icone(id) + " " + esc(QZ.nome);
   document.querySelector(".hero p").textContent = QZ.subt;
   document.querySelector("details.sum").innerHTML = QZ.resumo;
   $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */

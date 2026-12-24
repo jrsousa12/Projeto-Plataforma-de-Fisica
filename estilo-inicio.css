@@ -1,0 +1,7 @@
+/* Tela inicial (cartões de assunto, anéis, sugestão) e tela do assunto (visual premium, fase 3). Só tokens. */
+#landing .tcard{display:flex;align-items:center;gap:14px}
+#landing [data-q]::before{display:none}
+#landing .tic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+#landing .tic .ic{width:26px;height:26px}
+.hero h1 .ic{width:.95em;height:.95em;vertical-align:-.1em}
+.tm .ic.bronze{color:#B4703A}.tm .ic.prata{color:#8A93A6}.tm .ic.ouro{color:var(--ouro)}

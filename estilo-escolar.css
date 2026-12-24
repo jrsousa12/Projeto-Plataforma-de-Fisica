@@ -7,7 +7,7 @@ body{font-family:ui-rounded,"Nunito","Quicksand","Segoe UI",system-ui,-apple-sys
 .hero{background:var(--hero);color:#fff;padding:22px 16px 64px;border-radius:0 0 28px 28px}
 .hero h1,.q,.score,.rv h3,.rk h3,h2,h3,.lv b{font-family:inherit}
 .hero h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em;color:#fff}
-.hero h1::before{content:"⚡ "}
+.hero h1::before{content:none}
 .hero p{color:#fff;opacity:.85}
 .tools button,.chip{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;font-weight:700}@media (hover:hover){
 .tools button:hover{background:rgba(255,255,255,.28);color:#fff}}
@@ -41,7 +41,7 @@ body:has(#home.hidden) .hero h1{font-size:1.15rem;color:#fff}
 .opts .opt.right .l{font-size:0}.opts .opt.right .l::after{content:"✓";font-size:1rem}
 .opts .opt.wrong .l{font-size:0}.opts .opt.wrong .l::after{content:"✕";font-size:1rem}
 .lnk{color:var(--acc);font-weight:800;text-decoration:none;border:0}
-.lnk::before{content:"💡 "}
+.lnk::before{content:none}
 .hint{background:var(--hint);border:2px solid #fcd34d55;border-radius:14px}
 .fb{border:0;border-radius:16px;padding:14px 16px;background:var(--okbg)}
 .fb.no{background:var(--badbg)}
@@ -66,13 +66,13 @@ body:has(#home.hidden) .hero h1{font-size:1.15rem;color:#fff}
 .modes{gap:12px}
 .modes .btn,:root .modes .btn:not(.alt),:root[data-theme] .modes .btn:not(.alt){background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px;padding:14px 40px 14px 62px;position:relative;min-height:64px}
 .modes .btn::before{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;content:none}
-#go::before{content:"📖";background:#dbeafe}#go2::before{content:"⏱️";background:#ffedd5}
+#go::before{content:none;background:#dbeafe}#go2::before{content:"⏱️";background:#ffedd5}
 .modes .btn::after{color:var(--acc);font-weight:800}@media (hover:hover){
 .modes .btn:hover{border-color:var(--acc)}}
 .modes .btn small{color:var(--muted);font-weight:600}
 .tiles{gap:10px}
 .tiles .btn{border-radius:14px;padding:14px 8px;font-size:.88rem}
-#bopen::before{content:"📕  "}#sopen::before{content:"🖨️  "}#fopen::before{content:"📇  "}#hopen::before{content:"📊  "}#mopen::before{content:"🎯  "}
+#bopen::before{content:none}#sopen::before{content:none}#fopen::before{content:none}#hopen::before{content:none}#mopen::before{content:none}
 details.sum{background:var(--bg);border-radius:14px;padding:10px 14px}
 details.sum summary{color:var(--acc);font-weight:800}
 .rk h3{font-weight:800}
@@ -95,7 +95,7 @@ body:has(#home.hidden) .hero{padding-bottom:66px}
 /* topo */
 .tools{gap:8px}
 .tools button{padding:7px 13px;font-size:.82rem;display:inline-flex;align-items:center;gap:5px;line-height:1}
-#pal::before{content:"🎨"}
+#pal::before{content:none}
 #fz{font-weight:800;letter-spacing:-.02em}
 #homebtn::before{content:none}
 body:not(:has(#quiz:not(.hidden))):not(:has(#fontes:not(.hidden))) #homebtn{display:none}
@@ -103,7 +103,7 @@ body:not(:has(#quiz:not(.hidden))):not(:has(#fontes:not(.hidden))) #homebtn{disp
 /* modos */
 .sec{display:flex;align-items:center}
 .modes{gap:10px}
-#mopen::before{content:"🎯";background:#fce7f3}
+#mopen::before{content:none;background:#fce7f3}
 #go::before{background:#dbeafe}#go2::before{background:#ffedd5}
 .modes .btn small{margin-top:1px}
 /* áreas */
@@ -141,18 +141,18 @@ a.btn{display:block;text-decoration:none}
 /* ===== Vários quizzes na mesma aplicação ===== */
 body.pre main>section:not(#landing):not(#fontes):not(.aba),body.pre #exitq,body.pre #bar,body.pre #dots{display:none!important}
 body:not(.pre) #landing{display:none}
-body.pre .hero h1::before{content:"🔬 "}
+body.pre .hero h1::before{content:none}
 #landing .modes{margin-top:12px}
 #landing .btn small{display:block;font-weight:600;opacity:.85;margin-top:2px}
 #landing .btn.alt small{opacity:1;color:var(--muted)}
-:root[data-quiz="fluidos"] .hero h1::before{content:"💧 "}
+:root[data-quiz="fluidos"] .hero h1::before{content:none}
 [data-a="de"]{--dot:#0ea5e9}[data-a="pr"]{--dot:#f59e0b}[data-a="pa"]{--dot:#8b5cf6}[data-a="to"]{--dot:#ef4444}[data-a="cs"]{--dot:#10b981}
 .fc .av{width:92px;height:92px;display:block;margin:0 auto 10px;background:var(--bg);border-radius:50%;border:2px solid var(--line)}
 .fig .sph{fill:var(--surface)}
-#landing [data-q=eletro]::before{content:"⚡";background:#fef3c7}#landing [data-q=fluidos]::before{content:"💧";background:#dbeafe}
+#landing [data-q=eletro]::before{content:none;background:#fef3c7}#landing [data-q=fluidos]::before{content:none;background:#dbeafe}
 @media print{.noprt{display:none!important}}
 [data-a="em"]{--dot:#14b8a6}[data-a="pp"]{--dot:#ec4899}
 [data-a="tm"]{--dot:#ef4444}[data-a="dl"]{--dot:#f59e0b}[data-a="cl"]{--dot:#f97316}[data-a="me"]{--dot:#0ea5e9}[data-a="pc"]{--dot:#a855f7}
-:root[data-quiz="termo"] .hero h1::before{content:"🔥 "}
-#landing [data-q=termo]::before{content:"🔥";background:#ffedd5}
+:root[data-quiz="termo"] .hero h1::before{content:none}
+#landing [data-q=termo]::before{content:none;background:#ffedd5}
 

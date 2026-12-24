@@ -79,24 +79,24 @@ details.sum .eq{max-width:100%;flex-wrap:wrap}
 #fb{scroll-margin-top:64px}
 
 /* Ondulatória: som (identidade violeta) */
-:root[data-quiz="onda"] .hero h1::before{content:"🔊 "}
-#landing [data-q=onda]::before{content:"🔊";background:#ede9fe}
+:root[data-quiz="onda"] .hero h1::before{content:none}
+#landing [data-q=onda]::before{content:none;background:#ede9fe}
 [data-a="on"]{--dot:#8b5cf6}[data-a="vs"]{--dot:#0ea5e9}[data-a="qs"]{--dot:#ec4899}[data-a="db"]{--dot:#ef4444}[data-a="ec"]{--dot:#f59e0b}[data-a="fn"]{--dot:#14b8a6}[data-a="dp"]{--dot:#f97316}[data-a="oe"]{--dot:#6366f1}[data-a="cv"]{--dot:#84cc16}[data-a="ts"]{--dot:#06b6d4}
 
 /* Óptica geométrica (identidade verde-água) */
-:root[data-quiz="optica"] .hero h1::before{content:"🔦 "}
-#landing [data-q=optica]::before{content:"🔦";background:#ccfbf1}
+:root[data-quiz="optica"] .hero h1::before{content:none}
+#landing [data-q=optica]::before{content:none;background:#ccfbf1}
 [data-a="fl"]{--dot:#eab308}[data-a="ep"]{--dot:#3b82f6}[data-a="ee"]{--dot:#8b5cf6}[data-a="rf"]{--dot:#14b8a6}[data-a="rt"]{--dot:#f43f5e}[data-a="ln"]{--dot:#f97316}[data-a="vi"]{--dot:#22c55e}
 
 /* Mecânica (identidade vermelho-tijolo) */
 #landing [data-q=mec]{--c:#dc2626}
-:root[data-quiz="mec"] .hero h1::before{content:"🚀 "}
-#landing [data-q=mec]::before{content:"🚀";background:#fee2e2}
+:root[data-quiz="mec"] .hero h1::before{content:none}
+#landing [data-q=mec]::before{content:none;background:#fee2e2}
 [data-a="mu"]{--dot:#3b82f6}[data-a="uv"]{--dot:#06b6d4}[data-a="ql"]{--dot:#22c55e}[data-a="lo"]{--dot:#84cc16}[data-a="mc"]{--dot:#a855f7}[data-a="lw"]{--dot:#ef4444}[data-a="at"]{--dot:#f97316}[data-a="tb"]{--dot:#eab308}[data-a="en"]{--dot:#f59e0b}[data-a="qm"]{--dot:#ec4899}[data-a="gv"]{--dot:#6366f1}
 
 #landing [data-q=edin]{--c:#0891b2}
-:root[data-quiz="edin"] .hero h1::before{content:"🔌 "}
-#landing [data-q=edin]::before{content:"🔌";background:#cffafe}
+:root[data-quiz="edin"] .hero h1::before{content:none}
+#landing [data-q=edin]::before{content:none;background:#cffafe}
 
 /* frações empilhadas (eq.js) */
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.2;text-align:center;font-family:"Times New Roman",Times,Georgia,serif}

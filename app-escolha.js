@@ -75,9 +75,9 @@
         nb = B && typeof B === "object" ? Object.keys(B).length : 0,
         pc = tent ? Math.round((100 * ac) / tent) : 0,
         m = [];
-      if (tent >= 10) m.push("🥉 Primeiros passos");
-      if (tent >= 50 && pc >= 60) m.push("🥈 Pegando o jeito");
-      if (tent >= 100 && pc >= 80 && dist >= 30) m.push("🥇 Mestre do tema");
+      if (tent >= 10) m.push(Icone("medalha", "bronze") + " Primeiros passos");
+      if (tent >= 50 && pc >= 60) m.push(Icone("medalha", "prata") + " Pegando o jeito");
+      if (tent >= 100 && pc >= 80 && dist >= 30) m.push(Icone("medalha", "ouro") + " Mestre do tema");
       if (dist >= 30 && nb === 0) m.push(Icone("brilho") + " Caderno limpo");
       var el = document.querySelector('.ts[data-s="' + id + '"]');
       if (!el) return;
