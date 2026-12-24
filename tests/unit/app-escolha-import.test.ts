@@ -3,6 +3,9 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 /* Testes de unidade de app-escolha.js - tela de escolha do quiz.
    O módulo é um IIFE que executa ao importar; precisa de QuizLista e elementos DOM. */
 
+// navigator original do jsdom: devolvido no fim de cada caso (o tests/setup.ts do caso seguinte usa)
+const navOriginal = (globalThis as any).navigator
+
 describe('app-escolha - tela de escolha do quiz', () => {
   beforeEach(() => {
     vi.resetModules()
@@ -36,7 +39,12 @@ describe('app-escolha - tela de escolha do quiz', () => {
     }
     ;(window as any).matchMedia = vi.fn(() => ({ matches: false }))
     ;(globalThis as any).navigator = {
-      serviceWorker: { register: vi.fn(() => Promise.resolve()) },
+      serviceWorker: {
+        register: vi.fn(() => Promise.resolve()),
+        addEventListener: vi.fn(),
+        ready: new Promise(() => {}), // nunca resolve: o teste não chega ao cache
+        controller: null,
+      },
       storage: { persist: vi.fn(() => Promise.resolve()) },
       vibrate: vi.fn(),
     }
@@ -79,7 +87,7 @@ describe('app-escolha - tela de escolha do quiz', () => {
     delete (window as any).NUVEM_CONFIG
     delete (window as any).location
     delete (window as any).matchMedia
-    delete (globalThis as any).navigator
+    Object.defineProperty(globalThis, 'navigator', { value: navOriginal, configurable: true, writable: true })
   })
 
   it('app-escolha.js importa sem erros', async () => {
@@ -88,7 +96,10 @@ describe('app-escolha - tela de escolha do quiz', () => {
   })
 
   it('chama __boot quando q está na URL', async () => {
+    ;(window as any).QUIZZES = { mec: {} } // quiz já carregado
     await import('../../app-escolha.js')
+    for (let k = 0; k < 5; k++) await Promise.resolve() // a carga do quiz é assíncrona (o setup usa relógio simulado)
+    delete (window as any).QUIZZES
     const boot = (window as any).__boot
     expect(boot).toHaveBeenCalledWith('mec')
   })

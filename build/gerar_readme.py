@@ -61,6 +61,8 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["fontes.js"], "Lista de fontes de referência (botão FONTE e tela Fontes)"),
  (["banco-extra.js", "banco-proprio.js", "editor.html", "editor.js", "editor.css"], "Editor de questões; `banco-proprio.js` leva as perguntas próprias aos alunos"),
  (["validar-banco.js"], "Confere os bancos de perguntas (ids repetidos, gabarito, alternativas, áreas) e a lista quizzes.js"),
+ (["check_js.cjs"], "Confere a sintaxe dos .js no computador do dono (Windows); na nuvem, usar o laço com node --check"),
+ (["REGISTRO-SESSION.md"], "Registro de uma sessão de trabalho (correção do app-escolha.js, 23/12/2026)"),
  ([".claude/settings.json", ".claude/hooks/*.sh"], "Configuração do Claude Code: trava que impede ler os bancos direto, barra com o uso do contexto e conferência das ferramentas ao abrir uma sessão na nuvem"),
  ([".claude/skills/protocolo-token/*.md"], "Comando /protocolo-token: regras de economia de tokens e receitas (motores, travas) para aplicar em qualquer projeto"),
  ([".agents/workflows/*.md"], "Comandos da Antigravity (Gemini): /protocolo-token; as regras do projeto ficam em GEMINI.md, gerado do CLAUDE.md por build/gerar_gemini.py"),

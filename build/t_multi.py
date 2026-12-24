@@ -30,9 +30,13 @@ with sync_playwright() as p:
     # cartões
     pg.goto('http://localhost:8123/index.html?q=fluidos'); pg.wait_for_timeout(400)
     pg.locator('#bnav [data-v=cards]').click()
-    for k in range(13): pg.locator('#cnext').click()
-    pg.locator('#cflip').click(); pg.wait_for_timeout(700)
-    svg_av=pg.locator('#fc svg.av').count()
+    # procura um cartão com animação (a posição muda quando o baralho ganha cartões)
+    svg_av=0
+    for k in range(40):
+        pg.locator('#cflip').click(); pg.wait_for_timeout(250)
+        svg_av=pg.locator('#fc svg.av').count()
+        if svg_av: break
+        pg.locator('#cflip').click(); pg.locator('#cnext').click()
     pg.screenshot(path='/tmp/fl_card.png'); print('cartão',pg.locator('#cc').inner_text(), svg_av)
     assert svg_av>=1
     # tempo: amostra de pergunta de cálculo -> 60 s

@@ -1,4 +1,4 @@
-window.AppLabExperimentos = {};
+window.AppLabExperimentos = window.AppLabExperimentos || {}; /* os painéis podem chegar antes (arquivo único) */
 window.AppLabUtil = {
   paleta: function () {
     var css = getComputedStyle(document.documentElement);

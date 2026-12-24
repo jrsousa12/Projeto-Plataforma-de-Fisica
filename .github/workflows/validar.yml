@@ -55,7 +55,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar Playwright
         run: |
-          pip install playwright pillow
+          pip install playwright pillow python-docx pymupdf
           python -m playwright install --with-deps chromium
       - name: Rodar os testes
         run: cd build && python3 testes.py
