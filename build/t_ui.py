@@ -11,13 +11,6 @@ with sync_playwright() as p:
     pg.click('#bnav [data-aba=inicio]'); pg.click('[data-q=fluidos]'); pg.wait_for_timeout(500)
     print('apos boot',st(),'voltar visível',pg.locator('#back').is_visible(),'início oculto',not pg.locator('#homebtn').is_visible())
     pg.click('#bnav [data-aba=perfil]'); pg.click('#fz'); pg.click('#th'); print('no quiz',st()); pg.click('#bnav [data-aba=inicio]')
-    pg.click('#textopen'); pg.wait_for_timeout(200)
-    assert pg.locator('#textos').is_visible() and not pg.locator('#home').is_visible()
-    assert pg.locator('#txtfiltros [aria-pressed=true]').get_attribute('data-quiz')=='fluidos'
-    assert pg.locator('#txtresultados .txt-vazio').is_visible()
-    pg.fill('#txtbusca','pressão'); pg.click('#txtfiltros [data-quiz=todos]')
-    assert pg.locator('#txtresultados .txt-vazio').is_visible()
-    pg.click('#back'); pg.wait_for_timeout(200)
     assert pg.locator('#home').is_visible()
     pg.screenshot(path='/tmp/home_back.png')
     pg.click('#go'); pg.wait_for_timeout(300); print('em jogo: início visível',pg.locator('#homebtn').is_visible())

@@ -71,3 +71,4 @@ main>section.tr-fundo{animation:trFundo .28s cubic-bezier(.2,.8,.2,1)}
 main>section.tr-volta{animation:trVolta .28s cubic-bezier(.2,.8,.2,1)}
 main>section.tr-aba{animation:trAba .22s ease-out}
 @media (prefers-reduced-motion:reduce){main>section.tr-fundo,main>section.tr-volta,main>section.tr-aba{animation:none}}
+.dlidos{margin:12px 0 0;font-weight:600;color:var(--muted)}

@@ -4,7 +4,7 @@ Seis assuntos ganham o bloco "Textos para ler", no mesmo modelo de Ondulatória:
 Use **uma conversa nova por assunto**. Cole o Pedido 0 e, depois, o pedido do assunto.
 Salve a resposta inteira num arquivo `.md` (ex.: `estudo-termo.md`) e me mande.
 Antes de colocar no app, eu confiro a física em fontes confiáveis (Toda Matéria, InfoEscola, GREF/USP) e mostro o que corrigi.
-Depois o script `build/importar_estudo.py` coloca o texto no app.
+Depois o script `build/importar_estudo.py` coloca o texto no app. No app, cada leitura ganha "Terminei de ler" e "Praticar este tema" (questões das áreas daquela leitura).
 
 ---
 

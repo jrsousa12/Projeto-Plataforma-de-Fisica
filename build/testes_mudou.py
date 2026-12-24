@@ -35,6 +35,7 @@ REGRAS = [
     (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),
     (r'^(app-instalar\.js|manifest\.webmanifest)$', ['t_instalar.py']),
     (r'^fontes\.js$|^estilo-telas\.css$', ['t_fonte.py']),
+    (r'^(app-leitura|leitura-.*)\.js$|^estilo-inicio\.css$', ['t_leitura.py']),
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),
     (r'^figuras', ['t_anim.py', 't_figs2.py']),

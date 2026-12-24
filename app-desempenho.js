@@ -147,9 +147,18 @@
       QuizEscolha.abrir(id);
     }
   }
+  /* Textos lidos do assunto aberto (app-leitura.js guarda em <prefixo>lidos) */
+  function lidos() {
+    var id = window.Abas && Abas.quiz && Abas.quiz.id,
+      qz = id && window.QUIZZES && QUIZZES[id],
+      m = qz && qz.leitura ? (qz.leitura.match(/<details class='rs'>/g) || []).length : 0,
+      li = window.QuizLista && QuizLista.lista.filter(function (q) { return q.id === id; })[0];
+    if (!m || !li || !window.Leitura) return "";
+    return '<p class="dlidos">Textos lidos: ' + Leitura.lidas(li.prefixo).length + " de " + m + "</p>";
+  }
   function desenhar() {
     var R = rodadas(),
-      br = barras();
+      br = barras() + lidos();
     $("desbody").innerHTML =
       R.length || br
         ? semana(R) + br + ultimas(R)

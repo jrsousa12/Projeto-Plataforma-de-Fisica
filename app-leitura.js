@@ -33,7 +33,7 @@
         if (L.indexOf(i + 1) >= 0 && s && !m) {
           m = document.createElement("span");
           m.className = "llida";
-          m.innerHTML = (window.Icone ? Icone("check") + " " : "") + "Lida";
+          m.innerHTML = (window.Icone ? Icone("certo") + " " : "") + "Lida";
           s.appendChild(m);
         }
       });
@@ -45,7 +45,7 @@
     rs.forEach(function (d, i) {
       var velho = d.querySelector(":scope > .lrod");
       if (velho) velho.remove();
-      var rod = document.createElement("div"), fim = botao("lfim", "check", "Terminei de ler"), areas = mapa[i] || [];
+      var rod = document.createElement("div"), fim = botao("lfim", "certo", "Terminei de ler"), areas = mapa[i] || [];
       rod.className = "lrod";
       fim.onclick = function () {
         var L = lidas(prefixo);

@@ -98,12 +98,7 @@ with sync_playwright() as p:
     assert page.locator("#lab .lab-reg").count() == 1
     assert "buzina de moto" in page.evaluate("localStorage.getItem('onda:diario')")
 
-    # Voltar ao assunto, abrir os Textos explicativos e de novo o Laboratório (botões da tela do assunto)
-    page.click("#back")
-    page.wait_for_selector("#home:not(.hidden)")
-    page.click("#textopen")
-    page.wait_for_timeout(100)
-    assert page.locator("#textos").is_visible()
+    # Voltar ao assunto e abrir de novo o Laboratório (botão da tela do assunto)
     page.click("#back")
     page.wait_for_selector("#home:not(.hidden)")
     page.click("#labopen")

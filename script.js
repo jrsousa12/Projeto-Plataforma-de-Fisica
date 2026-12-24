@@ -131,7 +131,7 @@ window.__boot = function (id) {
       res = S.r;
       streak = S.st || 0;
     }
-    ["home", "book", "sheet", "cards", "hist", "fontes", "textos", "lab"].forEach(function (id) {
+    ["home", "book", "sheet", "cards", "hist", "fontes", "lab"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("bar").classList.remove("hidden");
@@ -376,7 +376,7 @@ window.__boot = function (id) {
     RL.parar();
     if (!parked) ST.del("sess");
     window.AppLab.cleanup();
-    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "textos", "lab", "revisar", "desemp", "perfil"].forEach(function (id) {
+    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "lab", "revisar", "desemp", "perfil"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("home").classList.remove("hidden");
@@ -507,7 +507,7 @@ window.__boot = function (id) {
   function openOnly(id) {
     if (id !== "quiz" && !parked) ST.del("sess");
     if (id !== "lab") window.AppLab.cleanup();
-    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "textos", "lab", "revisar", "desemp", "perfil"].forEach(function (x) {
+    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "lab", "revisar", "desemp", "perfil"].forEach(function (x) {
       $(x).classList.add("hidden");
     });
     ["bar", "dots"].forEach(function (x) {
@@ -527,6 +527,16 @@ window.__boot = function (id) {
   $("go").onclick = function () {
     begin("estudo");
   };
+  /* Praticar este tema (app-leitura.js): 5 questões só das áreas da leitura; a seleção do aluno volta igual */
+  function praticar(areas) {
+    var antes = sel, so = areas.filter(function (k) { return TN[k]; });
+    if (!so.length) return;
+    mode = "estudo";
+    sel = so;
+    var lista = pickSet(5);
+    sel = antes;
+    start(lista, true);
+  }
   /* Questões numéricas (sorteio de valores, notação científica, leitura do número): app-numeros.js */
   Q.push.apply(Q, QZ.gq(NU.GQ, NU.Rn, NU.fc, NU.sc, NU.sup));
   var G = null,
@@ -625,13 +635,7 @@ window.__boot = function (id) {
     start(pickSet(mode === "simulado" ? 20 : 10));
   };
   /* Navegação entre telas, botão voltar e aviso de sair do quiz: ver app-telas.js */
-  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "areas", textos: "textos", lab: "lab" };
-  var TX = window.AppTextos({ $: $, lista: QuizLista.lista });
-  function openTextos() {
-    TX.abrir(id);
-    openOnly("textos");
-  }
-  $("textopen").onclick = openTextos;
+  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "areas", lab: "lab" };
   function openLab() {
     openOnly("lab");
     window.AppLab.render(id);
@@ -645,7 +649,6 @@ window.__boot = function (id) {
     abrirCartoes: abrirCartoes,
     renderHist: renderHist,
     openFontes: openFontes,
-    openTextos: openTextos,
     openLab: openLab,
     retomar: retomar,
     goHome: goHome,
@@ -715,6 +718,8 @@ window.__boot = function (id) {
   document.querySelector(".hero p").textContent = QZ.subt;
   document.querySelector("details.sum").innerHTML = QZ.resumo;
   $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */
+  /* Lida, Terminei de ler e Praticar este tema: app-leitura.js (áreas por leitura em leitura-areas.js) */
+  if (window.Leitura) Leitura.montar($("ler"), id, QZ.prefix, praticar);
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");
@@ -737,10 +742,9 @@ window.__boot = function (id) {
       $("btrain").click();
     } });
   window.AppValidacao({ Q: Q, TN: TN, FIG: FIG });
-  /* endereço com #lab ou #textos abre direto o laboratório ou os textos */
+  /* endereço com #lab abre direto o laboratório */
   var ABA0 = window.__abaInicial || location.hash.slice(1);
   if (ABA0 === "lab") openLab();
-  else if (ABA0 === "textos") openTextos();
   if (DBGF) {
     window.__qz = function (c) {
       return eval(c);

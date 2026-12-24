@@ -11,7 +11,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `quizzes.js` | **Lista única dos quizzes**: nome, arquivos e onde cada um guarda o progresso (veja "Acrescentar um quiz") |
 | `style.css` | Visual: base, paletas, tema minimalista e escolha do modo |
 | `estilo-escolar.css`, `estilo-extras.css`, `estilo-telas.css` | Visual, continuação (nesta ordem): visual escolar e menus; extras, cartões e animações; resultado, desempenho, fontes e cores de cada área |
-| `estilo-abas.css` | Visual das abas de navegação entre telas (Quiz, Laboratório, Textos) |
+| `estilo-abas.css` | Visual das abas da barra (Início, Revisar, Desempenho, Perfil) |
 | `script.js` | Lógica do quiz (início da rodada, pergunta, resposta, fim da rodada, níveis) |
 | `app-graficos.js` | Gráficos de desempenho do histórico |
 | `app-historico.js` | Tela de histórico e desempenho |
@@ -24,7 +24,8 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-sorteio.js` | Sorteio das questões da rodada (áreas, nível, reforço do caderno) |
 | `app-revisao.js` | Rever perguntas já respondidas (botão Anterior do modo estudo) |
 | `app-sessao.js` | Guardar e retomar o quiz de onde parou; tela de Fontes de referência |
-| `app-textos.js` | Biblioteca de textos explicativos (busca e filtros por assunto) |
+| `app-leitura.js` | Textos para ler: marca Lida, Terminei de ler e Praticar este tema |
+| `leitura-areas.js` | Áreas do quiz ligadas a cada leitura (botão Praticar este tema) |
 | `app-lab-audio.js`, `app-lab-campos.js`, `app-lab-circuitos.js`, `app-lab-diario.js`, `app-lab-eletro.js`, `app-lab-eletrodinamica.js`, `app-lab-fenomeno.js`, `app-lab-figuras.js`, `app-lab-fluidos-experimento.js`, `app-lab-mecanica.js`, `app-lab-meios.js`, `app-lab-microfone.js`, `app-lab-ondulatoria.js`, `app-lab-optica.js`, `app-lab-osciloscopio.js`, `app-lab-paineis.js`, `app-lab-ressonancia.js`, `app-lab-termo.js`, `app-lab.js` | Laboratório por área: experimentos interativos e animações reaproveitadas |
 | `estilo-lab.css` | Visual dos experimentos e animações do Laboratório |
 | `app-telas.js` | Navegação entre telas (endereços #nome, botão voltar, aviso de sair do quiz) |

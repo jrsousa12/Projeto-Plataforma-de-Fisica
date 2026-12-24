@@ -1,5 +1,5 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var CACHE = "quiz-fisica-49431db2";
+var CACHE = "quiz-fisica-d30f1471";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -35,6 +35,8 @@ var BASE = [
   "app-acolhida.js",
   "app-perfil-aba.js",
   "app-instalar.js",
+  "leitura-areas.js",
+  "app-leitura.js",
   "app-revisar.js",
   "app-desempenho.js",
   "app-graficos.js",
@@ -48,7 +50,6 @@ var BASE = [
   "app-sorteio.js",
   "app-revisao.js",
   "app-sessao.js",
-  "app-textos.js",
   "app-lab-audio.js",
   "app-lab.js",
   "app-lab-paineis.js",

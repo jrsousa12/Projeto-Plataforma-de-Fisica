@@ -3,7 +3,7 @@
    Recebe em "c" o que precisa do script.js; o que muda com o tempo chega como função. */
 window.AppTelas = function (c) {
   var $ = c.$;
-  var VW = { inicio: 1, quiz: 1, resultado: 1, caderno: 1, lista: 1, cartoes: 1, desempenho: 1, areas: 1, fontes: 1, revisar: 1, perfil: 1, textos: 1, lab: 1 };
+  var VW = { inicio: 1, quiz: 1, resultado: 1, caderno: 1, lista: 1, cartoes: 1, desempenho: 1, areas: 1, fontes: 1, revisar: 1, perfil: 1, lab: 1 };
   var GLOBAL = { revisar: 1, desempenho: 1, perfil: 1 }; /* telas das abas (app-abas.js) */
   var curV = "inicio",
     stk = ["inicio"],
@@ -59,8 +59,6 @@ window.AppTelas = function (c) {
       c.renderHist();
     } else if (v === "fontes") {
       c.openFontes();
-    } else if (v === "textos") {
-      c.openTextos();
     } else if (v === "lab") {
       c.openLab();
     } else if (v === "quiz") {

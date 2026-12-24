@@ -89,3 +89,4 @@ if __name__ == '__main__':
         sys.exit('não gravei: confira a física em fontes confiáveis e rode de novo com --conferido')
     leit, d = gerar(txt, quiz)
     print(f'{len(leit)} leituras -> {os.path.relpath(d, os.path.join(AQUI, ".."))}')
+    print(f'Falta: em leitura-areas.js, a linha "{sys.argv[2]}" com as áreas de cada leitura (botão Praticar este tema).')
