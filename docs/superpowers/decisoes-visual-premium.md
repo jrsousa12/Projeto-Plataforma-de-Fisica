@@ -79,6 +79,8 @@ Juntado dos registros de cada fase (24/12/2026). "Ruling" = decisão que o Claud
 - Final: Ruling: #splash antigo e a #abertura nova aparecem juntos na primeira visita — o revisor deixou como design; mantido, a abertura nova some em ~1 s — custo: duas telas de abertura seguidas
 - Final: Ruling: FX.meta toca antes de revelar no projetor — conta respostas, não acertos; não entrega nada — custo nenhum
 - Final: Ruling: falso negativo de navigator.onLine só deixa de mostrar o aviso — custo nenhum
+- Final: Ruling: no t_projetor o fim do tempo é chamado direto (pick(-1), o mesmo que o relógio chama); o relógio real continua coberto por t_relogio e t_painel — custo: o caminho relógio→projetor não é exercitado de ponta a ponta
+- Final: Ruling: t_sessao e t_largas falharam uma vez cada em suítes completas e passaram sozinhos e em sequência (5 de 5); t_sessao já falhava assim antes deste trabalho; t_largas ganhou mensagem que diz a tela aberta se repetir — custo: instabilidade rara pode voltar
 
 ## fase7-textos
 - Task 1: Ruling: textos atuais dentro de HTML do JS são achados como >texto< e trocados escapados (&quot;/&#x27;), seguros em qualquer aspas — custo: texto que apareça cortado por tags não entra na lista.
