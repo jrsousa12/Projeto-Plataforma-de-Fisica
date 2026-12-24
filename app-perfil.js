@@ -40,8 +40,7 @@ window.AppPerfil = function (c) {
           "% de acerto).</p>"
         : "") +
       '<button class="btn" id="tadapt" style="margin-top:10px">Treino adaptativo (10 perguntas)</button><p class="msg neu" style="margin-top:6px">Sorteia mais perguntas das que você errou, ainda não viu ou não revê há tempo.</p>' +
-      c.relatorio() +
-      c.contaHtml();
+      c.relatorio();
     ($("hp2") || $("histbody")).appendChild(el);
     $("tadapt").onclick = function () {
       var ids = c.poolSel()
@@ -54,43 +53,9 @@ window.AppPerfil = function (c) {
         s = window.Perfil.sugerir(ids, 10);
       if (s.length) c.estudar(s);
     };
-    var nm = function (t, ok) {
-      var m = $("nmsg");
-      if (!m) return;
-      m.textContent = t;
-      m.className = "msg " + (ok ? "ok" : "no");
-      m.style.display = "block";
-    };
     if ($("trpior"))
       $("trpior").onclick = function () {
         if (window.__pior.length) c.estudar(window.__pior.slice());
-      };
-    if ($("nent"))
-      $("nent").onclick = function () {
-        nm("Entrando…", true);
-        window.Nuvem.entrar($("ncod").value)
-          .then(function () {
-            c.renderHist();
-            nm("Conectado! Seu histórico está sincronizado.", true);
-          })
-          .catch(function (e) {
-            nm(e.message, false);
-          });
-      };
-    if ($("nsinc"))
-      $("nsinc").onclick = function () {
-        nm("Sincronizando…", true);
-        window.Nuvem.sincronizar().then(function (r) {
-          if (r) {
-            c.renderHist();
-            nm("Sincronizado.", true);
-          } else nm("Não foi possível sincronizar agora.", false);
-        });
-      };
-    if ($("nsair"))
-      $("nsair").onclick = function () {
-        window.Nuvem.sair();
-        c.renderHist();
       };
   }
   return { perfilUI: perfilUI };

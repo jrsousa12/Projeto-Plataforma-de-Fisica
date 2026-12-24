@@ -129,7 +129,7 @@ window.AppHistorico = function (c) {
     $("histbody").innerHTML =
       '<div class="htabs" role="tablist" aria-label="Seções do desempenho"><button type="button" class="chip2 lv htab on" role="tab" aria-selected="true" data-p="1">' +
       esc(QZ.nome) +
-      '</button><button type="button" class="chip2 lv htab" role="tab" aria-selected="false" data-p="0">Todos os quizzes</button><button type="button" class="chip2 lv htab" role="tab" aria-selected="false" data-p="2">Conta e treino</button></div><div class="hp" id="hp1">' +
+      '</button><button type="button" class="chip2 lv htab" role="tab" aria-selected="false" data-p="0">Todos os quizzes</button><button type="button" class="chip2 lv htab" role="tab" aria-selected="false" data-p="2">Treino</button></div><div class="hp" id="hp1">' +
       (o || "<p>Ainda não há dados. Termine um quiz para ver sua evolução por área.</p>") +
       '</div><div class="hp hidden" id="hp0">' +
       overview() +

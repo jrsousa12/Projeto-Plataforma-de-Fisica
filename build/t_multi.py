@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/fl_end.png')
     # cartões
     pg.goto('http://localhost:8123/index.html?q=fluidos'); pg.wait_for_timeout(400)
-    pg.locator('#bnav [data-v=cards]').click()
+    pg.locator('#fopen').click()
     for k in range(13): pg.locator('#cnext').click()
     pg.locator('#cflip').click(); pg.wait_for_timeout(700)
     pg.screenshot(path='/tmp/fl_card.png'); print('cartão',pg.locator('#cc').inner_text(), pg.locator('#fc svg.av').count())

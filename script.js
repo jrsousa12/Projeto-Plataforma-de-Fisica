@@ -360,7 +360,7 @@ window.__boot = function (id) {
   function goHome() {
     RL.parar();
     if (!parked) ST.del("sess");
-    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "lab"].forEach(function (id) {
+    ["quiz", "end", "bar", "dots", "book", "sheet", "cards", "hist", "fontes", "lab", "revisar", "desemp", "perfil"].forEach(function (id) {
       $(id).classList.add("hidden");
     });
     $("home").classList.remove("hidden");
@@ -471,8 +471,7 @@ window.__boot = function (id) {
     },
   }).renderSheet;
   var rel = window.AppRelatorio({ id: id, Q: Q, HI: HI, ST: ST, esc: esc }),
-    relatorio = rel.relatorio,
-    contaHtml = rel.contaHtml;
+    relatorio = rel.relatorio;
   /* Perfil e treino adaptativo (tela "Meu desempenho"): ver app-perfil.js */
   var perfilUI = window.AppPerfil({
     $: $,
@@ -480,7 +479,6 @@ window.__boot = function (id) {
     TN: TN,
     esc: esc,
     relatorio: relatorio,
-    contaHtml: contaHtml,
     poolSel: poolSel,
     estudar: function (lista) {
       mode = "estudo";
@@ -492,7 +490,7 @@ window.__boot = function (id) {
   }).perfilUI;
   function openOnly(id) {
     if (id !== "quiz" && !parked) ST.del("sess");
-    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "lab"].forEach(function (x) {
+    ["home", "quiz", "end", "book", "sheet", "cards", "hist", "fontes", "lab", "revisar", "desemp", "perfil"].forEach(function (x) {
       $(x).classList.add("hidden");
     });
     ["bar", "dots"].forEach(function (x) {
@@ -610,7 +608,7 @@ window.__boot = function (id) {
     start(pickSet(mode === "simulado" ? 20 : 10));
   };
   /* Navegação entre telas, botão voltar e aviso de sair do quiz: ver app-telas.js */
-  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "desempenho" };
+  var VMAP = { home: "inicio", book: "caderno", sheet: "lista", cards: "cartoes", hist: "areas" };
   var TE = window.AppTelas({
     $: $,
     openOnly: openOnly,
@@ -703,6 +701,17 @@ window.__boot = function (id) {
         return d.t === k;
       }).length;
   });
+  /* abas da barra (app-abas.js): ganchos do assunto aberto */
+  if (window.Abas)
+    window.Abas.ligar({ id: id, nome: QZ.nome, ir: TE.ir, rodando: running, goHome: goHome, recentes: function (n) {
+      return bkList().slice(0, n).map(function (qi) {
+        return Q[qi].q;
+      });
+    }, renderBook: renderBook, abrirCartoes: abrirCartoes, abrirHist: function () {
+      TE.ir("areas");
+    }, treinarErros: function () {
+      $("btrain").click();
+    } });
   window.AppValidacao({ Q: Q, TN: TN, FIG: FIG });
   if (DBGF) {
     window.__qz = function (c) {

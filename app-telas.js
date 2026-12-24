@@ -3,7 +3,8 @@
    Recebe em "c" o que precisa do script.js; o que muda com o tempo chega como função. */
 window.AppTelas = function (c) {
   var $ = c.$;
-  var VW = { inicio: 1, quiz: 1, resultado: 1, caderno: 1, lista: 1, cartoes: 1, desempenho: 1, fontes: 1 };
+  var VW = { inicio: 1, quiz: 1, resultado: 1, caderno: 1, lista: 1, cartoes: 1, desempenho: 1, areas: 1, fontes: 1, revisar: 1, perfil: 1 };
+  var GLOBAL = { revisar: 1, desempenho: 1, perfil: 1 }; /* telas das abas (app-abas.js) */
   var curV = "inicio",
     stk = ["inicio"],
     skip = false,
@@ -51,7 +52,9 @@ window.AppTelas = function (c) {
       c.renderSheet();
     } else if (v === "cartoes") {
       c.abrirCartoes();
-    } else if (v === "desempenho") {
+    } else if (GLOBAL[v] && window.Abas) {
+      window.Abas.mostrar(v);
+    } else if (v === "areas") {
       c.openOnly("hist");
       c.renderHist();
     } else if (v === "fontes") {
@@ -127,5 +130,12 @@ window.AppTelas = function (c) {
       $("back").click();
     }
   });
-  return { setHash: setHash, running: running };
+  /* ir para uma tela por código (abas da barra): pergunta "sair do quiz?" se a rodada estiver no meio */
+  function ir(v) {
+    if (running()) return askExit(v);
+    if (v === curV) return v === "inicio" ? null : navTo(v);
+    navTo(v);
+    if (GLOBAL[v]) setHash(v);
+  }
+  return { setHash: setHash, running: running, ir: ir };
 };

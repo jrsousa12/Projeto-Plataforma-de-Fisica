@@ -22,7 +22,7 @@ with sync_playwright() as p:
     t=pg.evaluate("window.__cop||''"); print('compartilhar:',t)
     assert re.match(r'Fiz %d/10 no quiz de .+ \(cronometrado\) em .+\. Tente também!'%certas,t), 'texto do compartilhar errado'
     assert pg.inner_text('#share')=='Copiado!', 'botão não mudou para Copiado!'
-    pg.goto('http://localhost:8123/index.html?q=mec#desempenho'); pg.wait_for_timeout(800)
+    pg.goto('http://localhost:8123/index.html?q=mec#areas'); pg.wait_for_timeout(800)
     perf=pg.inner_text('#perfilbox'); print('perfil:',perf[:120].replace('\n',' | '))
     assert 'Perguntas dominadas' in perf and 'perguntas vistas' in perf, 'quadro do perfil incompleto'
     pg.click('.htab[data-p="2"]'); pg.wait_for_timeout(200)

@@ -106,7 +106,6 @@ body:not(:has(#quiz:not(.hidden))):not(:has(#fontes:not(.hidden))) #homebtn{disp
 #mopen::before{content:"🎯";background:#fce7f3}
 #go::before{background:#dbeafe}#go2::before{background:#ffedd5}
 .modes .btn small{margin-top:1px}
-.tiles,.sec.more{display:none}
 /* áreas */
 .arhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
 .arhead .nl{margin:0}
@@ -140,7 +139,7 @@ a.btn{display:block;text-decoration:none}
 .modes a.btn{text-align:left}
 
 /* ===== Vários quizzes na mesma aplicação ===== */
-body.pre main>section:not(#landing):not(#fontes),body.pre .bnav,body.pre #exitq,body.pre #bar,body.pre #dots{display:none!important}
+body.pre main>section:not(#landing):not(#fontes):not(.aba),body.pre #exitq,body.pre #bar,body.pre #dots{display:none!important}
 body:not(.pre) #landing{display:none}
 body.pre .hero h1::before{content:"🔬 "}
 #landing .modes{margin-top:12px}

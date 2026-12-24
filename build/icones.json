@@ -19,5 +19,10 @@
  "voltar": "arrow-left",
  "fechar": "x",
  "microscopio": "microscope",
- "relogio": "timer"
+ "relogio": "timer",
+ "revisar": "rotate-ccw",
+ "perfil": "user-round",
+ "trofeu": "trophy",
+ "letra": "a-large-small",
+ "tema": "sun-moon"
 }

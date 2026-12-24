@@ -29,7 +29,11 @@ with sync_playwright() as p:
     # relatório e bloco da conta (app-relatorio.js) entram na aba de perfil
     perf=pg.evaluate("(document.getElementById('perfilbox')||{}).textContent||''")
     print('perfil:',len(perf),'caracteres | conta:','neste aparelho' in perf or 'Seu código' in perf or 'Conectado' in perf or 'Sincroniz' in perf)
-    assert pg.locator('#perfilbox #tadapt').count()==1 and ('neste aparelho' in perf or 'Seu código' in perf or 'Sincroniz' in perf or 'Sair' in perf), 'relatório/conta não apareceu no perfil'
+    assert pg.locator('#perfilbox #tadapt').count()==1, 'treino adaptativo não apareceu'
+    # a conta mudou para a aba Perfil (fase 2 do visual)
+    pg.click('#bnav [data-aba=perfil]'); pg.wait_for_timeout(300); conta=pg.inner_text('#pconta')
+    assert 'neste aparelho' in conta or 'Seu código' in conta or 'Sincroniz' in conta or 'Sair' in conta, 'conta não apareceu no Perfil'
+    pg.go_back(); pg.wait_for_timeout(300)
     pg.click('#hclear'); pg.wait_for_timeout(300)
     resto=pg.evaluate("()=>{for(var k in localStorage) if(/hist$/.test(k)) return localStorage[k]; return null}")
     print('após apagar:',resto)

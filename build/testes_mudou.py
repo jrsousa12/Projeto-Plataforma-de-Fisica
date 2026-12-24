@@ -15,6 +15,7 @@ REGRAS = [
     (r'^build/(t_)?questao\.py$', ['t_questao.py']),
     (r'^estilo-tokens\.css$', ['t_tokens.py', 't_estilo.py']),
     (r'^(icones\.js|build/(gerar_icones\.py|icones\.json))$', ['t_icones.py']),
+    (r'^(app-abas|app-perfil-aba|app-nav|app-telas)\.js$|^estilo-abas\.css$', ['t_abas.py']),
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),
     (r'^figuras', ['t_anim.py', 't_figs2.py']),
@@ -22,7 +23,7 @@ REGRAS = [
     (r'^(nuvem\.js|firebase-config\.js)', ['t_nuvem.py']),
     (r'^editor\.', ['t_cod.py', 't_novo.py']),
     (r'^fontes\.js', ['t_fonte.py']),
-    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py']),
+    (r'^(script\.js|index\.html|sw\.js)', BASICOS + ['t_multi.py', 't_novo2.py', 't_menu3.py', 't_abas.py']),
     (r'^(leitura-|build/importar_leitura)', ['t_menu3.py', 't_novas.py']),
     (r'^(lab-|estilo-lab\.css)', ['t_lab.py', 't_estilo.py']),
 ]

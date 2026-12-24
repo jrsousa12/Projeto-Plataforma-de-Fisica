@@ -1,0 +1,26 @@
+/* Barra de baixo com 4 abas e telas Revisar, Desempenho e Perfil (visual premium, fase 2). Só tokens de estilo-tokens.css. */
+body.pre #landing.hidden{display:none!important}
+.bnav{background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 24px rgb(21 19 58 / .06)}
+.bnav button{min-height:56px;font-size:.72rem;font-weight:700;color:var(--muted);border-radius:14px;margin:4px 2px}
+.bnav button .ic{width:24px;height:24px}
+.bnav button i{filter:none;opacity:1}
+.bnav button.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.bnav button.on .ic{stroke-width:2.4}
+main{padding-bottom:84px}
+/* Perfil */
+.ptopo{display:flex;align-items:center;gap:14px;margin:4px 0 8px}
+.ptopo .pav{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--pri) 14%,var(--card));color:var(--pri);flex:none}
+.ptopo .pav .ic{width:28px;height:28px}
+.ptopo b{display:block;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.ptopo small{color:var(--muted)}
+.psec{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.vazio{display:flex;align-items:center;gap:12px;padding:14px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.vazio .ic{width:28px;height:28px;color:var(--ouro);flex:none}
+.vazio p{margin:0}
+#perfil .mg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#perfil .mg span{flex-basis:100%;font-weight:700}
+#perfil .mg button{min-width:52px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700}
+#perfil .mg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pprefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pprefs button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.pprefs button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}

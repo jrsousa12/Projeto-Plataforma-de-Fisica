@@ -30,6 +30,7 @@
         }
       });
   }
+  window.QuizEscolha = { abrir: go }; /* a aba Revisar abre um assunto sem endereço (prévia no claude.ai) */
   /* Tela inicial: progresso, medalhas e sequência de dias, calculados só com os dados já guardados neste aparelho */
   function landingStats() {
     var PX = {};
@@ -129,7 +130,7 @@
   } catch (e) {}
   try {
     Meta.ui();
-    document.querySelectorAll("#metabar button[data-g]").forEach(function (b) {
+    document.querySelectorAll("button[data-g]").forEach(function (b) {
       b.onclick = function () {
         Meta.goal(+b.getAttribute("data-g"));
       };
@@ -169,35 +170,7 @@
   try {
     localStorage.removeItem("eletriz:pal"); // paletas saíram (identidade única)
   } catch (e) {}
-  (function () {
-    var b = $("mnu"),
-      p = $("mnup");
-    if (!b || !p) return;
-    function set(o) {
-      p.classList.toggle("hidden", !o);
-      b.setAttribute("aria-expanded", o ? "true" : "false");
-      b.innerHTML = o ? Icone("fechar") + " Fechar" : Icone("menu") + " Menu";
-    }
-    b.onclick = function (e) {
-      e.stopPropagation();
-      set(p.classList.contains("hidden"));
-    };
-    document.addEventListener("click", function (e) {
-      if (!p.classList.contains("hidden") && !p.contains(e.target) && e.target !== b) set(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !p.classList.contains("hidden")) {
-        set(false);
-        b.focus();
-      }
-    });
-  })();
   $("fonte").onclick = function () {
-    var p = $("mnup"),
-      b = $("mnu");
-    p.classList.add("hidden");
-    b.setAttribute("aria-expanded", "false");
-    b.innerHTML = Icone("menu") + " Menu";
     if (window.QzFonte) window.QzFonte.abrir();
     else window.Fontes.abrirEscolha();
   };

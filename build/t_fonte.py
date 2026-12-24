@@ -15,7 +15,7 @@ with sync_playwright() as p:
         pg.goto(B+url);pg.wait_for_timeout(500);return pg
     # 1) tela de escolha: item Fonte do menu abre a lista completa e volta
     pg=novo('index.html')
-    pg.locator('#mnu').click();ck(pg.locator('#fonte').is_visible(),'item Fonte no menu (escolha)')
+    pg.locator('#bnav [data-aba=perfil]').click();ck(pg.locator('#fonte').is_visible(),'item Fonte no Perfil (escolha)')
     pg.locator('#fonte').click();pg.wait_for_timeout(200)
     ck(pg.locator('#fontes').is_visible() and not pg.locator('#landing').is_visible(),'tela Fontes abre na escolha')
     nq=len(re.findall(r'id: *"[a-z0-9]+"',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','quizzes.js')).read()))
@@ -57,7 +57,7 @@ with sync_playwright() as p:
         ck(pg.evaluate("__qz('score')")>=0,q+': pontuação preservada')
         ck(pg.locator('#retq').is_hidden() or not pg.locator('#home').is_visible(),q+': retorno só na tela inicial')
         # 5) menu Fonte dentro do quiz (sem responder) estaciona e volta pelo botão Voltar
-        pg.locator('#mnu').click();pg.locator('#fonte').click();pg.wait_for_timeout(250)
+        pg.evaluate('QzFonte.abrir()');pg.wait_for_timeout(250)  # sem o Menu, a tela Fontes abre pelo quadro FONTE da pergunta
         ck(pg.locator('#fontes').is_visible(),q+': menu Fonte abre dentro do quiz')
         pg.locator('#back').click();pg.wait_for_timeout(500)
         ck(pg.locator('#quiz').is_visible(),q+': botão Voltar da tela Fontes retoma o quiz')
@@ -66,7 +66,7 @@ with sync_playwright() as p:
     # 7) modo cronometrado: tempo da pergunta fica pausado
     pg=novo('index.html?q=termo#debug')
     pg.locator('#go2').click();pg.wait_for_timeout(2200)
-    pg.locator('#mnu').click();pg.locator('#fonte').click();pg.wait_for_timeout(250)
+    pg.evaluate('QzFonte.abrir()');pg.wait_for_timeout(250)
     s=pg.evaluate("__qz('ST.get(\"sess\",null)')");ck(s and s['qr']>0 and s['m']=='tempo','cronometrado: guardou tempo restante da pergunta (%s)'%(s and s.get('qr')))
     pg.wait_for_timeout(3000)
     pg.locator('#homebtn').click();pg.locator('#retq').click();pg.wait_for_timeout(400)
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     # 8) fim do quiz apaga a sessão guardada; Fontes sem quiz não mostra retorno
     pg.close()
     pg=novo('index.html?q=eletro#debug')
-    pg.locator('#mnu').click();pg.locator('#fonte').click();pg.wait_for_timeout(200)
+    pg.locator('#bnav [data-aba=perfil]').click();pg.locator('#fonte').click();pg.wait_for_timeout(200)
     ck(pg.locator('#fvolta').is_hidden(),'sem quiz em andamento não há botão de retorno')
     pg.close()
     ck(not errs,'erros de console: %s'%errs[:3])

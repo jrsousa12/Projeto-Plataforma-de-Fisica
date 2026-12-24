@@ -75,11 +75,19 @@ window.Meta = (function () {
     el.querySelector(".ms").textContent = w
       ? "Meta cumprida em " + w + (w === 1 ? " dia" : " dias") + " dos últimos 7."
       : "Responda questões para começar a contar.";
-    el.querySelectorAll("button[data-g]").forEach(function (b) {
+    document.querySelectorAll("button[data-g]").forEach(function (b) {
       var on = +b.getAttribute("data-g") === m.goal;
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
-  return { get: get, inc: inc, goal: goal, ui: ui };
+  return {
+    get: get,
+    inc: inc,
+    goal: goal,
+    ui: ui,
+    semana: function () {
+      return sem(get());
+    },
+  };
 })();

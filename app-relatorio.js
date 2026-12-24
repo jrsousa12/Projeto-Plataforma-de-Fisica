@@ -78,23 +78,5 @@ window.AppRelatorio = function (c) {
     });
     return h;
   }
-  function contaHtml() {
-    var N = window.Nuvem;
-    if (!N || !N.ativo())
-      return '<p class="msg neu" style="margin-top:14px">Seu histórico fica guardado neste aparelho. Para levar a outro aparelho, use o caderno de erros (exportar e importar).</p>';
-    var h = '<p style="margin:16px 0 4px"><b>Minha conta</b></p>';
-    if (N.logado()) {
-      var u = N.ultima();
-      h +=
-        '<p class="msg ok" style="margin:0 0 6px">Conectado com o código <b>' +
-        esc(N.codigo()) +
-        "</b>." +
-        (u ? " Última sincronização: " + new Date(u).toLocaleString("pt-BR") + "." : "") +
-        '</p><button class="btn alt" id="nsinc">Sincronizar agora</button><button class="btn alt" id="nsair">Sair da conta</button>';
-    } else
-      h +=
-        '<p class="msg neu" style="margin:0 0 6px">Entre com o código que o professor entregou para guardar seu histórico na nuvem e usá-lo em qualquer aparelho.</p><label class="nl" for="ncod">Seu código</label><input id="ncod" class="fld" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="Ex.: K7M2-QX9P"><button class="btn" id="nent">Entrar</button>';
-    return h + '<p class="msg neu" id="nmsg" style="display:none;margin-top:6px"></p>';
-  }
-  return { relatorio: relatorio, contaHtml: contaHtml };
+  return { relatorio: relatorio };
 };

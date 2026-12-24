@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.goto(B+'index.html?q=eletro');pg.wait_for_timeout(600)
     html=pg.content();print('sem sala ao vivo:','Sala ao vivo' not in html and 'salalink' not in html)
     # rodada errando de propósito
-    pg.fill('#nick','Ana');pg.click('#go');pg.wait_for_timeout(200)
+    pg.evaluate("v=>{const n=document.getElementById('nick');n.value=v;n.dispatchEvent(new Event('change'))}",'Ana');pg.click('#go');pg.wait_for_timeout(200)
     for k in range(10):
         if pg.locator('#num').count(): pg.locator('#num').fill('0');pg.locator('#nsend').click()
         else: pg.locator('#opts .opt').nth(pg.locator('#opts .opt').count()-1).click()
@@ -21,11 +21,11 @@ with sync_playwright() as p:
         if pg.locator('#next:not(.hidden)').count(): pg.locator('#next').click();pg.wait_for_timeout(80)
     pg.wait_for_timeout(300)
     pg.evaluate("document.getElementById('homebtn').click()");pg.wait_for_timeout(200)
-    pg.click('#bnav [data-v=book]');pg.wait_for_timeout(300)
+    pg.click('#bopen');pg.wait_for_timeout(300)
     n=pg.locator('#bookbody .rv').count();print('erros no caderno:',n)
     pg.click('#btrain');pg.wait_for_timeout(300);print('treino dos erros iniciou:',pg.locator('#quiz:not(.hidden)').count())
     pg.goto('about:blank');pg.goto(B+'index.html?q=eletro');pg.evaluate("(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(!/sess$/.test(k))o.call(this,k,v)};Object.keys(localStorage).filter(k=>/sess$/.test(k)).forEach(k=>localStorage.removeItem(k))})()");pg.goto(B+'index.html?q=eletro');pg.wait_for_timeout(500)
-    pg.click('#bnav [data-v=hist]');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
+    pg.click('#hopen');pg.click('.htab[data-p="2"]');pg.wait_for_timeout(300)
     pg.wait_for_timeout(300);t=pg.inner_text('#perfilbox') if pg.locator('#perfilbox').count() else '';print('perfil sem nuvem:','nuvem' not in t.lower(), '| tem treino adaptativo:','adaptativo' in t.lower())
     ext=[u for u in reqs if not u.startswith(B) and not u.startswith('data:')];print('requisições externas:',ext)
     # editor -> arquivo para alunos
