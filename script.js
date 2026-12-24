@@ -527,7 +527,7 @@ window.__boot = function (id) {
   $("go").onclick = function () {
     begin("estudo");
   };
-  /* Praticar este tema (app-leitura.js): 5 questões só das áreas da leitura; a seleção do aluno volta igual */
+  /* Praticar este tema (app-leitura.js): 5 questões só das áreas da leitura (rodada não completa); a seleção do aluno volta igual */
   function praticar(areas) {
     var antes = sel, so = areas.filter(function (k) { return TN[k]; });
     if (!so.length) return;
@@ -535,7 +535,7 @@ window.__boot = function (id) {
     sel = so;
     var lista = pickSet(5);
     sel = antes;
-    start(lista, true);
+    start(lista, false); /* treino curto: não conta para selos nem histórico */
   }
   /* Questões numéricas (sorteio de valores, notação científica, leitura do número): app-numeros.js */
   Q.push.apply(Q, QZ.gq(NU.GQ, NU.Rn, NU.fc, NU.sc, NU.sup));

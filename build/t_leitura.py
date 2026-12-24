@@ -24,11 +24,13 @@ with sync_playwright() as p:
     assert pg.locator('#quiz').is_visible(), 'rodada começou'
     ts = pg.evaluate("__qz('order.map(function(k){return Q[k].t})')")
     assert 0 < len(ts) <= 5 and set(ts) == {'vs'}, ts
+    assert pg.evaluate("__qz('isFull')") is False, 'treino curto não conta como rodada completa (selos e histórico)'
     pg.click('#back'); pg.wait_for_timeout(200); pg.click('#exleave'); pg.wait_for_timeout(400)
     assert pg.locator('#home').is_visible(), 'saiu da rodada para o assunto'
     assert pg.locator('#chips .chip2').count() == pg.locator('#chips .chip2.on').count(), 'seleção de áreas intacta'
     pg.click('#bnav [data-aba=desempenho]'); pg.wait_for_timeout(300)
     assert 'Textos lidos: 1 de 6' in pg.inner_text('#desbody'), 'linha no Desempenho'
+    assert 'Termine uma rodada' in pg.inner_text('#desbody'), 'sem rodadas: aviso continua'
     # assunto sem leituras
     pg.goto(B + 'index.html?q=termo'); pg.wait_for_timeout(600)
     assert not pg.locator('#ler').is_visible()

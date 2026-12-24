@@ -158,11 +158,12 @@
   }
   function desenhar() {
     var R = rodadas(),
-      br = barras() + lidos();
+      br = barras(),
+      li = lidos();
     $("desbody").innerHTML =
-      R.length || br
+      (R.length || br
         ? semana(R) + br + ultimas(R)
-        : '<div class="vazio"><span data-ic="grafico"></span><p>Termine uma rodada e sua evolução aparece aqui.</p></div>';
+        : '<div class="vazio"><span data-ic="grafico"></span><p>Termine uma rodada e sua evolução aparece aqui.</p></div>') + li;
     if (window.Icone) Icone.preencher($("desbody"));
     $("desbody")
       .querySelectorAll(".dbar")
