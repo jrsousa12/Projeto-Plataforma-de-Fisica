@@ -7,7 +7,7 @@ Página do visual novo (privada do dono): https://claude.ai/artifact/MVNYzAojSPs
 O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bonito, bem acabado, tudo alinhado e organizado, transições suaves e sem exagero.
 
 ## Roteiro dos blocos
-1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (em andamento) · 7. Celular e computador · 8. Textos das telas (pedidos ao Gemini) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
+1. Sensação geral (fechado) · 2. Tela inicial (fechado) · 3. Pergunta e retorno (fechado) · 4. Resultado e desempenho (fechado) · 5. Menu, perfil e demais telas (fechado) · 6. Movimento (fechado) · 7. Celular e computador (fechado) · 8. Textos das telas (pedidos ao Gemini) · 9. Textos de estudo (pedidos ao Gemini + conferência da física) · 10. Ordem de execução e testes
 
 ## Bloco 1: sensação geral (fechado)
 - Estilo "Mistura": base limpa e espaçosa (Brilliant), cor e carinho em pontos certos (Duolingo), progresso em anéis (Apple Fitness).
@@ -44,3 +44,12 @@ O visual de hoje está "simples e grosseiro". O dono quer um visual premium: bon
 - Revisar (aprovado): filtro por assunto (já marcado quando se chega por um assunto); cartão Caderno de erros (contagem + "Refazer meus erros" + levar para outro aparelho por código); cartão Cartões de revisão ("N cartões para hoje"); lista "Erros recentes" (abre a questão com a explicação). Regra de sair do caderno continua a de hoje: 2 acertos seguidos (marca "dominada").
 - Decisões do Claude (o dono não objetou): abertura escura com nome e ícone; boas-vindas na primeira vez (ilustração do Gemini; apelido e meta pedidos uma vez); aviso discreto "Sem internet: tudo continua funcionando"; resumo, textos, laboratório, lista e fontes no visual novo com topo na cor do assunto; telas vazias com ilustração do Gemini e frase de incentivo.
 - Editor de questões (`editor.html`): fica para depois (decisão do dono).
+
+## Bloco 6: movimento (fechado)
+- Passar de tela: mistura (decisão do dono): desliza ao entrar mais fundo (Início → assunto → pergunta; voltar faz o inverso); esmaece ao trocar de aba na barra.
+- Decisões do Claude: próxima pergunta entra deslizando pela direita; botões encolhem levemente ao toque; painel de retorno sobe com desaceleração suave; anéis e barras enchem ao abrir; números contam; tudo entre 0,2 e 0,4 s; "reduzir movimento" desliga tudo.
+
+## Bloco 7: celular e computador (fechado)
+- Uso real: principalmente celular; às vezes projetor na sala. O dono quer o visual otimizado para todas as telas.
+- Celular: como desenhado. Tablet: barra embaixo, assuntos em 3 colunas, mais respiro. Computador: barra vira coluna fixa à esquerda; Início em duas colunas (anéis e sugestão | assuntos em 3–4 colunas); pergunta em coluna central (~70 letras por linha); painel de retorno vira cartão abaixo das alternativas.
+- Modo projetor (aprovado): botão no Perfil e na tela do assunto; letra bem maior; sempre claro com contraste reforçado; esconde apelido, anéis, sequência e selos; retorno só aparece ao tocar "Mostrar resposta".
