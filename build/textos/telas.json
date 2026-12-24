@@ -1,0 +1,163 @@
+[
+ {
+  "id": "fb_certo",
+  "arquivo": "app-retorno.js",
+  "atual": "Correto!",
+  "onde": "Título do painel quando a resposta está certa",
+  "max": 30
+ },
+ {
+  "id": "fb_certo_dica",
+  "arquivo": "app-retorno.js",
+  "atual": "Correto, com dica! (meio ponto)",
+  "onde": "Título do painel: acertou usando a dica no modo cronometrado (vale meio ponto)",
+  "max": 45
+ },
+ {
+  "id": "fb_tempo",
+  "arquivo": "app-retorno.js",
+  "atual": "Tempo esgotado.",
+  "onde": "Título do painel quando o tempo da pergunta acaba",
+  "max": 30
+ },
+ {
+  "id": "fb_errado",
+  "arquivo": "app-retorno.js",
+  "atual": "Não foi dessa vez.",
+  "onde": "Título do painel quando a resposta está errada",
+  "max": 30
+ },
+ {
+  "id": "res_100",
+  "arquivo": "app-resultado.js",
+  "atual": "Perfeito!",
+  "onde": "Título do resultado com 100% de acerto",
+  "max": 24
+ },
+ {
+  "id": "res_90",
+  "arquivo": "app-resultado.js",
+  "atual": "Excelente",
+  "onde": "Título do resultado com 90% a 99%",
+  "max": 24
+ },
+ {
+  "id": "res_70",
+  "arquivo": "app-resultado.js",
+  "atual": "Muito bom",
+  "onde": "Título do resultado com 70% a 89%",
+  "max": 24
+ },
+ {
+  "id": "res_40",
+  "arquivo": "app-resultado.js",
+  "atual": "No caminho certo",
+  "onde": "Título do resultado com 40% a 69%",
+  "max": 24
+ },
+ {
+  "id": "res_0",
+  "arquivo": "app-resultado.js",
+  "atual": "Hora de revisar",
+  "onde": "Título do resultado abaixo de 40%",
+  "max": 24
+ },
+ {
+  "id": "sug_novo",
+  "arquivo": "app-sugestao.js",
+  "atual": "Você ainda não respondeu nada deste assunto. Dez perguntas e pronto.",
+  "onde": "Sugestão do dia: assunto que a pessoa nunca abriu",
+  "max": 80
+ },
+ {
+  "id": "sug_meta",
+  "arquivo": "app-sugestao.js",
+  "atual": "Uma rodada rápida resolve.",
+  "onde": "Sugestão do dia: falta pouco para a meta de hoje",
+  "max": 50
+ },
+ {
+  "id": "sug_fim",
+  "arquivo": "app-sugestao.js",
+  "atual": "Quer mais? Escolha um assunto abaixo.",
+  "onde": "Sugestão do dia: meta de hoje já cumprida",
+  "max": 50
+ },
+ {
+  "id": "rev_vazio",
+  "arquivo": "app-revisar.js",
+  "atual": "Nenhum erro guardado. Por enquanto, tudo em equilíbrio.",
+  "onde": "Aba Revisar sem nenhum erro guardado",
+  "max": 70
+ },
+ {
+  "id": "rev_vazio_assunto",
+  "arquivo": "app-revisar.js",
+  "atual": "Nenhum erro guardado neste assunto. Tudo em equilíbrio.",
+  "onde": "Aba Revisar, dentro de um assunto sem erros",
+  "max": 70
+ },
+ {
+  "id": "des_vazio",
+  "arquivo": "app-desempenho.js",
+  "atual": "Termine uma rodada e sua evolução aparece aqui.",
+  "onde": "Aba Desempenho antes da primeira rodada",
+  "max": 70
+ },
+ {
+  "id": "perfil_vazio",
+  "arquivo": "app-perfil-aba.js",
+  "atual": "Responda algumas questões e sua sequência aparece aqui.",
+  "onde": "Perfil antes de responder questões",
+  "max": 70
+ },
+ {
+  "id": "conq_vazio",
+  "arquivo": "app-conquistas.js",
+  "atual": "Seus selos aparecem aqui quando você fechar uma rodada sem erros.",
+  "onde": "Conquistas sem nenhum selo",
+  "max": 80
+ },
+ {
+  "id": "conq_completa",
+  "arquivo": "app-conquistas.js",
+  "atual": "Coleção completa!",
+  "onde": "Conquistas: todos os 5 selos de um assunto",
+  "max": 30
+ },
+ {
+  "id": "selret",
+  "arquivo": "app-conquistas.js",
+  "atual": "Você já tinha conquistado estes selos!",
+  "onde": "Painel que mostra os selos ganhos antes desta versão",
+  "max": 60
+ },
+ {
+  "id": "sync_ok",
+  "arquivo": "app-perfil-aba.js",
+  "atual": "Conectado! Seu histórico está sincronizado.",
+  "onde": "Perfil: entrou na conta da turma",
+  "max": 60
+ },
+ {
+  "id": "sync_falha",
+  "arquivo": "app-perfil-aba.js",
+  "atual": "Não foi possível sincronizar agora.",
+  "onde": "Perfil: a nuvem não respondeu",
+  "max": 60
+ },
+ {
+  "id": "bemvindo",
+  "arquivo": "index.html",
+  "atual": "Que bom ter você aqui. Vamos colocar a física em movimento?",
+  "onde": "Boas-vindas na primeira vez que abre o app",
+  "max": 80
+ },
+ {
+  "id": "offline",
+  "arquivo": "index.html",
+  "atual": "Sem internet, mas tudo continua funcionando.",
+  "onde": "Aviso no alto da tela quando cai a internet",
+  "max": 60
+ }
+]
