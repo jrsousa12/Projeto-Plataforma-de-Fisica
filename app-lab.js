@@ -26,16 +26,7 @@ window.AppLabUtil = {
 };
 
 window.AppLab = (function () {
-  var montarAtivo = null,
-    icones = {
-      eletro: "⚡",
-      fluidos: "💧",
-      termo: "🔥",
-      onda: "🔊",
-      optica: "🔦",
-      mec: "🚀",
-      edin: "🔌",
-    };
+  var montarAtivo = null;
 
   function encerrarArea() {
     if (montarAtivo) montarAtivo();
@@ -72,7 +63,7 @@ window.AppLab = (function () {
       botao.setAttribute("aria-selected", "false");
       icone.className = "lab-area-icone";
       icone.setAttribute("aria-hidden", "true");
-      icone.textContent = icones[quiz.id] || "🧪";
+      icone.innerHTML = window.Icone ? Icone(quiz.id) : ""; /* ícones desenhados (icones.js), sem emoji */
       nome.textContent = quiz.nome;
       botao.appendChild(icone);
       botao.appendChild(nome);

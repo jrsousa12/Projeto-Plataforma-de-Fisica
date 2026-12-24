@@ -82,7 +82,7 @@ window.AppLabExperimentos.circuitos = function (area) {
       ctx.font = "12px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(p.tipo === "fonte" ? "⚡" : p.tipo === "resistor" ? "⊿" : "💡", p.x, p.y);
+      ctx.fillText(p.tipo === "fonte" ? "+" : p.tipo === "resistor" ? "⊿" : "◎", p.x, p.y);
     });
 
     // Desenhar corrente se houver circuito completo

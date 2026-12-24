@@ -4,9 +4,9 @@ window.AppLabExperimentos.microfone = function (area) {
     '<section class="lab-cartao"><h2 class="lab-titulo">Meu som</h2>' +
     '<p class="lab-explica">Ative o microfone para observar o formato da sua voz. O áudio é analisado na memória desta página: não é gravado nem enviado a servidores.</p>' +
     '<div class="lab-canvas-caixa"><canvas class="lab-canvas" id="lab-microfone" style="height:180px" aria-label="Osciloscópio da voz captada pelo microfone"></canvas></div>' +
-    '<div class="lab-botoes"><button type="button" class="lab-controle" id="lab-mic-iniciar">🎤 Ativar microfone</button>' +
+    '<div class="lab-botoes"><button type="button" class="lab-controle" id="lab-mic-iniciar">'+(window.Icone ? Icone("som") : "")+' Ativar microfone</button>' +
     '<button type="button" class="lab-controle" id="lab-mic-parar" hidden>Desligar</button></div>' +
-    '<p class="lab-aviso">🔒 O navegador pedirá sua permissão. Use este recurso apenas em um aparelho com microfone e desligue-o ao terminar.</p>' +
+    '<p class="lab-aviso">O navegador pedirá sua permissão. Use este recurso apenas em um aparelho com microfone e desligue-o ao terminar.</p>' +
     '<p class="lab-status" id="lab-mic-status" aria-live="polite">Microfone desligado.</p></section>';
   var canvas = area.querySelector("#lab-microfone"),
     ctx = canvas.getContext("2d"),

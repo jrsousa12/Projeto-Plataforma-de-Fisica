@@ -15,7 +15,7 @@ window.AppLabExperimentos.osciloscopio = function (area) {
       '<div><span>Período</span><strong id="lab-periodo">--</strong><span>s</span></div><div><span>Velocidade do som</span><strong>340</strong><span>m/s</span></div></div>' +
       '<div class="lab-botoes"><button type="button" class="lab-controle" id="lab-tocar">▶ Tocar som</button>' +
       '<label class="lab-controle"><input type="checkbox" id="lab-mudo"> Silenciar</label></div>' +
-      '<p class="lab-aviso">🔊 Use fones em volume confortável. O som gerado é limitado a 30% do volume máximo.</p>' +
+      '<p class="lab-aviso">Use fones em volume confortável. O som gerado é limitado a 30% do volume máximo.</p>' +
       '<p class="lab-status" id="lab-audio-status" aria-live="polite"></p></section>';
   area.innerHTML = html;
 

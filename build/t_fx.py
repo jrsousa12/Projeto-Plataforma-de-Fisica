@@ -12,12 +12,18 @@ with sync_playwright() as p:
 
     pg.goto(B + "index.html?q=eletro")
     pg.wait_for_timeout(500)
-    pg.click("#mnu")
+    # o botão de som fica no Perfil (barra de baixo); o som já vem ligado (fx.js)
+    pg.click("#bnav [data-aba=perfil]")
     pg.wait_for_timeout(150)
-    assert pg.locator("#snd").is_visible(), "#snd deveria estar visível no menu"
+    assert pg.locator("#snd").is_visible(), "#snd deveria estar visível no Perfil"
     pg.click("#snd")
     pg.wait_for_timeout(150)
-    assert pg.evaluate("localStorage.getItem('eletriz:snd')") == "true", "preferência de som não foi salva"
+    assert pg.evaluate("localStorage.getItem('eletriz:snd')") == "false", "preferência de som (desligar) não foi salva"
+    pg.click("#snd")
+    pg.wait_for_timeout(150)
+    assert pg.evaluate("localStorage.getItem('eletriz:snd')") == "true", "preferência de som (ligar) não foi salva"
+    pg.click("#bnav [data-aba=inicio]")
+    pg.wait_for_timeout(300)
 
     # Jogar 2 questões com som ligado
     pg.click("#go")
