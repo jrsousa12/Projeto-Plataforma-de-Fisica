@@ -2,10 +2,12 @@
 (function () {
   "use strict";
   var KEY = "eletriz:snd",
-    on = false,
+    on = true,
+    vib = true,
     ctx = null;
   try {
-    on = localStorage.getItem(KEY) === "true";
+    on = localStorage.getItem(KEY) !== "false"; /* som começa ligado; quem desligou continua sem som */
+    vib = localStorage.getItem("eletriz:vib") !== "false";
   } catch (e) {}
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function audio() {
@@ -87,12 +89,13 @@
   window.FX = {
     hit: function (ok) {
       if (ok) {
+        if (vib) buzz([40, 60, 40]);
         if (on) {
           tone(660, 0.14, "triangle", 0);
           tone(880, 0.2, "triangle", 0.1);
         }
       } else {
-        buzz(120);
+        if (vib) buzz(120);
         if (on) tone(180, 0.28, "sawtooth", 0, 0.12);
       }
     },
@@ -109,41 +112,51 @@
         tone(330, 0.35, "sine", 0.18);
       }
     },
+    /* meta do dia fechada: três notas curtas subindo */
+    meta: function () {
+      if (on)
+        [784, 988, 1319].forEach(function (f, k) {
+          tone(f, 0.16, "triangle", 0.25 + k * 0.09, 0.14);
+        });
+    },
     confetti: confetti,
   };
   function paint(b) {
     b.innerHTML = Icone(on ? "som" : "mudo") + " Som";
     b.setAttribute("aria-pressed", on ? "true" : "false");
   }
-  document.addEventListener("DOMContentLoaded", function () {
-    var b = document.getElementById("snd");
-    if (!b) return;
-    paint(b);
-    b.onclick = function () {
-      on = !on;
-      try {
-        localStorage.setItem(KEY, JSON.stringify(on));
-      } catch (e) {}
+  function paintV(b) {
+    b.innerHTML = Icone("vibrar") + " Vibração";
+    b.setAttribute("aria-pressed", vib ? "true" : "false");
+  }
+  function guardar(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+  }
+  /* botões de Perfil > Preferências: Som (#snd) e Vibração (#vib) */
+  function ligar() {
+    var b = document.getElementById("snd"),
+      v = document.getElementById("vib");
+    if (b && !b.onclick) {
       paint(b);
-      if (on) {
-        tone(660, 0.12, "triangle", 0);
-      }
-    };
-  });
-  if (document.readyState !== "loading") {
-    var b0 = document.getElementById("snd");
-    if (b0 && !b0.onclick) {
-      paint(b0);
-      b0.onclick = function () {
+      b.onclick = function () {
         on = !on;
-        try {
-          localStorage.setItem(KEY, JSON.stringify(on));
-        } catch (e) {}
-        paint(b0);
-        if (on) {
-          tone(660, 0.12, "triangle", 0);
-        }
+        guardar(KEY, on);
+        paint(b);
+        if (on) tone(660, 0.12, "triangle", 0);
+      };
+    }
+    if (v && !v.onclick) {
+      paintV(v);
+      v.onclick = function () {
+        vib = !vib;
+        guardar("eletriz:vib", vib);
+        paintV(v);
+        if (vib) buzz(40);
       };
     }
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ligar);
+  else ligar();
 })();

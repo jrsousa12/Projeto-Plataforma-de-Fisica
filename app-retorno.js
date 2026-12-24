@@ -83,6 +83,7 @@ window.AppRetorno = function (c) {
       var mp = document.createElement("p");
       mp.className = "msg ok";
       mp.innerHTML = Icone("alvo") + " Meta do dia cumprida! Muito bem!";
+      if (window.FX && window.FX.meta) window.FX.meta();
       $("fb").appendChild(mp);
     }
     $("next").textContent = o.ultima ? "Ver resultado" : "Próxima pergunta";
