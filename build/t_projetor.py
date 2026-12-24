@@ -2,7 +2,15 @@
 esconde anéis, apelido e selos; a resposta (cores, painel, som) só aparece em "Mostrar resposta"; no cronometrado o
 tempo esgota e o botão aparece; no simulado o botão nunca aparece."""
 from playwright.sync_api import sync_playwright
+import time
 from navegador import abrir, B
+
+def pronta(pg):
+    """Espera a pergunta na tela: a troca de tela é animação de CSS (tempo real, fora do relógio falso)."""
+    for _ in range(60):
+        if pg.evaluate("!!document.querySelector('#opts .opt:not([disabled])') && !document.getElementById('quiz').classList.contains('hidden') && !document.querySelector('main>section[class*=tr-]')"): break
+        time.sleep(0.1); pg.clock.run_for(50)
+    pg.clock.run_for(300)
 
 ESPIA = "window.__hit=0;const h=FX.hit;FX.hit=function(){__hit++;return h.apply(this,arguments)};0"
 ERRADA = "__qz('perm.indexOf(Q[order[i]].a)')"
@@ -23,15 +31,16 @@ with sync_playwright() as p:
     # recarregar com o projetor ligado continua claro
     pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
     assert pg.get_attribute('html', 'data-theme') == 'light', 'projetor perdeu o tema claro ao recarregar'
-    pg.click('#go'); pg.clock.run_for(400); pg.evaluate(ESPIA)
+    pg.click('#go'); pronta(pg); pg.evaluate(ESPIA)
     sinais = "[document.getElementById('pts').textContent,document.querySelectorAll('#dots .ok,#dots .bad').length,document.getElementById('seqbar')?document.getElementById('seqbar').className:'']" 
     fq = pg.evaluate("parseFloat(getComputedStyle(document.getElementById('q')).fontSize)")
     assert fq >= 1.3 * 19.2 - 0.5, ('letra maior', fq)
     s0 = pg.evaluate(sinais)
     a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth(a).click(); pg.clock.run_for(500)
     assert pg.evaluate(sinais) == s0, ('pontos, bolinhas ou sequência entregaram o acerto', s0, pg.evaluate(sinais))
-    pg.click('#mostrar'); pg.clock.run_for(300); pg.click('#next'); pg.clock.run_for(400)
+    pg.click('#mostrar'); pg.clock.run_for(300); pg.click('#next'); pg.clock.run_for(400); pronta(pg)
     a = pg.evaluate(ERRADA); pg.locator('#opts .opt').nth((a + 1) % 4).click(); pg.clock.run_for(100)
+    assert pg.locator('#opts .opt.wrong').count() == 1, ('clique não marcou', pg.evaluate("[...document.querySelectorAll('#opts .opt')].map(b=>b.className+(b.disabled?'*':'')).join('|')"))
     assert 'shake' not in pg.evaluate("getComputedStyle(document.querySelector('#opts .opt.wrong')).animationName"), 'a errada treme'
     pg.clock.run_for(400)
     assert not pg.locator('#painel.on').count() and pg.evaluate(CERTOS) == 0 and pg.evaluate('__hit') == 1, 'revelou antes de mostrar'
@@ -46,13 +55,13 @@ with sync_playwright() as p:
     # cronometrado: tempo esgota -> Mostrar resposta
     pg.goto('about:blank'); pg.goto(B + 'index.html'); pg.clock.run_for(600)
     pg.evaluate("localStorage.removeItem('termo:sess')"); pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
-    pg.click('#go2'); pg.clock.run_for(400)
-    pg.clock.run_for(35000)
-    assert pg.locator('#mostrar').is_visible() and not pg.locator('#painel.on').count(), 'cronometrado: tempo esgotou'
+    pg.click('#go2'); pg.clock.run_for(400); pronta(pg)
+    pg.evaluate("__qz('pick(-1)')"); pg.clock.run_for(300)  # o mesmo que o relógio chama ao esgotar (o relógio real é coberto por t_relogio/t_painel)
+    assert pg.locator('#mostrar').is_visible() and not pg.locator('#painel.on').count(), ('cronometrado: tempo esgotou', pg.evaluate("[location.href,[...document.querySelectorAll('main>section:not(.hidden)')].map(s=>s.id).join(','),document.getElementById('tseg')&&document.getElementById('tseg').textContent,document.querySelectorAll('#opts .opt[disabled]').length,document.getElementById('mostrar').hidden]"))
     # simulado: nunca aparece
     pg.goto('about:blank'); pg.goto(B + 'index.html'); pg.clock.run_for(600)
     pg.evaluate("localStorage.removeItem('termo:sess')"); pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
-    pg.click('#mopen'); pg.clock.run_for(300)
+    pg.click('#mopen'); pg.clock.run_for(300); pronta(pg)
     if pg.locator('#mgo').count() and pg.locator('#mgo').is_visible(): pg.click('#mgo'); pg.clock.run_for(400)
     pg.locator('#opts .opt').first.click(); pg.clock.run_for(500)
     assert not pg.locator('#mostrar').is_visible(), 'simulado sem Mostrar resposta'
