@@ -1,6 +1,7 @@
 import json,sys,urllib.parse
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-users={};docs={}
+users={'prof@teste':{'pw':'123456','uid':'prof'}};docs={};profs={}
+PROF='prof'
 class H(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
     def cors(self):
@@ -21,6 +22,9 @@ class H(BaseHTTPRequestHandler):
             j=json.loads(raw);x=users.get(j['email'])
             if not x or x['pw']!=j['password']: return self.out(400,{"error":{"message":"INVALID_LOGIN_CREDENTIALS"}})
             return self.out(200,self.sess(x['uid']))
+        if u.path=='/__seed':
+            for uid,d in json.loads(raw).items(): docs[uid]=d
+            return self.out(200,{})
         if u.path.endswith('/token'):
             q=urllib.parse.parse_qs(raw);r=q['refresh_token'][0]
             return self.out(200,{"id_token":"t-"+r[2:],"refresh_token":r,"expires_in":"3600"})
@@ -28,10 +32,20 @@ class H(BaseHTTPRequestHandler):
     def auth(self,uid): return self.headers.get('Authorization')=='Bearer t-'+uid
     def do_GET(self):
         p=urllib.parse.urlparse(self.path).path
+        if p.endswith('/documents/alunos'):
+            if not self.auth(PROF): return self.out(403,{"error":{"message":"PERMISSION_DENIED"}})
+            q=urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query);i=int(q.get('pageToken',['0'])[0]);ks=sorted(docs)
+            r={"documents":[dict(docs[k],name=p+'/'+k) for k in ks[i:i+2]]}
+            if i+2<len(ks): r["nextPageToken"]=str(i+2)
+            return self.out(200,r)
         if '/documents/alunos/' in p:
             uid=p.split('/alunos/')[1]
-            if not self.auth(uid): return self.out(403,{"error":{"message":"PERMISSION_DENIED"}})
+            if not (self.auth(uid) or self.auth(PROF)): return self.out(403,{"error":{"message":"PERMISSION_DENIED"}})
             return self.out(200,docs[uid]) if uid in docs else self.out(404,{})
+        if '/documents/professores/' in p:
+            uid=p.split('/professores/')[1]
+            if not self.auth(uid) or uid!=PROF: return self.out(403,{"error":{"message":"PERMISSION_DENIED"}})
+            return self.out(200,profs[uid]) if uid in profs else self.out(404,{})
         if p=='/__docs': return self.out(200,docs)
         self.out(404,{})
     def do_PATCH(self):
@@ -40,5 +54,9 @@ class H(BaseHTTPRequestHandler):
             uid=p.split('/alunos/')[1]
             if not self.auth(uid): return self.out(403,{"error":{"message":"PERMISSION_DENIED"}})
             docs[uid]=json.loads(raw);return self.out(200,docs[uid])
+        if '/documents/professores/' in p:
+            uid=p.split('/professores/')[1]
+            if not self.auth(uid) or uid!=PROF: return self.out(403,{"error":{"message":"PERMISSION_DENIED"}})
+            profs[uid]=json.loads(raw);return self.out(200,profs[uid])
         self.out(404,{})
 ThreadingHTTPServer(('127.0.0.1',int(sys.argv[1])),H).serve_forever()
