@@ -54,6 +54,10 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-abas.js` | Barra de baixo com 4 abas (Início, Revisar, Desempenho, Perfil) |
 | `app-perfil-aba.js` | Aba Perfil: apelido, preferências, conta na nuvem e fontes |
 | `app-instalar.js` | Instalar o app: seção no Perfil (botão do navegador, dica do iPhone, tela cheia) |
+| `painel-professor/estilo-painel.css`, `painel-professor/index.html`, `painel-professor/manifest.webmanifest`, `painel-professor/painel-app.js`, `painel-professor/sw.js` | Painel do professor (app separado): página, rotas e tela de entrar, visual, instalação e modo sem internet |
+| `painel-professor/painel-codigos.js`, `painel-professor/painel-nuvem.js` | Painel do professor: conta do professor, alunos e turmas na nuvem (REST) e geração dos códigos |
+| `painel-professor/painel-calculo.js`, `painel-professor/painel-questoes.js` | Painel do professor: contas (atenção, acertos por assunto, mais erradas, planilha) e texto das questões |
+| `painel-professor/painel-aluno.js`, `painel-professor/painel-turma.js`, `painel-professor/painel-turmas.js` | Painel do professor: telas de turmas, turma e aluno |
 | `app-revisar.js` | Aba Revisar: caderno de erros e cartões, de todos os assuntos ou de um |
 | `app-desempenho.js` | Aba Desempenho: semana em anéis, acerto por assunto e últimas rodadas |
 | `app-aneis.js` | Quadro de 3 anéis da tela inicial: meta, acertos de hoje e sequência |
@@ -154,7 +158,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['dados','ts','codigo'])
         && request.resource.data.dados is string
         && request.resource.data.dados.size() < 300000
-        && request.resource.data.get('codigo', '') is string;
+        && (!('codigo' in request.resource.data)
+          || request.resource.data.codigo.lower().replace('-', '') + '@alunos.quizfisica.app' == request.auth.token.email);
     }
     match /professores/{uid} {
       allow read, write: if professor() && request.auth.uid == uid;
@@ -162,7 +167,7 @@ service cloud.firestore {
   }
 }
 ```
-   Troque `SEU-EMAIL@exemplo.com` pelo e-mail da sua conta de professor (passo 6).
+   Troque `SEU-EMAIL@exemplo.com` pelo e-mail da sua conta de professor. **Crie essa conta antes de colar as regras** (passo 6), para ninguém registrar o seu e-mail antes de você. A regra do `codigo` impede que um aluno se passe por outro no painel.
 4. **Configurações do projeto → Geral → Seus apps → Web (</>)**: registre um app e copie `apiKey` e `projectId` para o arquivo `firebase-config.js`. Envie-o ao GitHub.
 5. (Recomendado) No Google Cloud Console, em **APIs e serviços → Credenciais**, restrinja a chave de API ao endereço do seu GitHub Pages.
 

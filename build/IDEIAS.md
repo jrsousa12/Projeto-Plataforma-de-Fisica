@@ -1,7 +1,9 @@
 # Ideias para o futuro
 
-## Painel do professor (no próprio app) — PRÓXIMA
+## ~~Painel do professor~~ — feito em 25/12/2026 (app separado `painel-professor/`)
 > Decisão do dono em 24/12/2026: substitui a exportação de questões (JSON) e o planejamento do Kahoot. O dono vai construir o painel do professor dentro do app; conversar o desenho com ele antes de codar.
+
+- Próximos passos possíveis (só com pedido do dono): atividades e simulados por código, importar por arquivo (como na Matemática) para quem não tem internet, mostrar no painel os temas de cada assunto.
 
 ## Outras
 - ~~Fontes em português do Brasil na lista FONTE (Toda Matéria, InfoEscola, GREF) depois de conferir cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
