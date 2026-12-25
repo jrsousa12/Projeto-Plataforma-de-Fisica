@@ -16,14 +16,19 @@
   }
   var P = (window.Perfil = {
     ler: ler,
-    /* [tentativas, acertos, último uso] por id */
-    registrar: function (id, ok) {
+    /* [tentativas, acertos, último uso, {alternativa marcada: vezes}] por id (índice 3 só quando há letra) */
+    registrar: function (id, ok, letra) {
       if (!id || /^n\d+$/.test(id)) return;
       var o = ler(),
         e = o[id] || [0, 0, 0];
       e[0]++;
       if (ok) e[1]++;
       e[2] = Date.now();
+      if (typeof letra === "number" && letra >= 0) {
+        var m = e[3] || {};
+        m[letra] = (m[letra] || 0) + 1;
+        e[3] = m;
+      }
       o[id] = e;
       gravar(o);
     },

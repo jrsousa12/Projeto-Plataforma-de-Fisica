@@ -144,18 +144,29 @@ Sem configurar nada, o app funciona só no aparelho. Para o histórico (acertos,
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function professor() {
+      return request.auth != null && request.auth.token.email == "SEU-EMAIL@exemplo.com";
+    }
     match /alunos/{uid} {
+      allow read: if professor();
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['dados','ts'])
+        && request.resource.data.keys().hasOnly(['dados','ts','codigo'])
         && request.resource.data.dados is string
-        && request.resource.data.dados.size() < 300000;
+        && request.resource.data.dados.size() < 300000
+        && request.resource.data.get('codigo', '') is string;
+    }
+    match /professores/{uid} {
+      allow read, write: if professor() && request.auth.uid == uid;
     }
   }
 }
 ```
+   Troque `SEU-EMAIL@exemplo.com` pelo e-mail da sua conta de professor (passo 6).
 4. **Configurações do projeto → Geral → Seus apps → Web (</>)**: registre um app e copie `apiKey` e `projectId` para o arquivo `firebase-config.js`. Envie-o ao GitHub.
 5. (Recomendado) No Google Cloud Console, em **APIs e serviços → Credenciais**, restrinja a chave de API ao endereço do seu GitHub Pages.
+
+6. **Conta do professor:** em **Authentication → Users → Adicionar usuário**, crie uma conta com o seu e-mail e uma senha. É com ela que você entra no **painel do professor** (`painel-professor/`, no mesmo endereço do app: `.../painel-professor/`). O painel mostra as turmas, quem precisa de atenção, os acertos por assunto e as questões mais erradas. Só essa conta lê o histórico dos alunos (regra `professor()` acima).
 
 **Códigos dos alunos:** em `editor.html`, seção **Códigos dos alunos**, gere e imprima uma lista (um código por aluno, ex.: `K7M2-QX9P`). O aluno digita o código em **Desempenho → Minha conta** e a conta é criada na primeira vez. Cada aluno só acessa o próprio documento (regras acima). Guarde a lista de códigos com você.
 

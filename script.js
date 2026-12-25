@@ -273,7 +273,7 @@ window.__boot = function (id) {
       oi = k < 0 ? -1 : perm[k],
       ok = nok !== undefined ? nok : oi === d.a,
       bs = $("opts").children;
-    if (window.Perfil && !d.g) window.Perfil.registrar(d.id, ok);
+    if (window.Perfil && !d.g) window.Perfil.registrar(d.id, ok, oi);
     var mf = window.Meta ? window.Meta.inc(ok) : false;
     for (var n = 0; n < bs.length; n++) {
       bs[n].disabled = true;

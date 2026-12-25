@@ -38,6 +38,11 @@
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "");
   }
+  /* código no formato impresso (XXXX-XXXX), o mesmo que o professor vê no painel */
+  function fmtCod(c) {
+    var n = norm(c);
+    return n.length === 8 ? n.slice(0, 4) + "-" + n.slice(4) : n;
+  }
   function email(c) {
     return norm(c).toLowerCase() + "@alunos.quizfisica.app";
   }
@@ -202,11 +207,15 @@
   function enviar(d) {
     var ts = Date.now();
     return token().then(function (t) {
-      return fetch(docUrl() + "?updateMask.fieldPaths=dados&updateMask.fieldPaths=ts", {
+      return fetch(docUrl() + "?updateMask.fieldPaths=dados&updateMask.fieldPaths=ts&updateMask.fieldPaths=codigo", {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + t },
         body: JSON.stringify({
-          fields: { dados: { stringValue: JSON.stringify(d) }, ts: { integerValue: String(ts) } },
+          fields: {
+            dados: { stringValue: JSON.stringify(d) },
+            ts: { integerValue: String(ts) },
+            codigo: { stringValue: fmtCod((sessao() || {}).cod) },
+          },
         }),
       }).then(function (r) {
         if (!r.ok) throw new Error("erro ao enviar");
