@@ -7,6 +7,7 @@ import json,subprocess
 lista=re.search(r'BASE\s*=\s*\[(.*?)\]',sw,re.S).group(1)
 arqs=[x for x in re.findall(r'"([^"]+)"',lista) if x!='./']
 arqs+=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).todosArquivos()))',A+'quizzes.js'],text=True))  # arquivos dos quizzes (quizzes.js)
+if os.path.exists(A+'imagens.js'): arqs+=json.loads(re.search(r'IMAGENS\s*=\s*(\[.*?\])',open(A+'imagens.js',encoding='utf-8').read(),re.S).group(1))  # figuras do conversor
 h=hashlib.sha1()
 for f in sorted(arqs):
     p=A+f

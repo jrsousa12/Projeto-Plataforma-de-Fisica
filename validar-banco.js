@@ -94,7 +94,10 @@ Object.keys(B).forEach((q) => {
     }
     if (d.n !== undefined && ![1, 2, 3].includes(d.n)) E(`${loc}: nível "n" deve ser 1, 2 ou 3`);
     if (d.an && win.ANIM && !win.ANIM[d.an]) E(`${loc}: animação "${d.an}" não existe`);
-    if (d.f && win.FIG && !win.FIG[d.f]) W(`${loc}: figura "${d.f}" não carregada neste teste`);
+    if (d.f && /\.(png|jpe?g|webp)$/i.test(d.f)) {
+      /* figura em imagem (conversor de Word/PDF): o arquivo precisa existir */
+      if (!fs.existsSync(require("path").join(__dirname, d.f))) E(`${loc}: imagem "${d.f}" não encontrada`);
+    } else if (d.f && win.FIG && !win.FIG[d.f]) W(`${loc}: figura "${d.f}" não carregada neste teste`);
   });
   const n = B[q].length;
   console.log(`${q}: ${n} perguntas, ${Object.keys(A).length} áreas`);

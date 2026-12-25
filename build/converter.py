@@ -1,209 +1,112 @@
-"""Conversor de Word (docx) e PDF para o formato de banco de perguntas do app.
+"""Conversor de Word (.docx) e PDF para questões do app (motor; só os comandos).
 
-Uso:
-  python3 build/converter.py arquivo.docx --quiz eletro --saida saida.js
-  python3 build/converter.py arquivo.pdf --quiz mec --nivel 2 --saida saida.js
+Uso (da raiz ou de build/):
+  python3 build/converter.py prova.docx --quiz mec      converte e confere (não grava no banco)
+  python3 build/converter.py prova.pdf --quiz termo --saida build/novas/termo_prova.json
+  depois, se o resumo não tiver erro: python3 build/novas.py aplicar <arquivo .json gerado>
 
-Modelo do Word:
-  ## Assunto – nível N
-  1. enunciado da questão
-  a) alternativa A
-  b) alternativa B
-  c) alternativa C
-  d) alternativa D
-  Gabarito: b
-  Dica: dica opcional
-  Explicação: explicação completa
-
-Saída: arquivo .js compatível com window.BANKS.<quiz>=[ {...} ]
-       e registro em build/novas/exportadas.jsonl (para não repetir entre turmas).
+Partes: converter_ler.py (ler Word/PDF), converter_modelo.py (modelo fixo),
+converter_monta.py (formato do motor). Modelo para o professor: build/exemplos/modelo-word.docx.
+Figuras: viram arquivos em img/ (lista em imagens.js, para o modo sem internet);
+as marcadas [redesenhar] ficam listadas em build/novas/redesenhar.md.
 """
-import argparse, json, os, re, sys, zipfile
+import argparse, datetime, json, os, re, subprocess, sys
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXPORTADAS = os.path.join(RAIZ, 'build', 'novas', 'exportadas.jsonl')
-
-# letra do quiz → usada no id das questões (q001, f001, d001…)
-LETRA_POR_QUIZ = {
-    'eletro': 'q', 'fluidos': 'f', 'termo': 't', 'onda': 'o',
-    'optica': 'p', 'mec': 'm', 'edin': 'd',
-}
-QUIZ_POR_LETRA = {v: k for k, v in LETRA_POR_QUIZ.items()}
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+RAIZ = os.path.dirname(AQUI)
+NOVAS = os.path.join(AQUI, "novas")
+IMG = os.path.join(RAIZ, "img")
+IMAGENS_JS = os.path.join(RAIZ, "imagens.js")  # os testes trocam estes três caminhos
+import converter_ler, converter_modelo, converter_monta
 
 
-def proximo_id(quiz, ids_existentes):
-    letra = LETRA_POR_QUIZ[quiz]
-    n = 1
-    usados = {i for i in ids_existentes if i.startswith(letra)}
-    while f'{letra}{n:03d}' in usados:
-        n += 1
-    return f'{letra}{n:03d}'
+def areas_do_quiz(quiz):
+    js = "global.window=global;global.self=global;require(process.argv[1]);console.log(JSON.stringify(window.QUIZZES[process.argv[2]].areas))"
+    q = os.path.join(RAIZ, f"quiz-{quiz}.js")
+    return json.loads(subprocess.check_output(["node", "-e", js, q, quiz], text=True))
 
 
-def registrar_exportada(quiz, ids):
-    os.makedirs(os.path.dirname(EXPORTADAS), exist_ok=True)
-    ja_exportadas = set()
-    if os.path.exists(EXPORTADAS):
-        with open(EXPORTADAS, encoding='utf-8') as f:
-            for linha in f:
-                linha = linha.strip()
-                if linha:
-                    try:
-                        ja_exportadas.add(json.loads(linha)['id'])
-                    except Exception:
-                        pass
-    novas = [i for i in ids if i not in ja_exportadas]
-    with open(EXPORTADAS, 'a', encoding='utf-8') as f:
-        for iid in novas:
-            f.write(json.dumps({'id': iid, 'quiz': quiz}, ensure_ascii=False) + '\n')
-    return len(novas)
+def lista_imagens():
+    """Regrava imagens.js com todas as figuras de img/ (o sw.js guarda para usar sem internet)."""
+    nomes = sorted(f for f in os.listdir(IMG) if re.search(r"\.(png|jpe?g|webp)$", f, re.I)) if os.path.isdir(IMG) else []
+    with open(IMAGENS_JS, "w", encoding="utf-8") as f:
+        f.write("/* Gerado por build/converter.py: figuras das questões (img/). Não editar à mão. */\n")
+        f.write("self.IMAGENS = " + json.dumps(["img/" + n for n in nomes]) + ";\n")
 
 
-def extrair_docx(caminho):
-    """Lê um .docx e devolve lista de questões (dicts)."""
-    import docx
-    doc = docx.Document(caminho)
-    return _processar_linhas((p.text for p in doc.paragraphs))
+def guardar_figuras(cru, d, base, redesenhar):
+    if not cru["imagens"]:
+        return
+    os.makedirs(IMG, exist_ok=True)
+    dados, ext = cru["imagens"][0]  # uma figura por questão (a primeira)
+    nome = f"{base}_{cru['num']:03d}.{ext}"
+    with open(os.path.join(IMG, nome), "wb") as f:
+        f.write(dados)
+    d["f"] = "img/" + nome
+    if not d.get("calc"):
+        d["animacao"] = {"decisao": "nao_aplica", "motivo": "a figura da questão (Word/PDF) já mostra a situação"}
+    if "[redesenhar]" in cru["enunciado"]:
+        redesenhar.append(f"- `img/{nome}`: {d['q'][:80]}")
 
 
-def extrair_pdf(caminho):
-    """Lê um .pdf e devolve lista de questões (dicts)."""
-    import fitz
-    doc = fitz.open(caminho)
+def verificar(saida, nums):
+    """Roda novas.py verificar e troca 'arquivo#i' por 'questão N do Word'."""
+    r = subprocess.run([sys.executable, os.path.join(AQUI, "novas.py"), "verificar", saida],
+                       capture_output=True, text=True, cwd=AQUI)
+    base = os.path.basename(saida)
     linhas = []
-    for pagina in doc:
-        texto = pagina.get_text('text')
-        linhas.extend(texto.splitlines())
-    doc.close()
-    return _processar_linhas(linhas)
+    for l in r.stdout.splitlines():
+        if l.startswith(("ERRO", "aviso")):
+            l = re.sub(re.escape(base) + r"#(\d+)", lambda m: f"questão {nums[int(m.group(1)) - 1]}", l)
+            linhas.append(l)
+    return r.returncode, linhas, (r.stdout.strip().splitlines() or [""])[-1]
 
 
-def _processar_linhas(linhas_iter):
-    """Recebe um iterador de strings (linhas) e devolve lista de questões."""
-    questoes = []
-    atual = None
-    alternativas = []
-
-    def flush():
-        nonlocal atual, alternativas
-        if atual and alternativas:
-            questoes.append(monta_questao(atual, alternativas))
-        atual = None
-        alternativas = []
-
-    for texto in linhas_iter:
-        texto = texto.strip()
-        if not texto:
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Converte Word/PDF em questões do app (confere; não grava no banco).")
+    ap.add_argument("arquivo")
+    ap.add_argument("--quiz", required=True, help="eletro, fluidos, termo, onda, optica, mec, edin")
+    ap.add_argument("--saida", help="arquivo .json (padrão: build/novas/<quiz>_word_<data>.json)")
+    ap.add_argument("--sem-verificar", action="store_true", help="não roda o novas.py verificar")
+    a = ap.parse_args(argv)
+    if not os.path.exists(a.arquivo):
+        sys.exit("Arquivo não encontrado: " + a.arquivo)
+    areas = areas_do_quiz(a.quiz)
+    crus, problemas = converter_modelo.separar(converter_ler.ler(a.arquivo))
+    hoje = datetime.date.today().isoformat()
+    saida = a.saida or os.path.join(NOVAS, f"{a.quiz}_word_{hoje}.json")
+    base = a.quiz + "_" + re.sub(r"[^a-z0-9]+", "-", converter_monta.norm(os.path.splitext(os.path.basename(a.arquivo))[0]))[:30]
+    boas, nums, redesenhar = [], [], []
+    for cru in crus:
+        d, p = converter_monta.montar(cru, areas)
+        if p:
+            problemas += [f"questão {cru['num']}: {x}" for x in p]
             continue
-        m = re.match(r'^##\s*(.+?)\s*[–-]\s*nivel\s*(\d+)\s*$', texto, re.I)
-        if m:
-            flush()
-            atual = {'assunto': m.group(1).strip(), 'nivel': int(m.group(2))}
-            continue
-        m = re.match(r'^(\d+)\.\s+(.+)$', texto)
-        if m:
-            flush()
-            atual = {'enunciado': m.group(2).strip()}
-            continue
-        m = re.match(r'^([a-d])\s*[\)\.]\s+(.+)$', texto, re.I)
-        if m and atual is not None:
-            alternativas.append((m.group(1).lower(), m.group(2).strip()))
-            continue
-        m = re.match(r'^gabarito\s*[:]\s*([a-d])\s*$', texto, re.I)
-        if m and atual is not None:
-            atual['gabarito'] = m.group(1).lower()
-            continue
-        m = re.match(r'^dica\s*[:]\s*(.+)$', texto, re.I)
-        if m and atual is not None:
-            atual['dica'] = m.group(1).strip()
-            continue
-        m = re.match(r'^explicação\s*[:]\s*(.+)$', texto, re.I)
-        if m and atual is not None:
-            atual['explicacao'] = m.group(1).strip()
-            continue
-    flush()
-    return questoes
+        guardar_figuras(cru, d, base, redesenhar)
+        boas.append(d); nums.append(cru["num"])
+    lista_imagens()
+    if redesenhar:
+        with open(os.path.join(NOVAS, "redesenhar.md"), "a", encoding="utf-8") as f:
+            f.write(f"\n## {os.path.basename(a.arquivo)} ({hoje})\n" + "\n".join(redesenhar) + "\n")
+    print(f"{len(crus)} questão(ões) no arquivo; {len(boas)} convertida(s); {len(crus) - len(boas)} com problema no modelo.")
+    for x in problemas:
+        print("  CORRIGIR NO WORD:", x)
+    if not boas:
+        return 1
+    with open(saida, "w", encoding="utf-8") as f:
+        json.dump({"quiz": a.quiz, "questoes": boas}, f, ensure_ascii=False, indent=1)
+    print("Gerado:", os.path.relpath(saida, RAIZ), f"| figuras: {sum(1 for d in boas if d.get('f'))}", f"| [redesenhar]: {len(redesenhar)}")
+    if a.sem_verificar:
+        return 1 if problemas else 0
+    cod, linhas, fim = verificar(saida, nums)
+    for l in linhas:
+        print("  " + l)
+    print("Conferência:", fim)
+    if cod == 0 and not problemas:
+        print("Tudo certo. Para gravar no banco: python3 build/novas.py aplicar " + os.path.relpath(saida, RAIZ))
+    return 1 if (cod or problemas) else 0
 
 
-def monta_questao(atual, alternativas):
-    if len(alternativas) < 2 or len(alternativas) > 4:
-        raise ValueError(f"Questão '{atual.get('enunciado','')[:50]}...': {len(alternativas)} alternativas (precisa de 2 a 4)")
-    gab = atual.get('gabarito', '')
-    if gab not in 'abcd':
-        raise ValueError(f"Gabarito inválido '{gab}' em '{atual.get('enunciado','')[:50]}...'")
-    pos = ord(gab) - ord('a')
-    o = [a for _, a in alternativas]
-    v = 1 if len(set(a.lower() for a in o)) <= 2 else 0  # verdadeiro/falso → ordem fixa
-    c = 1 if re.search(r'\d+', atual['enunciado']) else 0  # tem número → cálculo provável
-    return {
-        'id': None,  # preenchido depois
-        't': None,   # preenchido depois
-        'q': atual['enunciado'],
-        'o': o,
-        'a': pos,
-        'h': atual.get('dica', ''),
-        'e': atual.get('explicacao', ''),
-        'v': v,
-        'c': c,
-    }
-
-
-def gerar_saida(questoes, quiz, caminho_saida):
-    letra = LETRA_POR_QUIZ[quiz]
-    ids_existentes = set()
-    arquivo_banco = os.path.join(RAIZ, f'perguntas-{quiz}.js')
-    if os.path.exists(arquivo_banco):
-        with open(arquivo_banco, encoding='utf-8') as f:
-            for linha in f:
-                ids_existentes.update(re.findall(r'"id":\s*"([a-z]\d+)"', linha))
-
-    for i, questao in enumerate(questoes):
-        questao['id'] = proximo_id(quiz, ids_existentes | {q['id'] for q in questoes[:i]})
-        questao['t'] = letra  # área padrão do quiz; pode ser sobrescrita pelo professor
-        ids_existentes.add(questao['id'])
-
-    registros = []
-    for q in questoes:
-        registros.append(json.dumps(q, ensure_ascii=False, separators=(',', ':')))
-
-    js = 'window.BANKS.' + quiz + '=[\n  ' + ',\n  '.join(registros) + '\n];\n'
-    with open(caminho_saida, 'w', encoding='utf-8') as f:
-        f.write(js)
-
-    ids_gerados = [q['id'] for q in questoes]
-    n_novas = registrar_exportada(quiz, ids_gerados)
-    return ids_gerados, n_novas
-
-
-def main():
-    ap = argparse.ArgumentParser(description='Converte docx/pdf para banco de perguntas do app.')
-    ap.add_argument('arquivo', help='Caminho do .docx ou .pdf')
-    ap.add_argument('--quiz', required=True, choices=list(LETRA_POR_QUIZ), help='Quiz de destino (eletro, fluidos, termo, onda, optica, mec, edin)')
-    ap.add_argument('--saida', required=True, help='Arquivo .js de saída (ex.: saida.js)')
-    args = ap.parse_args()
-
-    if not os.path.exists(args.arquivo):
-        sys.exit('Arquivo não encontrado: ' + args.arquivo)
-
-    ext = os.path.splitext(args.arquivo)[1].lower()
-    if ext == '.docx':
-        questoes = extrair_docx(args.arquivo)
-    elif ext == '.pdf':
-        questoes = extrair_pdf(args.arquivo)
-    else:
-        sys.exit('Formato não suportado: use .docx ou .pdf')
-
-    if not questoes:
-        print('Nenhuma questão encontrada.')
-        return 0
-
-    ids, n_novas = gerar_saida(questoes, args.quiz, args.saida)
-    print(f'{len(questoes)} questão(ões) convertida(s) → {args.saida}')
-    print(f'{n_novas} nova(s) registrada(s) em {EXPORTADAS}')
-    for q in questoes:
-        print(f"  {q['id']}  {q['q'][:70]}")
-    return 0
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     sys.exit(main())

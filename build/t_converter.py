@@ -1,110 +1,73 @@
-"""Testes do conversor Word/PDF (build/converter.py).
-Converte .docx e .pdf para o formato window.BANKS.<quiz>.
+"""Testes do conversor Word/PDF (build/converter.py e partes converter_*.py).
+Usa o modelo do professor (modelo_word.py) e um PDF montado aqui. Não grava no banco.
 """
-import os, json, tempfile, shutil, subprocess, sys
+import io, json, os, shutil, sys, tempfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
-os.chdir(AQUI)
 sys.path.insert(0, AQUI)
+import converter, converter_modelo, converter_monta, modelo_word
 
-import converter
 ok = bad = 0
-
 def ck(nome, cond):
     global ok, bad
-    if cond:
-        ok += 1
-    else:
-        bad += 1
-        print("FALHOU:", nome)
+    if cond: ok += 1
+    else: bad += 1; print("FALHOU:", nome)
 
-# 1) Módulo tem as funções esperadas
-ck("converter.py tem extrair_docx", hasattr(converter, "extrair_docx"))
-ck("converter.py tem extrair_pdf", hasattr(converter, "extrair_pdf"))
-ck("converter.py tem gerar_saida", hasattr(converter, "gerar_saida"))
-ck("converter.py tem registrar_exportada", hasattr(converter, "registrar_exportada"))
+T = tempfile.mkdtemp(prefix="tconv_")
+IMG_REAL = converter.IMG; JS_REAL = open(converter.IMAGENS_JS, encoding="utf-8").read() if os.path.exists(converter.IMAGENS_JS) else None
+criadas = []
+try:
+    converter.NOVAS = T; converter.IMAGENS_JS = os.path.join(T, "imagens.js")
+    # 1) Modelo do Word: 3 questões passam no conversor e na conferência do motor (figura em img/ de verdade)
+    converter.IMG = IMG_REAL; havia = set(os.listdir(IMG_REAL)) if os.path.isdir(IMG_REAL) else None
+    docx = modelo_word.gerar(os.path.join(T, "modelo.docx")); saida = os.path.join(T, "m.json")
+    cod = converter.main([docx, "--quiz", "mec", "--saida", saida])
+    criadas = sorted(set(os.listdir(IMG_REAL)) - (havia or set()))
+    ck("modelo: conversão e conferência sem erro", cod == 0)
+    qs = json.load(open(saida, encoding="utf-8"))["questoes"]
+    ck("modelo: 3 questões", len(qs) == 3)
+    q1, q2, q3 = qs
+    ck("área pelo título ## (Movimento uniforme → mu)", all(q["t"] == "mu" for q in qs))
+    ck("explicação das erradas (Erro b/c/d → x)", q1.get("x", {}).keys() == {"1", "2", "3"})
+    ck("fonte com palavras-chave", q1["fonte"]["verificar"] == ["movimento uniforme", "velocidade constante"])
+    ck("cálculo: Dados/Conta/Unidade → calc", q2["c"] == 1 and q2["calc"]["expr"] == "ds/dt" and q2["calc"]["vars"]["dt"] == "2 h")
+    ck("cálculo ganha molde de animação", q2["animacao"]["molde"] == "generico")
+    ck("V/F com ordem fixa", q3.get("v") == 1)
+    ck("figura salva em img/ e no campo f", q3.get("f", "").startswith("img/mec_modelo_") and len(criadas) == 1)
+    ck("[redesenhar] sai do enunciado", "[redesenhar]" not in q3["q"])
+    ck("[redesenhar] listado", "img/" in open(os.path.join(T, "redesenhar.md"), encoding="utf-8").read())
+    ck("imagens.js lista a figura", q3["f"] in open(converter.IMAGENS_JS, encoding="utf-8").read())
 
-# 2) Docx de teste simples
-from docx import Document
-doc = Document()
-doc.add_heading("## Eletrostática – nível 1", level=1)
-doc.add_paragraph("1. Duas cargas de +2 µC cada estão a 0,6 m. Qual é a força de repulsão? (k = 9 × 10⁹)")
-doc.add_paragraph("a) 0,1 N")
-doc.add_paragraph("b) 0,2 N")
-doc.add_paragraph("Gabarito: a")
-doc.add_paragraph("Dica: Use F = k·q₁·q₂/d²")
-doc.add_paragraph("Explicação: F = 9e9 * 2e-6 * 2e-6 / 0.6² = 0,1 N")
+    # 2) Problemas do modelo viram aviso claro com o número da questão
+    pecas = [("texto", "## Área inventada – nível 2"), ("texto", "7. Pergunta sem gabarito?"),
+             ("texto", "a) um"), ("texto", "b) dois"), ("texto", "Explicação: x")]
+    crus, _ = converter_modelo.separar(pecas)
+    d, p = converter_monta.montar(crus[0], {"mu": "Movimento uniforme"})
+    ck("nível pelo título", crus[0]["nivel"] == 2 and crus[0]["num"] == 7)
+    ck("acusa falta de gabarito", any("Gabarito" in x for x in p))
+    ck("acusa área desconhecida", any("área" in x for x in p))
+    crus, _ = converter_modelo.separar([("texto", "## mu"), ("texto", "1. Enunciado longo que"), ("texto", "continua aqui"),
+                                         ("texto", "a) Sim"), ("texto", "b) Não, porque"), ("texto", "quebrou a linha"), ("texto", "Gabarito: b")])
+    ck("linha quebrada emenda no campo", crus[0]["enunciado"].endswith("continua aqui") and crus[0]["alternativas"][1][1].endswith("quebrou a linha"))
 
-with tempfile.NamedTemporaryFile(suffix=".docx", delete=False) as f:
-    docx_path = f.name
-doc.save(docx_path)
-
-# 3) Roda o conversor via CLI
-saida_path = os.path.join(AQUI, "saida_teste_converter.js")
-r = subprocess.run([
-    sys.executable, os.path.join(AQUI, "converter.py"),
-    docx_path, "--quiz", "eletro", "--saida", saida_path
-], capture_output=True, text=True)
-
-ck("converter CLI roda sem erro", r.returncode == 0)
-ck("converter CLI gera saída", os.path.exists(saida_path))
-
-# 4) Verifica o formato da saída
-with open(saida_path, encoding="utf-8") as f:
-    js = f.read()
-
-ck("saída começa com window.BANKS.eletro", js.startswith("window.BANKS.eletro="))
-ck("saída é array JS válido", js.strip().endswith("];"))
-
-# 5) Valida a estrutura de uma questão (parseia o array JS)
-import json
-array_str = js.split('[', 1)[1].rsplit(']', 1)[0]
-questao = json.loads(array_str)
-ck("saída contém questão com id qXXX", questao.get('id', '').startswith('q'))
-ck("questão tem campos obrigatórios", all(k in questao for k in ('q','o','a','h','e')))
-
-# 6) Teste com PDF
-import fitz
-pdf_doc = fitz.open()
-p = pdf_doc.new_page()
-p.insert_text((50, 50),
-    "## Eletrostática – nível 1\n"
-    "1. O que é corrente elétrica?\n"
-    "a) Fluxo de cargas\n"
-    "b) Campo elétrico\n"
-    "Gabarito: a\n"
-    "Dica: Corrente é carga por tempo\n"
-    "Explicação: Corrente é o fluxo ordenado de cargas elétricas.",
-    fontsize=11)
-pdf_path = os.path.join(AQUI, "teste_converter.pdf")
-pdf_doc.save(pdf_path)
-pdf_doc.close()
-
-saida_pdf = os.path.join(AQUI, "saida_teste_converter_pdf.js")
-r = subprocess.run([
-    sys.executable, os.path.join(AQUI, "converter.py"),
-    pdf_path, "--quiz", "eletro", "--saida", saida_pdf
-], capture_output=True, text=True)
-
-ck("converter PDF roda sem erro", r.returncode == 0)
-ck("converter PDF gera saída", os.path.exists(saida_pdf))
-
-with open(saida_pdf, encoding="utf-8") as f:
-    js_pdf = f.read()
-ck("PDF saída começa com window.BANKS.eletro", js_pdf.startswith("window.BANKS.eletro="))
-
-# 7) Teste registro de exportadas
-exportadas_path = os.path.join(AQUI, "novas", "exportadas.jsonl")
-ck("exportadas.jsonl criado", os.path.exists(exportadas_path))
-with open(exportadas_path, encoding="utf-8") as f:
-    linhas = f.readlines()
-ck("exportadas tem 2+ linhas", len(linhas) >= 2)
-for linha in linhas:
-    ck("cada linha é JSON válido", json.loads(linha.strip()))
-
-# 8) Limpeza
-for p in [docx_path, saida_path, pdf_path, saida_pdf]:
-    if os.path.exists(p):
-        os.remove(p)
+    # 3) PDF com texto e figura
+    import pymupdf
+    pdf = pymupdf.open(); pg = pdf.new_page(); y = 50
+    for l in ["## Movimento uniforme – nível 1", "1. [redesenhar] A reta do gráfico mostra velocidade constante.", "a) Verdadeiro", "b) Falso",
+              "Gabarito: a", "Explicação: Reta em posição × tempo indica velocidade constante."]:
+        pg.insert_text((50, y), l, fontsize=11); y += 18
+    pg.insert_image(pymupdf.Rect(50, y + 10, 200, y + 90), stream=modelo_word.figura_png().read())
+    pp = os.path.join(T, "prova.pdf"); pdf.save(pp); pdf.close()
+    converter.IMG = os.path.join(T, "img"); sp = os.path.join(T, "p.json")
+    converter.main([pp, "--quiz", "mec", "--saida", sp, "--sem-verificar"])
+    qp = json.load(open(sp, encoding="utf-8"))["questoes"]
+    ck("PDF: questão lida", len(qp) == 1 and qp[0]["a"] == 0 and qp[0]["e"].startswith("Reta"))
+    ck("PDF: figura extraída", qp[0].get("f") and os.path.exists(os.path.join(T, qp[0]["f"])))
+finally:
+    for n in criadas: os.remove(os.path.join(IMG_REAL, n))
+    if os.path.isdir(IMG_REAL) and not os.listdir(IMG_REAL): os.rmdir(IMG_REAL)
+    shutil.rmtree(T, ignore_errors=True)
+    converter.IMAGENS_JS = os.path.join(converter.RAIZ, "imagens.js")
+    if JS_REAL is not None: open(converter.IMAGENS_JS, "w", encoding="utf-8").write(JS_REAL)
 
 print(f"\nConverter: {ok} OK, {bad} FALHOU")
 sys.exit(1 if bad else 0)

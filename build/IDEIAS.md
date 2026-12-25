@@ -27,7 +27,8 @@ Gerar a partir do banco um simulado em PDF com gabarito, ou exportar uma seleç�
 - **Imagens (modelo misto):** o conversor salva toda imagem como arquivo (`img/<id>.png`, ~0 token); exige ajuste pequeno no quiz (`script.js` só usa SVG via campo `f`) e no `sw.js`. Só as marcadas `[redesenhar]` viram SVG no estilo da plataforma (~2–3 mil tokens cada; leve e com modo escuro).
 - **Cuidados:** fórmulas do editor de equações do Word dão mais trabalho (texto simples é melhor); texto dentro de imagem (escaneada) não é lido pelo conversor.
 - **Ampliação (14/11/2026, pedido do dono):** ler também **PDF** (extrair imagens com biblioteca a instalar, ex.: PyMuPDF); e **catálogo de peças reaproveitáveis**: cada `[redesenhar]` vira peças no kit (`figuras-anim-kit.js`) + registro em catálogo, para figuras parecidas futuras saírem com poucas centenas de tokens. Vetorização automática (decalque) descartada: pesada, feia e sem modo escuro.
-- **Próximo passo (17/12/2026):** criar o motor do conversor (item 4 das próximas tarefas do `CLAUDE.md`): montar plano curto (arquivos, modelo do Word/PDF, catálogo de peças, teste) e validar com o dono antes de codar.
+- **Feito (25/12/2026):** motor `build/converter.py` (ver `CLAUDE.md`, seção 8). Falta: catálogo de peças para as figuras `[redesenhar]` (item 5).
+- ~~Próximo passo (17/12/2026):~~ criar o motor do conversor (item 4 das próximas tarefas do `CLAUDE.md`): montar plano curto (arquivos, modelo do Word/PDF, catálogo de peças, teste) e validar com o dono antes de codar.
 
 ## Modo online (turma conectada) — sem data
 > Conversa de 15/11/2026. Só ideia; nada decidido. Base possível: `nuvem.js` (Firebase, já opcional).

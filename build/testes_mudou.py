@@ -11,7 +11,7 @@ REGRAS = [
     (r'^build/(navegador\.py|run2\.sh|mockfb\.py|testes(_mudou)?\.py|lista_quizzes\.py)$', TODOS),
     (r'^build/(novas|fichas/|importar_app|importar_tipos)', ['t_novas.py']),
     (r'^build/(bundle|compactar)\.py$', ['t_flow.py', 't_estilo.py']),
-    (r'^build/converter\.py$', ['t_converter.py']),
+    (r'^build/(converter.*|modelo_word)\.py$', ['t_converter.py']),
     (r'^build/catalogo_pecas\.py$', ['t_catalogo_pecas.py']),
     (r'^build/corrigir_teoria_lote\.py$', ['t_corrigir_lote.py']),
     (r'^(perguntas-|banco-|quizzes\.js|validar-banco\.js)', ['t_valida.py', 't_lazy.py', 't_questao.py']),

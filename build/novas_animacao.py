@@ -53,6 +53,7 @@ def validar_estrutura(quiz, novas, R, loc0):
     try:
         for f in os.listdir(APP):
             if re.match(r"^(perguntas|quiz|figuras)(-.*)?\.js$|^validar-banco\.js$", f): shutil.copy(os.path.join(APP, f), tmp)
+        if os.path.isdir(os.path.join(APP, "img")): os.symlink(os.path.join(APP, "img"), os.path.join(tmp, "img"))  # figuras do conversor
         p = os.path.join(tmp, f"perguntas-{quiz}.js"); s = open(p, encoding="utf-8").read().rstrip()
         add = ",".join(json.dumps(limpo(d), ensure_ascii=False) for d in novas)
         assert s.endswith("}];") or s.endswith("[];"), "formato inesperado do banco"

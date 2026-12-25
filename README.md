@@ -100,6 +100,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `fx.js` | Som, vibração e confete |
 | `eq.js` | Mostra divisões "a / b" como fração empilhada (explicações, dicas, cartões e animações) |
 | `icon-192.png`, `icon-512.png`, `icon.svg`, `manifest.webmanifest`, `sw.js` | Instalação no celular e uso sem internet |
+| `imagens.js` | Lista das figuras das questões em img/ (gerada pelo conversor; para usar sem internet) |
 | `package-lock.json`, `package.json`, `vitest.config.ts` | Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração |
 <!-- ARQUIVOS:FIM -->
 

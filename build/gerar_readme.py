@@ -103,6 +103,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["fx.js"], "Som, vibração e confete"),
  (["eq.js"], "Mostra divisões \"a / b\" como fração empilhada (explicações, dicas, cartões e animações)"),
  (["manifest.webmanifest", "sw.js", "icon-*.png", "icon.svg"], "Instalação no celular e uso sem internet"),
+ (["imagens.js"], "Lista das figuras das questões em img/ (gerada pelo conversor; para usar sem internet)"),
  (["package.json", "package-lock.json", "vitest.config.ts"], "Testes automáticos (Vitest): pacotes, comandos (`npm test`) e configuração"),
  (["tests/setup.ts", "tests/utils/*.ts", "tests/fixtures/*.ts"], "Testes Vitest: ajudantes (DOM simulado, banco de teste e mocks globais)"),
  (["tests/unit/*.test.ts"], "Testes Vitest unitários dos módulos do quiz"),

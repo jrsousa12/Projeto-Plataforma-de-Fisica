@@ -20,7 +20,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     1. ~~Fontes em PT-BR na lista FONTE (Toda Matéria, InfoEscola, GREF), conferindo cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
     2. ~~Painel do professor~~ (feito em 25/12/2026: app separado `painel-professor/`, lê da nuvem; falta o dono ligar o Firebase, ver `NOTAS.md`).
     3. ~~Simulado em PDF com gabarito, reaproveitando a seleção de questões do item 2.~~ (passou para ideias futuras em `build/IDEIAS.md`, a pedido do dono em 17/12/2026).
-    4. Conversor de Word (docx) e PDF + imagens, com catálogo de peças reaproveitáveis (`build/IDEIAS.md`); criar o motor; plano aprovado antes de codar.
+    4. ~~Conversor de Word (docx) e PDF + imagens~~ (feito em 25/12/2026: `build/converter.py`; o catálogo de peças segue no item 5).
     5. Peça de gráfico com eixos no kit (item 3 de `IDEIAS.md`), junto com as primeiras imagens marcadas `[redesenhar]` do item 4; criar o motor.
     6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório com 6 abas, hoje dentro do LAB `app-lab-*.js`, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e, no Claude Code, rodar `/fewer-permission-prompts`.
@@ -148,6 +148,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Instalar o app**: `app-instalar.js` (seção "Instalar o app" no Perfil, `#pinst`: botão do navegador, aviso de já instalado, dica do iPhone, tela cheia automática `eletriz:telacheia`), igual aos outros apps do dono; teste `build/t_instalar.py`.
 - **Fontes de referência**: `fontes.js` (tela com cada área em bloco que abre e fecha; a atual vem aberta; botão Mostrar/Esconder todas); teste `build/t_fonte.py`.
 - **Conferir fontes**: `python3 build/conferir_fontes.py` (todo link de `fontes.js` responde e é de site confiável).
+- **Conversor Word/PDF**: `python3 build/converter.py prova.docx --quiz mec` → `build/novas/<quiz>_word_<data>.json` + conferência do `novas.py` (resumo com o nº da questão no Word); gravar com `novas.py aplicar`. Partes `converter_ler/modelo/monta.py`; modelo do professor `build/exemplos/modelo-word.docx` (gerado por `build/modelo_word.py`); figuras em `img/` (lista gerada `imagens.js`, lida pelo `sw.js`); `[redesenhar]` → `build/novas/redesenhar.md`. Teste `t_converter.py`.
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
 - **Correção em lote**: `build/eqaudit.js`, `build/eqcheck.js`, `build/corrigir_eq.py` (frações).
 - **Gerados**: `build/versao.py` (`sw.js`) e `build/gerar_readme.py` (README); não editar à mão.

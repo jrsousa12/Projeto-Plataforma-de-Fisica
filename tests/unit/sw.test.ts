@@ -80,9 +80,15 @@ describe('sw.js - service worker', () => {
     expect(conteudo).toContain('addEventListener("fetch"')
   })
 
-  it('importScripts carrega quizzes.js', () => {
+  it('importScripts carrega quizzes.js e imagens.js', () => {
     const conteudo = fs.readFileSync('sw.js', 'utf8')
-    expect(conteudo).toContain('importScripts("quizzes.js")')
+    expect(conteudo).toContain('importScripts("quizzes.js", "imagens.js")')
+  })
+
+  it('figuras do conversor (self.IMAGENS) entram no cache', () => {
+    const conteudo = fs.readFileSync('sw.js', 'utf8')
+    expect(conteudo).toContain('self.IMAGENS || []')
+    expect(fs.readFileSync('imagens.js', 'utf8')).toMatch(/self\.IMAGENS = \[/)
   })
 
   it('todosArquivos é chamado para montar ARQUIVOS', () => {

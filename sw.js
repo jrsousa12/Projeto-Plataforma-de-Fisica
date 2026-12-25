@@ -1,5 +1,5 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var CACHE = "quiz-fisica-95e308eb";
+var CACHE = "quiz-fisica-da068619";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -96,9 +96,10 @@ var BASE = [
   "icon-192.png",
   "icon-512.png",
   "quizzes.js",
+  "imagens.js",
 ];
-importScripts("quizzes.js");
-var ARQUIVOS = BASE.concat(self.QuizLista.todosArquivos());
+importScripts("quizzes.js", "imagens.js");
+var ARQUIVOS = BASE.concat(self.QuizLista.todosArquivos(), self.IMAGENS || []);
 /* Instala cada arquivo separadamente: se um falhar, o resto continua disponível offline. */
 self.addEventListener("install", function (e) {
   e.waitUntil(
