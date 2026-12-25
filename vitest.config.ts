@@ -8,7 +8,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      include: ['*.js', 'app-*.js'],
+      include: ['*.js', 'app-*.js', 'painel-professor/*.js'],
       exclude: ['tests/**', 'build/**', 'figuras-*.js', 'perguntas-*.js']
     },
     setupFiles: ['tests/setup.ts'],
