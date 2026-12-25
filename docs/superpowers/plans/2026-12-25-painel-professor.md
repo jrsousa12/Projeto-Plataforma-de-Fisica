@@ -83,7 +83,7 @@
 - Test: `tests/unit/painel-nuvem.test.ts`, `tests/unit/painel-codigos.test.ts`
 
 **Interfaces:**
-- Produces `window.PainelNuvem` (lê `window.FIREBASE_CONFIG` ou o nome que `firebase-config.js` já usa):
+- Produces `window.PainelNuvem` (lê `window.NUVEM_CONFIG`, de `../firebase-config.js`):
   - `configurada() → boolean`; `entrar(email, senha) → Promise<sessao>`; `sair()`; `sessao() → {email, uid}|null` (guardada em `localStorage` `painel:sessao`, com renovação por `securetoken.googleapis.com/v1/token`).
   - `listarAlunos() → Promise<{[codigo]: {uid, dados, ts}}>` (GET `documents/alunos?pageSize=300`, seguindo `nextPageToken`; ignora documento sem `codigo` ou com `dados` que não abre).
   - `lerTurmas() → Promise<[{nome, codigos}]>`; `gravarTurmas(turmas) → Promise` (doc `professores/{uid}`, campo `turmas` texto JSON).
