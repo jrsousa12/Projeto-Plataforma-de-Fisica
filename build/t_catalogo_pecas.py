@@ -1,5 +1,5 @@
 """Testes do catálogo de peças (build/catalogo_pecas.py).
-Gera build/catalogo_pecas.md com as 33 peças documentadas.
+Gera build/catalogo_pecas.md com as 36 peças documentadas.
 """
 import os, json, subprocess, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -42,12 +42,12 @@ ck("markdown lista 4 arquivos", all(x in md for x in [
     "### figuras-anim-passos.js",
     "### figuras-anim.js",
 ]))
-ck("markdown tem total de 33 peças", "Total: 33 peça(s)" in md)
+ck("markdown tem total de 36 peças", "Total: 36 peça(s)" in md)
 
 # 5) Cada peça tem formato correto (nome + parâmetros)
 linhas = md.splitlines()
 pecas = [l for l in linhas if l.startswith("- **`N.")]
-ck("encontrou 33 peças no markdown", len(pecas) == 33)
+ck("encontrou 36 peças no markdown", len(pecas) == 36)
 
 # 6) Verifica algumas peças conhecidas
 ck("tem N.chama", any("N.chama(" in p for p in pecas))
