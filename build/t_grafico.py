@@ -7,6 +7,30 @@ ERR = []
 def ck(c, m):
     if not c: ERR.append(m); print('FALHOU:', m)
 
+# ---- 0) motor build/grafico.py (sem navegador) ----
+import os, json, shutil, tempfile
+import grafico_dados as gd
+base = {'alt': 'Velocidade de um carro ao longo do tempo', 'x': ['t (s)', 10], 'y': ['v (m/s)', 20],
+        'curvas': [{'pontos': [[0, 5], [10, 20]]}]}
+ck(gd.conferir(base) == [], 'descrição boa passa: %s' % gd.conferir(base))
+ruim = json.loads(json.dumps(base)); ruim['curvas'][0]['pontos'][1] = [10, 25]
+ck(any('25' in e for e in gd.conferir(ruim)), 'ponto fora do eixo é recusado')
+ruim = json.loads(json.dumps(base)); ruim['y'][0] = 'velocidade (m/s)'
+ck(gd.conferir(ruim) != [], 'rótulo com 13+ caracteres é recusado')
+ruim = json.loads(json.dumps(base)); ruim['curvas'][0]['cor'] = '#ff0000'
+ck(gd.conferir(ruim) != [], 'cor fora de acc/neg é recusada')
+try: gd.pontos("__import__('os')", 10); ck(False, 'fórmula perigosa deveria falhar')
+except ValueError: pass
+ck(gd.pontos('2*x', 10, n=2) == [[0, 0], [5, 10], [10, 20]], 'pontos da fórmula: %s' % gd.pontos('2*x', 10, n=2))
+it = gd.montar({**base, 'curvas': [{'funcao': '5 + 1.5*x'}]}, 'm999')
+ck(it['key'] == 'graf_m999' and len(it['curvas'][0]['pontos']) == 25, 'montar: chave e 25 pontos da fórmula')
+tmp = tempfile.mkdtemp(); arq = os.path.join(tmp, 'd.js')
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figuras-grafico-dados.js'), arq)
+gd.gravar(it, arq); gd.gravar(it, arq)
+lista = json.loads(open(arq, encoding='utf-8').read().split('/*GRAF:BEGIN*/')[1].split('/*GRAF:END*/')[0])
+ck(len(lista) == 1, 'gravar duas vezes a mesma chave deixa 1 item')
+shutil.rmtree(tmp)
+
 # ---- 1) peças do kit (no navegador) ----
 with sync_playwright() as p:
     b = abrir(p); errs = []
