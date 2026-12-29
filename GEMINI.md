@@ -23,6 +23,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     4. ~~Conversor de Word (docx) e PDF + imagens~~ (feito em 25/12/2026: `build/converter.py`; o catálogo de peças segue no item 5).
     5. ~~Peça de gráfico com eixos no kit e motor~~ (feito em 29/12/2026: `N.escala/N.eixos/N.traco` no kit, `build/grafico.py`); falta redesenhar as imagens `[redesenhar]` quando o dono trouxer um Word com gráficos.
     6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório com 6 abas, hoje dentro do LAB `app-lab-*.js`, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
+    7. App de estudo (plano guardado em `build/IDEIAS.md`, "App de estudo", 8 itens do app de Matemática): começar pela **lição em telas em Eletrodinâmica** (pedido do dono, 29/12/2026).
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e, no Claude Code, rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/GEMINI.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.

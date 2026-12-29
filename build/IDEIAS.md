@@ -5,6 +5,20 @@
 
 - Próximos passos possíveis (só com pedido do dono): atividades e simulados por código, importar por arquivo (como na Matemática) para quem não tem internet, mostrar no painel os temas de cada assunto.
 
+## App de estudo (ideias do app de Matemática 9º ano) — plano guardado em 29/12/2026
+> Pedido do dono: deixar de ser só quiz e virar app de estudo (o aluno aprende no app, não só testa). Fonte: repositório `jrsousa12/Matematica` (`app-matematica-9ano/js/motor` e `ui`). Já temos: caderno de erros e cartões (Revisar), textos para ler, meta/sequência/selos, sugestão do dia, folha para imprimir, LAB, painel do professor.
+1. **Lição em telas** (em andamento: Eletrodinâmica primeiro): telas curtas "ideia", "exemplo resolvido" (fácil → do dia a dia), "atenção" (erro comum), "exercício guiado" e resumo no fim. Ref.: `motor/licao.js`, `ui/licao-telas.js`.
+2. **Página do tema** (área): domínio = acerto nas últimas 10; caminhos Aprender (lição), Lembrar (ficha-resumo) e Treinar. Ref.: `ui/habilidade.js`, `motor/dominio.js`.
+3. **Missão do dia planejada**: novas + revisão, dificuldade sobe e desce; tela curta "Hoje: tema · 8 questões · revisão de 2". Ref.: `motor/missao.js`, `ui/antes-missao.js`.
+4. **Revisão espaçada**: erro volta em 1 dia; acerto avança 3 → 7 → 21 dias e sai da fila. Ref.: `motor/revisao.js`, `motor/caderno.js`.
+5. **Ajuda no erro**: nova tentativa com pista (motivo da alternativa marcada, sem dar a certa) e resolução passo a passo. Ref.: `ui/nova-tentativa.js`, `motor/passos.js`.
+6. **Reforço automático**: abaixo de 50% num tema → lição curta + 5 questões fáceis. Ref.: `motor/recomposicao.js`.
+7. **Para lembrar**: colinhas (todas as fichas-resumo), glossário sublinhado na lição, busca "O que você quer rever?". Ref.: `motor/colinhas.js`, `motor/glossario.js`, `motor/busca-estudo.js`.
+8. **Véspera da prova**: ficha-resumo → treino dos erros → simulado curto (datas das provas pelo professor). Ref.: `ui/vespera.js`, `motor/prova.js`.
+- Menores: curiosidade do dia, "Ouvir o texto" (`motor/fala.js`), mini-simulado da semana, resposta escrita corrigida no painel (`motor/abertas.js`).
+- Fora por ora: loja, moedas, baú, cartas, chefão, mascote (motivação, não estudo).
+- Atenção: itens 1 e 2 pedem conteúdo (lição com exemplos e "atenção" por área); conferir a física de cada lição.
+
 ## Outras
 - ~~Fontes em português do Brasil na lista FONTE (Toda Matéria, InfoEscola, GREF) depois de conferir cada endereço.~~ (feito em 16/12/2026: quadro principal com Toda Matéria, InfoEscola, GREF e PhET pt_BR; endereços conferidos).
 
