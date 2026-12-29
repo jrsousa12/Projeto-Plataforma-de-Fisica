@@ -1,7 +1,8 @@
 /* Missão do dia (cartão #missao no alto da tela do assunto): 8 questões, 6 do tema do dia + até 2 de revisão.
    Tema do dia = o 1º tema (ordem dos Temas) ainda não dominado; todos dominados → o de menor acerto.
    Dificuldade (q.n: 1 fácil, 2 média, 3 difícil) segue uma curva que sobe e desce; "Aprendendo" usa só fácil e média,
-   "Dominado" começa um degrau acima. Revisão = questões de outros temas já erradas (maior Perfil.peso primeiro).
+   "Dominado" começa um degrau acima. Revisão = questões de outros temas vencidas na revisão espaçada (app-espacada.js)
+   e, faltando, já erradas (maior Perfil.peso primeiro). "Revisão de hoje" = rodada só com as vencidas (até 10).
    Feita guardada em <prefixo>missao = {dia, feita}. script.js chama Missao.terminou(order) ao fim de cada rodada. */
 (function () {
   "use strict";
@@ -39,7 +40,7 @@
     if (aberto) return aberto;
     return D.slice().sort(function (x, y) { return (x.d.p || 0) - (y.d.p || 0); })[0];
   }
-  /* o = {banco, perfil, temas (ordem), dominio(área) → {n,k,p}, peso(id) → número, rand} → {tema, nome, lista, rev} */
+  /* o = {banco, perfil, temas (ordem), dominio(área) → {n,k,p}, peso(id) → número, vencidas (ids, opcional), rand} → {tema, lista, rev} */
   function planejar(o) {
     var rand = o.rand || Math.random, T = temaDoDia(o.temas, o.dominio);
     if (!T) return null;
@@ -48,7 +49,11 @@
       if (q.t === T.a) { if (T.d.k !== "aprendendo" || nivelQ(q) < 3) doTema.push(i); } /* reforço: sem as difíceis */
       else { var e = o.perfil[q.id]; if (e && e[0] && e[1] < e[0]) outros.push(i); }
     });
-    var rev = outros.sort(function (a, b) { return o.peso(o.banco[b].id) - o.peso(o.banco[a].id); }).slice(0, MAX_REV);
+    var pos = {};
+    o.banco.forEach(function (q, i) { pos[q.id] = i; });
+    var venc = (o.vencidas || []).map(function (id) { return pos[id]; }).filter(function (i) { return i != null && o.banco[i].t !== T.a; });
+    var rev = venc.concat(outros.filter(function (i) { return venc.indexOf(i) < 0; })
+      .sort(function (a, b) { return o.peso(o.banco[b].id) - o.peso(o.banco[a].id); })).slice(0, MAX_REV);
     var C = curva(T.d.k), out = [], r = 0;
     for (var s = 0; s < TAM; s++) {
       if (POS_REV.indexOf(s) >= 0 && r < rev.length) { out.push(rev[r++]); continue; }
@@ -68,37 +73,51 @@
     return planejar({
       banco: (window.BANKS || {})[at.quizId] || [], perfil: P, temas: Object.keys(at.areas || {}),
       dominio: function (a) { return Tema.dominio(at.quizId, a); },
-      peso: function (id) { return window.Perfil ? Perfil.peso(id, P) : 1; }
+      peso: function (id) { return window.Perfil ? Perfil.peso(id, P) : 1; },
+      vencidas: window.Espacada ? vencidasIds() : []
     });
+  }
+  function vencidasIds() {
+    var B = (window.BANKS || {})[at.quizId] || [];
+    return Espacada.doAssunto(B).map(function (i) { return B[i].id; });
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function ic(n) { return window.Icone ? Icone(n) + " " : ""; }
 
   function pintar() {
     if (!at || !at.el) return;
-    var p = plano(), E = estado(), el = at.el;
-    el.hidden = !p;
-    if (!p) return;
+    var p = plano(), E = estado(), el = at.el, R = window.Espacada ? Espacada.doAssunto((window.BANKS || {})[at.quizId] || [], 10) : [];
+    el.hidden = !p && !R.length;
+    var rv = R.length ? '<div class="mis-rev"><span>' + ic("revisar") + "Revisão de hoje: " + R.length + (R.length === 1 ? " questão" : " questões") +
+      '</span><button type="button" class="btn alt" id="revir">Revisar</button></div>' : "";
+    if (!p) { el.innerHTML = rv; ligarRev(R); return; }
     var nome = esc((at.areas || {})[p.tema] || p.tema), n = p.lista.length;
     el.innerHTML = E.feita ?
       '<div class="mis-txt"><b>' + ic("certo") + 'Missão de hoje feita</b><small>Amanhã tem outra. Quer mais agora?</small></div>' +
       '<button type="button" class="btn alt" id="misir">Fazer outra</button>' :
       '<div class="mis-txt"><b>' + ic("alvo") + 'Missão de hoje</b><small>' + nome + " · " + n + " questões" +
       (p.rev ? " · revisão de " + p.rev : "") + '</small></div><button type="button" class="btn" id="misir">Começar missão</button>';
+    el.innerHTML += rv; ligarRev(R);
     el.querySelector("#misir").onclick = function () {
       var q = plano();
       if (!q || !q.lista.length) return;
       lista = q.lista; at.iniciar(lista);
     };
   }
+  function ligarRev(R) {
+    var b = at.el.querySelector("#revir");
+    if (b) b.onclick = function () { at.iniciar(R.slice()); };
+  }
   function terminou(order) {
-    if (!at || !lista || order !== lista) return;
+    if (!at) return;
+    if (!lista || order !== lista) { pintar(); return; } /* outra rodada: só atualiza a revisão de hoje */
     lista = null;
     try { localStorage.setItem(at.prefixo + "missao", JSON.stringify({ dia: hoje(), feita: true })); } catch (e) {}
     pintar();
   }
   function montar(el, quizId, prefixo, iniciar, areas) {
     at = { el: el, quizId: quizId, prefixo: prefixo, iniciar: iniciar, areas: areas }; lista = null;
+    if (window.Espacada) Espacada.semear(prefixo); /* caderno de erros entra na fila uma vez */
     pintar();
   }
   window.Missao = { montar: montar, planejar: planejar, terminou: terminou, redesenhar: pintar };

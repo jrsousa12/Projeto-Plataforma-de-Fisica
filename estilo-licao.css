@@ -51,3 +51,9 @@
 .missao .mis-txt{display:grid;gap:2px;flex:1 1 180px}
 .missao .mis-txt small{color:var(--muted)}
 .missao .btn{margin:0}
+.missao .mis-rev{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 100%;padding-top:10px;border-top:1px solid var(--line)}
+.missao .mis-rev:only-child{padding-top:0;border-top:0}
+.missao .mis-rev span{flex:1 1 auto;display:flex;align-items:center;gap:6px}
+.missao .mis-rev .btn{width:auto;flex:0 0 auto;padding:8px 18px;min-height:0}
+.missao .mis-rev{flex-wrap:wrap}
+.missao .mis-rev span{white-space:nowrap}

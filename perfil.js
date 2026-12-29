@@ -31,6 +31,7 @@
       }
       o[id] = e;
       gravar(o);
+      if (window.Espacada) Espacada.registrar(id, ok); /* revisão espaçada: app-espacada.js */
     },
     peso: function (id, o) {
       var e = (o || ler())[id];
