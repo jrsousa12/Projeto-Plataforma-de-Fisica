@@ -39,3 +39,7 @@
 .btn,.opt,#bnav button{transition:transform .12s ease}
 .btn:active,.opt:active,#bnav button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){#exitq{animation:none}.btn:active,.opt:active,#bnav button:active{transform:none}#quiz .tbar i{transition:none}}
+
+/* Ajuda no erro (app-ajuda.js): "Tentar de novo" e "Ver resolução" lado a lado */
+.fb.aj .aj-bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb.aj .aj-bt .btn{flex:1 1 140px;margin:0}

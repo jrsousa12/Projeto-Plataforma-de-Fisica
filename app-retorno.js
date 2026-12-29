@@ -51,9 +51,11 @@ window.AppRetorno = function (c) {
       Icone(ok ? "certo" : "errado") +
       " " +
       (ok
-        ? hinted && mode === "tempo"
-          ? "Correto, com dica! (meio ponto)"
-          : "Correto!"
+        ? o.segunda
+          ? "Acertou na 2ª tentativa!"
+          : hinted && mode === "tempo"
+            ? "Correto, com dica! (meio ponto)"
+            : "Correto!"
         : k === -1
           ? "Tempo esgotado."
           : "Não foi dessa vez.") +

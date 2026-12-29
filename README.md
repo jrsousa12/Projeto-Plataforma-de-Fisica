@@ -84,6 +84,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `figuras-animq-auto.js` | Desenho das animações de resolução automáticas (moldes) |
 | `figuras-animq-conceito.js` | Desenho das animações de conceito automáticas (antes/depois, etapas, comparação, gráfico) |
 | `app-licao.js` | Lição em telas: telas da lição (ideia, exemplo, atenção, guiado, resumo) |
+| `app-ajuda.js` | Ajuda no erro (modo estudo): motivo da alternativa marcada, Tentar de novo e Ver resolução |
 | `app-espacada.js` | Revisão espaçada: fila das questões erradas (volta em 1, 3, 7 e 21 dias) |
 | `app-missao.js` | Missão do dia: cartão no alto do assunto; 8 questões do tema do dia com revisão e dificuldade que sobe e desce |
 | `app-tema.js` | Página do tema: botão Temas, domínio de cada tema e os caminhos Aprender, Lembrar e Treinar |

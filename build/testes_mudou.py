@@ -38,6 +38,7 @@ REGRAS = [
     (r'^(app-leitura|leitura-.*)\.js$|^estilo-inicio\.css$', ['t_leitura.py']),
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),
+    (r'^app-ajuda\.js$', ['t_ajuda.py']),
     (r'^(app-licao\.js|app-tema\.js|app-missao\.js|app-espacada\.js|estilo-licao\.css|licao-.*\.js)$', ['t_licao.py', 't_tema.py', 't_missao.py', 't_espacada.py']),  # lições em telas
     (r'^(figuras-anim-kit|figuras-grafico.*)\.js$|^build/grafico.*\.py$', ['t_grafico.py', 't_anim.py', 't_figs2.py']),  # peças de gráfico
     (r'^figuras', ['t_anim.py', 't_figs2.py']),

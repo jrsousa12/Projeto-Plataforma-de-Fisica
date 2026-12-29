@@ -273,11 +273,24 @@ window.__boot = function (id) {
       oi = k < 0 ? -1 : perm[k],
       ok = nok !== undefined ? nok : oi === d.a,
       bs = $("opts").children;
+    /* ajuda no erro (app-ajuda.js): a 2ª tentativa só mostra o retorno; nada conta de novo */
+    if (window.Ajuda && Ajuda.segunda(order, i)) {
+      for (var m = 0; m < bs.length; m++) {
+        bs[m].disabled = true;
+        if (perm[m] === d.a) bs[m].classList.add("right");
+      }
+      if (bs[k]) bs[k].classList.add(ok ? "win" : "wrong");
+      if (window.FX) FX.hit(ok);
+      RT.mostrar({ ok: ok, k: k, oi: oi, d: d, G: G, hinted: hinted, mode: mode, mf: false, ultima: i >= order.length - 1, segunda: true });
+      save();
+      return;
+    }
+    var ajuda = window.Ajuda && Ajuda.pode({ ok: ok, k: k, oi: oi, d: d, G: G, mode: mode });
     if (window.Perfil && !d.g) window.Perfil.registrar(d.id, ok, oi);
     var mf = window.Meta ? window.Meta.inc(ok) : false;
     for (var n = 0; n < bs.length; n++) {
       bs[n].disabled = true;
-      if (perm[n] === d.a) bs[n].classList.add("right");
+      if (perm[n] === d.a && !ajuda) bs[n].classList.add("right"); /* com a ajuda, a certa só aparece depois */
     }
     if (!ok && k >= 0) bs[k].classList.add("wrong");
     if (ok && bs[k]) bs[k].classList.add("win");
@@ -313,7 +326,19 @@ window.__boot = function (id) {
       return;
     }
     /* caixa de retorno (explicação, animação, "Você marcou", meta): app-retorno.js */
-    RT.mostrar({ ok: ok, k: k, oi: oi, d: d, G: G, hinted: hinted, mode: mode, mf: mf, ultima: i >= order.length - 1 });
+    var ro = { ok: ok, k: k, oi: oi, d: d, G: G, hinted: hinted, mode: mode, mf: mf, ultima: i >= order.length - 1 };
+    if (ajuda) {
+      Ajuda.oferecer(ro, {
+        tentar: function () {
+          locked = false;
+          for (var n = 0; n < bs.length; n++) if (n !== k) bs[n].disabled = false;
+        },
+        resolver: function () {
+          for (var n = 0; n < bs.length; n++) if (perm[n] === d.a) bs[n].classList.add("right");
+          RT.mostrar(ro);
+        }
+      }, order, i);
+    } else RT.mostrar(ro);
     save();
   }
   $("next").onclick = function () {
