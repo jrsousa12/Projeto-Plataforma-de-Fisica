@@ -7,7 +7,7 @@
 
 ## App de estudo (ideias do app de Matemática 9º ano) — plano guardado em 29/12/2026
 > Pedido do dono: deixar de ser só quiz e virar app de estudo (o aluno aprende no app, não só testa). Fonte: repositório `jrsousa12/Matematica` (`app-matematica-9ano/js/motor` e `ui`). Já temos: caderno de erros e cartões (Revisar), textos para ler, meta/sequência/selos, sugestão do dia, folha para imprimir, LAB, painel do professor.
-1. **Lição em telas** (em andamento: Eletrodinâmica primeiro): telas curtas "ideia", "exemplo resolvido" (fácil → do dia a dia), "atenção" (erro comum), "exercício guiado" e resumo no fim. Ref.: `motor/licao.js`, `ui/licao-telas.js`.
+1. **Lição em telas** (feito em 29/12/2026 em Eletrodinâmica: `cr` e `ro`; faltam as outras 8 áreas e os outros assuntos): telas curtas "ideia", "exemplo resolvido" (fácil → do dia a dia), "atenção" (erro comum), "exercício guiado" e resumo no fim. Ref.: `motor/licao.js`, `ui/licao-telas.js`.
 2. **Página do tema** (área): domínio = acerto nas últimas 10; caminhos Aprender (lição), Lembrar (ficha-resumo) e Treinar. Ref.: `ui/habilidade.js`, `motor/dominio.js`.
 3. **Missão do dia planejada**: novas + revisão, dificuldade sobe e desce; tela curta "Hoje: tema · 8 questões · revisão de 2". Ref.: `motor/missao.js`, `ui/antes-missao.js`.
 4. **Revisão espaçada**: erro volta em 1 dia; acerto avança 3 → 7 → 21 dias e sai da fila. Ref.: `motor/revisao.js`, `motor/caderno.js`.

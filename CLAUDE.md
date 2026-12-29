@@ -20,7 +20,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     4. ~~Conversor de Word (docx) e PDF + imagens~~ (feito em 25/12/2026: `build/converter.py`; o catálogo de peças segue no item 5).
     5. ~~Peça de gráfico com eixos no kit e motor~~ (feito em 29/12/2026: `N.escala/N.eixos/N.traco` no kit, `build/grafico.py`); falta redesenhar as imagens `[redesenhar]` quando o dono trouxer um Word com gráficos.
     6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório com 6 abas, hoje dentro do LAB `app-lab-*.js`, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
-    7. App de estudo (plano guardado em `build/IDEIAS.md`, "App de estudo", 8 itens do app de Matemática): começar pela **lição em telas em Eletrodinâmica** (pedido do dono, 29/12/2026).
+    7. App de estudo (plano guardado em `build/IDEIAS.md`, "App de estudo", 8 itens do app de Matemática): item 1 (lição em telas) feito em Eletrodinâmica com 2 lições (29/12/2026); falta o dono testar no celular e revisar no Gemini, depois as outras 8 lições.
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/CLAUDE.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
@@ -147,6 +147,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Fontes de referência**: `fontes.js` (tela com cada área em bloco que abre e fecha; a atual vem aberta; botão Mostrar/Esconder todas); teste `build/t_fonte.py`.
 - **Conferir fontes**: `python3 build/conferir_fontes.py` (todo link de `fontes.js` responde e é de site confiável).
 - **Conversor Word/PDF**: `python3 build/converter.py prova.docx --quiz mec` → `build/novas/<quiz>_word_<data>.json` + conferência do `novas.py` (resumo com o nº da questão no Word); gravar com `novas.py aplicar`. Partes `converter_ler/modelo/monta.py`; modelo do professor `build/exemplos/modelo-word.docx` (gerado por `build/modelo_word.py`); figuras em `img/` (lista gerada `imagens.js`, lida pelo `sw.js`); `[redesenhar]` → `build/novas/redesenhar.md`. Teste `t_converter.py`.
+- **Lições em telas**: `app-licao.js` (botão `#licopen` "Lições" em "Para estudar"; lista; telas ideia/exemplo/atenção/guiado/fim; feitas em `<prefixo>licoes`; "Praticar este tema") + conteúdo `licao-<quiz>.js` (`window.LICOES.<quiz>`, escrito à mão, física conferida e `fonte` anotada; registrar em `quizzes.js`) + `estilo-licao.css`; figura de lição: `grafico.py --chave NOME`; teste e conferência do conteúdo em `t_licao.py`.
 - **Gráficos estáticos**: `python3 build/grafico.py ID desc.json` (descrição curta → `FIG["graf_<ID>"]` ligada à questão; `--conferir` só confere); dados em `figuras-grafico-dados.js` (gerado), desenho em `figuras-grafico.js`; partes em `build/grafico_dados.py`; teste `t_grafico.py`.
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
 - **Correção em lote**: `build/eqaudit.js`, `build/eqcheck.js`, `build/corrigir_eq.py` (frações).
