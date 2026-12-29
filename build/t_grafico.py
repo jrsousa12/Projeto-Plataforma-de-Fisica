@@ -30,6 +30,26 @@ gd.gravar(it, arq); gd.gravar(it, arq)
 lista = json.loads(open(arq, encoding='utf-8').read().split('/*GRAF:BEGIN*/')[1].split('/*GRAF:END*/')[0])
 ck(len(lista) == 1, 'gravar duas vezes a mesma chave deixa 1 item')
 shutil.rmtree(tmp)
+# fórmulas que dão conta impossível ou gigante: erro claro (ValueError), sem travar
+import time
+for ruim_f in ['1/x', 'exp(1000*x)', '9**9**9+x', '(0-x)**0.5', 'log(x)']:
+    t0 = time.time()
+    try: gd.pontos(ruim_f, 10); ck(False, 'fórmula %s deveria falhar' % ruim_f)
+    except ValueError as e: ck('x = ' in str(e) or 'grande' in str(e), 'mensagem clara para %s: %s' % (ruim_f, e))
+    ck(time.time() - t0 < 2, 'fórmula %s não trava' % ruim_f)
+# se a gravação falhar, a questão NÃO é ligada
+import subprocess, grafico
+raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+tmp = tempfile.mkdtemp(); sem = os.path.join(tmp, 'sem.js'); open(sem, 'w').write('window.GRAF=[];')
+desc = os.path.join(tmp, 'd.json'); json.dump(base, open(desc, 'w'))
+antigo = gd.DADOS; gd.DADOS = sem
+try: rc = grafico.main(['m011', desc])
+except Exception as e: rc = 'exceção %s' % e
+gd.DADOS = antigo
+ck(rc == 1, 'gravação impossível devolve erro (%s)' % rc)
+ck(subprocess.run(['git', 'diff', '--quiet', 'perguntas-mec.js'], cwd=raiz).returncode == 0, 'questão não foi ligada')
+subprocess.run(['git', 'checkout', '--', 'perguntas-mec.js'], cwd=raiz)
+shutil.rmtree(tmp)
 
 # ---- 1) peças do kit (no navegador) ----
 with sync_playwright() as p:

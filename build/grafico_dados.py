@@ -7,7 +7,14 @@ DADOS = os.path.join(APP, 'figuras-grafico-dados.js')
 ROTULO_MAX, CORES = 12, ('acc', 'neg')
 FUNCOES = {'sqrt': math.sqrt, 'sin': math.sin, 'cos': math.cos, 'exp': math.exp, 'log': math.log}
 OPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b,
-       ast.Div: lambda a, b: a / b, ast.Pow: lambda a, b: a ** b}
+       ast.Div: lambda a, b: a / b, ast.Pow: lambda a, b: _potencia(a, b)}
+LIMITE = 1e12   # conta maior que isto não cabe em gráfico de aula
+
+
+def _potencia(a, b):
+    """a ** b sem conta gigante (9**9**9 travaria o motor)."""
+    if abs(b) > 100 or (abs(a) > 1 and abs(b) * math.log10(abs(a)) > 12): raise ValueError('conta grande demais na fórmula')
+    return a ** b
 
 
 def _avaliar(no, x):
@@ -35,7 +42,13 @@ def pontos(expr, xmax, n=24):
     saida = []
     for i in range(n + 1):
         x = xmax * i / n
-        saida.append([_limpo(x), _limpo(_avaliar(arvore, x))])
+        try: y = _avaliar(arvore, x)
+        except (ArithmeticError, ValueError) as e:
+            if 'não permitida' in str(e) or 'grande' in str(e): raise
+            raise ValueError(f'a fórmula não tem valor em x = {_limpo(x)} (divisão por zero, raiz ou log de negativo)') from e
+        if isinstance(y, complex) or not math.isfinite(y): raise ValueError(f'a fórmula não tem valor real em x = {_limpo(x)}')
+        if abs(y) > LIMITE: raise ValueError(f'conta grande demais na fórmula em x = {_limpo(x)}')
+        saida.append([_limpo(x), _limpo(y)])
     return saida
 
 
@@ -75,10 +88,12 @@ def montar(d, qid):
     return it
 
 
-def gravar(item, arquivo=DADOS):
-    """Troca o item de mesma chave ou acrescenta no fim."""
+def gravar(item, arquivo=None):
+    """Troca o item de mesma chave ou acrescenta no fim. Sem as marcas GRAF:BEGIN/END: ValueError."""
+    arquivo = arquivo or DADOS
     s = open(arquivo, encoding='utf-8').read()
     m = re.search(r'/\*GRAF:BEGIN\*/(.*?)/\*GRAF:END\*/', s, re.S)
+    if not m: raise ValueError(f'{os.path.basename(arquivo)} sem as marcas GRAF:BEGIN/END')
     lista = [e for e in json.loads(m.group(1)) if e['key'] != item['key']] + [item]
     corpo = '[\n' + ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in lista) + '\n]' if lista else '[]'
     open(arquivo, 'w', encoding='utf-8').write(s[:m.start(1)] + corpo + s[m.end(1):])

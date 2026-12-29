@@ -19,10 +19,13 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 def preparar(arquivo, qid):
     """Lê a descrição e devolve (item, erros)."""
-    d = json.load(open(arquivo, encoding='utf-8'))
-    try: item = gd.montar(d, qid)
-    except (ValueError, KeyError, TypeError) as e: return None, [str(e)]
-    return item, gd.conferir(item)
+    try:
+        d = json.load(open(arquivo, encoding='utf-8'))
+        item = gd.montar(d, qid)
+        return item, gd.conferir(item)
+    except OSError as e: return None, [f'não consegui ler {arquivo}: {e.strerror}']
+    except json.JSONDecodeError as e: return None, [f'JSON com erro na linha {e.lineno}: {e.msg}']
+    except (ValueError, KeyError, TypeError) as e: return None, [f'descrição incompleta ou com erro: {e}']
 
 
 def main(args):
@@ -34,10 +37,16 @@ def main(args):
     item, erros = preparar(arquivo, qid)
     if erros:
         print('\n'.join(f'ERRO ({qid}): {e}' for e in erros)); return 1
-    r = subprocess.run([sys.executable, os.path.join(AQUI, 'questao.py'), qid, f'f={item["key"]}'], capture_output=True, text=True)
+    # grava primeiro: se falhar, a questão não fica apontando para uma figura que não existe
+    try: gd.gravar(item)
+    except (OSError, ValueError) as e: print(f'ERRO ({qid}): não consegui gravar o gráfico: {e}'); return 1
+    q = AQUI + '/questao.py'
+    antes = subprocess.run([sys.executable, q, qid, '-c', 'f'], capture_output=True, text=True).stdout
+    velho = json.loads(antes[antes.find('{'):] or '{}').get('f') if '{' in antes else None
+    r = subprocess.run([sys.executable, q, qid, f'f={item["key"]}'], capture_output=True, text=True)
     if r.returncode:
-        print(f'ERRO ({qid}): não consegui ligar a figura à questão\n' + (r.stdout + r.stderr).strip()[-300:]); return 1
-    gd.gravar(item)
+        print(f'ERRO ({qid}): gráfico gravado, mas não consegui ligar à questão\n' + (r.stdout + r.stderr).strip()[-300:]); return 1
+    if velho and velho != item['key']: print(f'AVISO ({qid}): a questão usava a figura "{velho}", trocada pelo gráfico.')
     v = subprocess.run(['node', os.path.join(AQUI, '..', 'validar-banco.js')], capture_output=True, text=True)
     print(f'{item["key"]}: {len(item["curvas"])} curva(s), {len(item["marcas"])} marca(s); questão ligada.'
           + ('' if v.returncode == 0 else ' AVISO: validar-banco.js acusou problema; rode-o.'))
