@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var atual = null; /* {botao, quizId, prefixo, praticar} da última montagem */
+  var focoFim = null; /* quem recebe o foco ao fechar (ficha de fórmulas, app-formulas.js); sem ele, o de sempre */
   function esc(t) {
     return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
@@ -44,8 +45,10 @@
   }
   function esconder() {
     painel().hidden = true; inerte(false); pintarBotao();
-    if (atual && atual.aoFechar) atual.aoFechar(); /* página do tema (app-tema.js) repinta e devolve o foco */
-    else if (atual && atual.botao && !atual.botao.hidden) atual.botao.focus();
+    var f = focoFim; focoFim = null;
+    if (atual && atual.aoFechar) atual.aoFechar(!!f); /* página do tema (app-tema.js) repinta e devolve o foco */
+    else if (!f && atual && atual.botao && !atual.botao.hidden) atual.botao.focus();
+    if (f) f.focus();
   }
   /* sai para a rodada de treino sem voltar no histórico (a tela de baixo muda pelo endereço) */
   function sair() {
@@ -154,7 +157,7 @@
     if (!painel().hidden) { painel().hidden = true; inerte(false); }
     pintarBotao();
   }
-  window.Licao = { montar: montar, feitas: feitas, redesenhar: function () { if (atual) montar(atual.botao, atual.quizId, atual.prefixo, atual.praticar, atual.aoFechar); },
+  window.Licao = { montar: montar, feitas: feitas, focoAoFechar: function (el) { focoFim = el || null; }, redesenhar: function () { if (atual) montar(atual.botao, atual.quizId, atual.prefixo, atual.praticar, atual.aoFechar); },
     /* peças do painel para a página do tema (app-tema.js) */
     ui: { painel: painel, mostrar: mostrar, fechar: fechar, focar: focar, sair: sair, abrir: abrir, esc: esc, txt: txt, ic: ic } };
 })();

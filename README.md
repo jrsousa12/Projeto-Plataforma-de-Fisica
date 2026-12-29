@@ -87,6 +87,8 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-ajuda.js` | Ajuda no erro (modo estudo): motivo da alternativa marcada, Tentar de novo e Ver resolução |
 | `app-espacada.js` | Revisão espaçada: fila das questões erradas (volta em 1, 3, 7 e 21 dias) |
 | `app-missao.js` | Missão do dia: cartão no alto do assunto; 8 questões do tema do dia com revisão e dificuldade que sobe e desce |
+| `app-formulas.js` | Fichas de fórmulas: botão Fórmulas e fórmulas no Lembrar do tema |
+| `formulas-edin.js` | Fichas de fórmulas de Eletrodinâmica (conteúdo, física conferida) |
 | `app-tema.js` | Página do tema: botão Temas, domínio de cada tema e os caminhos Aprender, Lembrar e Treinar |
 | `licao-edin.js` | Lições em telas de Eletrodinâmica (conteúdo; física conferida na fonte de cada lição) |
 | `estilo-licao.css` | Visual da lição em telas |

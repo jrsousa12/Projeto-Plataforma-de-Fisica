@@ -57,3 +57,15 @@
 .missao .mis-rev .btn{width:auto;flex:0 0 auto;padding:8px 18px;min-height:0}
 .missao .mis-rev{flex-wrap:wrap}
 .missao .mis-rev span{white-space:nowrap}
+
+/* Fichas de fórmulas (app-formulas.js) */
+.fo-tema{margin-bottom:18px}
+.fo-tema h3{margin:4px 0 10px}
+.fo-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--bg)}
+.fo-nome{display:block;font-size:.95em}
+.fo-eq{font-size:1.35em;font-weight:700;color:var(--acc);margin:6px 0;white-space:nowrap;overflow-x:auto}
+.fo-letras{margin:0 0 6px;padding-left:18px}
+.fo-letras small{color:var(--muted)}
+.fo-uso,.fo-nota{margin:0;color:var(--ink)}
+.fo-nota{padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:8px;margin-bottom:10px}
+.fo-fonte{color:var(--muted);font-size:.85em;margin:4px 0 0}

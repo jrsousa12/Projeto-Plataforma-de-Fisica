@@ -748,6 +748,7 @@ window.__boot = function (id) {
   /* Lida, Terminei de ler e Praticar este tema: app-leitura.js (áreas por leitura em leitura-areas.js) */
   if (window.Leitura) Leitura.montar($("ler"), id, QZ.prefix, praticar);
   if (window.Tema && window.Licao) Tema.montar($("licopen"), id, QZ.prefix, praticar, QZ.areas); /* página do tema (app-tema.js) + lições em telas (app-licao.js, licao-<quiz>.js) */
+  if (window.Formulas && window.Licao) Formulas.montar($("formopen"), id, QZ.areas); /* fichas de fórmulas: app-formulas.js + formulas-<quiz>.js */
   if (window.Missao && window.Tema) Missao.montar($("missao"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas); /* missão do dia: app-missao.js */
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {

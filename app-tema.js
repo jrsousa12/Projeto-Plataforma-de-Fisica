@@ -57,15 +57,16 @@
   }
 
   function pagina(a) {
-    var p = U().painel(), c = contas(a), n = nivel(c.resp, c.ac), l = licaoDe(a), esc = U().esc, ic = U().ic;
+    var p = U().painel(), c = contas(a), n = nivel(c.resp, c.ac), l = licaoDe(a), esc = U().esc, ic = U().ic,
+      fo = window.Formulas && Formulas.tem(at.quizId, a), lem = l || fo;
     var dom = n.p == null ?
       "<span>" + (c.resp ? "Você respondeu " + c.resp + " de " + MIN + " questões para medir." : "Responda " + MIN + " questões deste tema para medir.") + "</span>" :
       "<span>" + n.p + "% de acerto em " + c.resp + " respostas</span><i style=\"width:" + n.p + '%"></i>';
     p.innerHTML = topo(nome(a), true) + '<div class="lic-tela tema-pag"><div class="tema-dom tema-' + n.k + '"><b>Domínio: ' + n.t + "</b>" + dom + "</div>" +
       '<button type="button" class="btn tema-cam" id="temaaprender"' + (l ? "" : " disabled") + ">" + ic("livro") + "<span>Aprender<small>" +
         (l ? "Lição em telas · " + esc(l.minutos || 5) + " min" : "Lição ainda não escrita") + "</small></span></button>" +
-      '<button type="button" class="btn alt tema-cam" id="temalembrar"' + (l ? "" : " disabled") + ">" + ic("caderno") + "<span>Lembrar<small>" +
-        (l ? "Resumo em 1 minuto" : "Sem resumo ainda") + "</small></span></button>" +
+      '<button type="button" class="btn alt tema-cam" id="temalembrar"' + (lem ? "" : " disabled") + ">" + ic("caderno") + "<span>Lembrar<small>" +
+        (l && fo ? "Resumo e fórmulas" : l ? "Resumo em 1 minuto" : fo ? "Fórmulas do tema" : "Sem resumo ainda") + "</small></span></button>" +
       '<button type="button" class="btn alt tema-cam" id="tematreinar"' + (c.n ? "" : " disabled") + ">" + ic("alvo") + "<span>Treinar<small>" +
         (c.n ? "5 questões deste tema" : "Ainda não há questões deste tema") + "</small></span></button>" +
       '<p class="lic-msg" aria-live="polite"></p></div>';
@@ -73,10 +74,8 @@
     document.getElementById("licfechar").onclick = U().fechar;
     document.getElementById("licvolta").onclick = lista;
     var volta = function () { pagina(a); };
-    if (l) {
-      document.getElementById("temaaprender").onclick = function () { U().abrir(l, volta); };
-      document.getElementById("temalembrar").onclick = function () { lembrar(a, l); };
-    }
+    if (l) document.getElementById("temaaprender").onclick = function () { U().abrir(l, volta); };
+    if (lem) document.getElementById("temalembrar").onclick = function () { lembrar(a, l); };
     document.getElementById("tematreinar").onclick = function () {
       if (at.praticar([a]) === false) { var m = p.querySelector(".lic-msg"); m.className = "lic-msg lic-no"; m.textContent = "Ainda não há questões deste tema."; return; }
       U().sair();
@@ -85,8 +84,10 @@
 
   function lembrar(a, l) {
     var p = U().painel(), ic = U().ic;
-    p.innerHTML = topo("Lembrar: " + nome(a), true) + '<div class="lic-tela lic-fim tema-ficha"><h3>' + ic("caderno") + "Resumo</h3><ul>" +
-      l.resumo.map(function (s) { return "<li>" + U().txt(s) + "</li>"; }).join("") + "</ul>" +
+    var fo = window.Formulas ? Formulas.html(at.quizId, a) : "";
+    p.innerHTML = topo("Lembrar: " + nome(a), true) + '<div class="lic-tela lic-fim tema-ficha">' +
+      (l ? "<h3>" + ic("caderno") + "Resumo</h3><ul>" + l.resumo.map(function (s) { return "<li>" + U().txt(s) + "</li>"; }).join("") + "</ul>" : "") +
+      (fo ? "<h3>" + ic("caderno") + "Fórmulas</h3>" + fo : "") +
       '<button type="button" class="btn" id="tematreinar2">' + ic("alvo") + "Treinar agora</button></div>";
     U().mostrar(); U().focar();
     document.getElementById("licfechar").onclick = U().fechar;
