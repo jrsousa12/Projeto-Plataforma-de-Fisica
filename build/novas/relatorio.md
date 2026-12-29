@@ -1,4 +1,4 @@
-# Relatório das questões novas (2026-12-25)
+# Relatório das questões novas (2026-12-29)
 
 3 questões verificadas, 0 erro(s), 1 aviso(s).
 

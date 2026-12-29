@@ -7,7 +7,7 @@ Nunca recopiar peças: se uma peça for útil em 2+ arquivos, movê-la para o ki
 
 ## Por arquivo
 
-### figuras-anim-kit.js (7 peça(s))
+### figuras-anim-kit.js (10 peça(s))
 
 - **`N.chama(x, y, cl)`**
   - chama de fogo; (x, y) = base da chama
@@ -26,6 +26,15 @@ Nunca recopiar peças: se uma peça for útil em 2+ arquivos, movê-la para o ki
 
 - **`N.curva(x0, L, y, A, fn)`**
   - caminho "d" de uma curva qualquer: fn(u), u de 0 a 1, ao longo de L a partir de x0
+
+- **`N.escala(x0, y0, w, h, xm, ym)`**
+  - escala: valor -> pixel; origem (x0,y0), tamanho w×h, máximos xm e ym
+
+- **`N.eixos(x0, y0, w, h, o)`**
+  - eixos em L com rótulos: o = {xl, yl, xe, ye (valores nas pontas), yIni (origem, padrão "0"), xIni (extra sob a origem)}
+
+- **`N.traco(fn, n, gx, gy)`**
+  - caminho "d" da curva fn(u), u de 0 a 1 em n passos, já na escala (gx, gy)
 
 - **`N.mola(x1, x2, y, n, a, cl)`**
   - mola horizontal de x1 a x2 na altura y; n voltas, meia-altura a (padrão 8)
@@ -111,7 +120,7 @@ Nunca recopiar peças: se uma peça for útil em 2+ arquivos, movê-la para o ki
 - **`N.run(svg, A)`**
   - roda as trilhas de um svg
 
-## Total: 33 peça(s)
+## Total: 36 peça(s)
 
 ## Convenção
 - `cl` = classe CSS opcional (animação/estilo).
