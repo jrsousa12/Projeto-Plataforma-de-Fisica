@@ -26,12 +26,35 @@
     if (!p) {
       p = document.createElement("section");
       p.id = "licao"; p.className = "licao"; p.hidden = true;
-      p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Lição");
+      p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-label", "Lição");
+      p.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
       document.body.appendChild(p);
+      /* tecla Voltar do celular: abrir a lição guarda um passo no histórico; voltar só fecha o painel */
+      window.addEventListener("popstate", function () { if (!p.hidden) esconder(); });
     }
     return p;
   }
-  function fechar() { painel().hidden = true; pintarBotao(); }
+  /* o resto da página fica inerte enquanto a lição está aberta (Tab não sai do painel) */
+  function inerte(sim) {
+    Array.prototype.forEach.call(document.body.children, function (el) { if (el.id !== "licao") { if (sim) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } });
+  }
+  function mostrar() {
+    var p = painel();
+    if (p.hidden) { p.hidden = false; inerte(true); try { history.pushState({ licao: 1 }, "", location.href); } catch (e) {} }
+  }
+  function esconder() {
+    painel().hidden = true; inerte(false); pintarBotao();
+    if (atual && atual.botao && !atual.botao.hidden) atual.botao.focus();
+  }
+  function fechar() {
+    if (history.state && history.state.licao) history.back(); /* o popstate esconde */
+    else esconder();
+  }
+  /* foco no começo do conteúdo novo (o innerHTML apagou o botão que tinha o foco) */
+  function focar() {
+    var t = painel().querySelector(".lic-tela, .lic-topo b");
+    if (t) { t.setAttribute("tabindex", "-1"); t.focus(); }
+  }
   function pintarBotao() {
     if (!atual || !atual.botao) return;
     var L = lista(), F = feitas(atual.prefixo), n = L.filter(function (l) { return F.indexOf(l.area) >= 0; }).length;
@@ -45,9 +68,9 @@
       lista().map(function (l, i) {
         var ok = F.indexOf(l.area) >= 0;
         return '<button type="button" class="btn alt lic-item" data-i="' + i + '"><span>' + (i + 1) + ". " + esc(l.titulo) +
-          "</span><small>" + (l.minutos || 5) + " min" + (ok ? " · " + ic("certo") + "Feita" : "") + "</small></button>";
+          "</span><small>" + esc(l.minutos || 5) + " min" + (ok ? " · " + ic("certo") + "Feita" : "") + "</small></button>";
       }).join("");
-    p.hidden = false;
+    mostrar(); focar();
     document.getElementById("licfechar").onclick = fechar;
     p.querySelectorAll(".lic-item").forEach(function (b) { b.onclick = function () { abrir(lista()[+b.getAttribute("data-i")]); }; });
   }
@@ -86,9 +109,17 @@
       if (t.tipo === "guiado") guiado(t, px);
       if (t.tipo === "fim") {
         document.getElementById("licconcluir").onclick = function () { marcar(atual.prefixo, l.area); mostrarLista(); pintarBotao(); };
-        document.getElementById("licpraticar").onclick = function () { marcar(atual.prefixo, l.area); fechar(); atual.praticar([l.area]); };
+        document.getElementById("licpraticar").onclick = function () {
+          if (atual.praticar([l.area]) === false) { /* área sem questões: avisa e fica na lição */
+            p.querySelector(".lic-tela").insertAdjacentHTML("beforeend", '<p class="lic-msg lic-no">Ainda não há questões deste tema.</p>');
+            this.disabled = true; return;
+          }
+          marcar(atual.prefixo, l.area);
+          try { if (history.state && history.state.licao) history.replaceState(null, "", location.href); } catch (e) {}
+          painel().hidden = true; inerte(false); pintarBotao();
+        };
       }
-      p.scrollTop = 0;
+      p.scrollTop = 0; focar();
     }
     function guiado(t, px) {
       var erros = 0, msg = p.querySelector(".lic-msg");
@@ -115,7 +146,7 @@
   function montar(botao, quizId, prefixo, praticar) {
     atual = { botao: botao, quizId: quizId, prefixo: prefixo, praticar: praticar };
     if (botao) botao.onclick = mostrarLista;
-    painel().hidden = true;
+    if (!painel().hidden) { painel().hidden = true; inerte(false); }
     pintarBotao();
   }
   window.Licao = { montar: montar, feitas: feitas, redesenhar: function () { if (atual) montar(atual.botao, atual.quizId, atual.prefixo, atual.praticar); } };

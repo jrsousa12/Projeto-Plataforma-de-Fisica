@@ -7,7 +7,7 @@ window.LICOES.edin = [
     area: "cr", titulo: "Corrente elétrica", minutos: 5,
     fonte: "https://www.todamateria.com.br/corrente-eletrica/",
     telas: [
-      { tipo: "ideia", texto: "Num fio de metal existem [[elétrons livres]], que se mexem para todo lado, sem direção. Quando ligamos o fio a uma pilha, eles passam a andar de forma ordenada. Esse [[movimento ordenado de cargas]] é a corrente elétrica." },
+      { tipo: "ideia", texto: "Num fio de metal existem [[elétrons livres]], que se mexem para todo lado, sem direção. Quando ligamos as duas pontas do fio a uma pilha, eles passam a andar de forma ordenada. Esse [[movimento ordenado de cargas]] é a corrente elétrica." },
       { tipo: "ideia", texto: "A intensidade da corrente diz quanta carga atravessa o fio a cada segundo: [[i = Q / Δt]]. A carga Q é medida em coulomb (C), o tempo em segundos (s) e a corrente em [[ampère (A)]]. 1 A é 1 coulomb passando por segundo." },
       { tipo: "exemplo", titulo: "Exemplo 1: calcular a corrente", enunciado: "Pela seção de um fio passam 30 C de carga em 10 s. Qual é a intensidade da corrente?",
         passos: ["Separe os dados: Q = [[30 C]] e Δt = [[10 s]].", "Use i = Q / Δt: i = 30 / 10.", "Resposta: i = 3 A."] },
@@ -33,7 +33,7 @@ window.LICOES.edin = [
       { tipo: "exemplo", titulo: "Exemplo 1: achar a corrente", enunciado: "Um resistor de 10 Ω está ligado a uma tensão de 20 V. Qual é a corrente?",
         passos: ["Dados: R = [[10 Ω]] e U = [[20 V]].", "Isole a corrente: U = R · i vira i = U / R.", "i = 20 / 10.", "Resposta: i = 2 A."] },
       { tipo: "ideia", texto: "No resistor ôhmico, o gráfico de U em função de i é uma [[reta que sai da origem]]. A inclinação da reta é a resistência: aqui, 10 V para 1 A dá R = 10 Ω.", figura: "graf_licao_ro" },
-      { tipo: "exemplo", titulo: "Exemplo 2: o chuveiro elétrico", enunciado: "O chuveiro de uma casa tem resistência de 11 Ω e é ligado em 220 V. Qual é a corrente?",
+      { tipo: "exemplo", titulo: "Exemplo 2: o chuveiro elétrico", enunciado: "O chuveiro de uma casa tem resistência de 11 Ω (considere-a constante) e é ligado em 220 V. Qual é a corrente?",
         passos: ["Dados: R = [[11 Ω]] e U = [[220 V]].", "i = U / R = 220 / 11.", "Resposta: i = 20 A. Por isso o chuveiro usa fio mais grosso e disjuntor próprio."] },
       { tipo: "atencao", erro: "Pensar que, num resistor ôhmico, aumentar a tensão aumenta a resistência.",
         certo: "No resistor ôhmico, R fica [[constante]]: se U dobra, é a corrente que dobra. Os que não seguem essa regra, como o filamento de uma lâmpada que esquenta, se chamam [[não ôhmicos]]." },
@@ -42,7 +42,7 @@ window.LICOES.edin = [
         x: ["Você dividiu 5 por 4. Na 1ª lei de Ohm, U = R · i é uma multiplicação.", "", "Você somou 5 + 4. A tensão é o produto R · i.", "Você dividiu 4 por 5. Aqui a conta é U = R · i = 5 · 4."],
         e: "Isso: U = 5 · 4 = 20 V." }
     ],
-    resumo: ["Resistência é a dificuldade à passagem da corrente; a unidade é o ohm (Ω).", "1ª lei de Ohm: U = R · i, para resistores ôhmicos.",
+    resumo: ["Resistência é a dificuldade à passagem da corrente; a unidade é o ohm (Ω).", "U = R · i; no resistor ôhmico, R fica constante (1ª lei de Ohm).",
       "No resistor ôhmico, R é constante e o gráfico U × i é uma reta pela origem.", "Com a mesma tensão, maior resistência dá menor corrente."]
   }
 ];

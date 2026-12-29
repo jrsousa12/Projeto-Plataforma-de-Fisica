@@ -530,7 +530,7 @@ window.__boot = function (id) {
   /* Praticar este tema (app-leitura.js): 5 questões só das áreas da leitura (rodada não completa); a seleção do aluno volta igual */
   function praticar(areas) {
     var antes = sel, so = areas.filter(function (k) { return TN[k]; });
-    if (!so.length) return;
+    if (!so.length) return false; /* app-licao.js avisa "Ainda não há questões" */
     mode = "estudo";
     sel = so;
     var lista = pickSet(5);
