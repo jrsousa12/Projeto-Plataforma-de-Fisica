@@ -1,0 +1,77 @@
+"""Missão do dia (app-missao.js): escolha do tema, curva de dificuldade, revisão e o cartão na tela do assunto.
+Rodar: cd build && python3 t_missao.py"""
+import re, sys
+from playwright.sync_api import sync_playwright
+from navegador import abrir, B
+
+ERR = []
+def ck(c, m):
+    if not c: ERR.append(m); print('FALHOU:', m)
+
+# banco de teste: tema a com 10 questões (3 fáceis, 4 médias, 3 difíceis), tema b com 3 (b1 já errada)
+BANCO = [{'id': 'a%d' % i, 't': 'a', 'n': n} for i, n in enumerate([1, 1, 1, 2, 2, 2, 2, 3, 3, 3])] + \
+        [{'id': 'b0', 't': 'b', 'n': 1}, {'id': 'b1', 't': 'b', 'n': 2}, {'id': 'b2', 't': 'b', 'n': 2}]
+PLANO = '''o => { var D = o.D; return Missao.planejar({ banco: o.banco, perfil: o.perfil, temas: o.temas,
+  dominio: function (a) { return D[a]; }, peso: function (id) { return (o.pesos || {})[id] || 1; }, rand: Math.random }); }'''
+
+with sync_playwright() as p:
+    b = abrir(p); errs = []
+    pg = b.new_page(viewport={'width': 400, 'height': 820})
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(B + 'index.html?q=edin'); pg.wait_for_timeout(700)
+    def plano(perfil, D, temas=('a', 'b'), pesos=None):
+        return pg.evaluate(PLANO, {'banco': BANCO, 'perfil': perfil, 'temas': list(temas), 'D': D, 'pesos': pesos})
+    niv = lambda r: [BANCO[i]['n'] if BANCO[i]['t'] == 'a' else 'R' for i in r['lista']]
+    com = {'n': 10, 'k': 'comeco', 'p': None}; bcom = {'n': 3, 'k': 'comeco', 'p': None}
+    # 1) tema do dia = 1º não dominado; 8 questões; revisão da b1 (errada) na 3ª posição; curva 1 2 R 3 2 3 2 1
+    r = plano({'b1': [2, 0, 1]}, {'a': com, 'b': bcom})
+    ck(r['tema'] == 'a' and len(r['lista']) == 8 and r['rev'] == 1, 'tema a, 8 questões, 1 revisão: %r' % r)
+    ck(niv(r) == [1, 2, 'R', 3, 2, 3, 2, 1], 'curva com revisão: %r' % niv(r))
+    ck(BANCO[r['lista'][2]]['id'] == 'b1', 'revisão é a questão errada de outro tema')
+    ck(len(set(r['lista'])) == 8, 'sem questão repetida')
+    # 2) sem erros: as 8 do tema, curva completa
+    r = plano({}, {'a': com, 'b': bcom})
+    ck(r['rev'] == 0 and niv(r) == [1, 2, 2, 3, 2, 3, 2, 1], 'sem revisão, curva completa: %r' % niv(r))
+    # 3) Aprendendo: só fácil e média
+    r = plano({}, {'a': {'n': 10, 'k': 'aprendendo', 'p': 40}, 'b': bcom})
+    ck(3 not in niv(r), 'Aprendendo não tem difícil: %r' % niv(r))
+    # 4) Dominado em todos: vai para o de menor acerto, curva um degrau acima
+    r = plano({}, {'a': {'n': 10, 'k': 'dominado', 'p': 95}, 'b': {'n': 3, 'k': 'dominado', 'p': 85}})
+    ck(r['tema'] == 'b', 'todos dominados: menor acerto (b)')
+    r = plano({}, {'a': {'n': 10, 'k': 'dominado', 'p': 85}, 'b': {'n': 3, 'k': 'dominado', 'p': 95}})
+    ck(niv(r)[0] == 2 and niv(r).count(3) >= 3, 'Dominado começa um degrau acima: %r' % niv(r))
+    # 5) a já dominado, b não: tema b
+    r = plano({}, {'a': {'n': 10, 'k': 'dominado', 'p': 90}, 'b': bcom})
+    ck(r['tema'] == 'b' and len(r['lista']) == 3, 'pula o tema dominado e usa o que há: %r' % r)
+    # 6) nunca vista antes da já acertada (mesmo nível)
+    perf = {'a0': [3, 3, 1], 'a1': [3, 3, 1]}
+    r = plano(perf, {'a': com, 'b': bcom})
+    ck(BANCO[r['lista'][0]]['id'] == 'a2', 'nunca vista vem primeiro: %r' % BANCO[r['lista'][0]]['id'])
+    # 7) revisão por peso: a de maior peso entra primeiro; no máximo 2
+    D2 = {'a': {'n': 3, 'k': 'comeco', 'p': None}, 'b': {'n': 10, 'k': 'comeco', 'p': None}}
+    r = plano({'a0': [2, 1, 1], 'a1': [2, 0, 1], 'a2': [2, 1, 1]}, D2, temas=('b', 'a'), pesos={'a1': 3, 'a2': 2, 'a0': 1})
+    ck(r['rev'] == 2 and [BANCO[i]['id'] for i in r['lista'] if BANCO[i]['t'] == 'a'] == ['a1', 'a2'], 'revisão pelo peso, até 2: %r' % r)
+    # 8) nenhum tema com questões: sem missão
+    ck(plano({}, {'a': {'n': 0}, 'b': {'n': 0}}) is None, 'sem questões, sem missão')
+
+    # cartão na tela do assunto (Eletrodinâmica, aluno novo)
+    pg.evaluate('localStorage.removeItem("eletriz:perfil"); localStorage.removeItem(QUIZZES.edin.prefix + "missao"); Missao.redesenhar()')
+    c = pg.locator('#missao')
+    ck(c.is_visible() and 'Missão de hoje' in c.inner_text() and re.search(r'Corrente elétrica · \d+ questões', c.inner_text()), 'cartão: %r' % c.inner_text())
+    pg.locator('#misir').click(); pg.wait_for_timeout(400)
+    ck(pg.locator('#quiz').is_visible(), 'Começar missão abre a rodada')
+    # fim da rodada: só a da missão marca feita
+    pg.evaluate('''() => { var el = document.getElementById("missao");
+      Missao.montar(el, "edin", QUIZZES.edin.prefix, function (l) { window.__L = l; }, QUIZZES.edin.areas); }''')
+    pg.evaluate('document.getElementById("misir").click()')
+    pg.evaluate('Missao.terminou([1, 2, 3])')
+    ck('Missão de hoje' in c.inner_text() and 'feita' not in c.inner_text(), 'outra rodada não marca a missão')
+    pg.evaluate('Missao.terminou(window.__L)')
+    ck('Missão de hoje feita' in c.inner_text() and 'Fazer outra' in c.inner_text(), 'fim da missão marca feita: %r' % c.inner_text())
+    ck(pg.evaluate('JSON.parse(localStorage.getItem(QUIZZES.edin.prefix + "missao")).feita') is True, 'feita fica guardada')
+    pg.evaluate('localStorage.setItem(QUIZZES.edin.prefix + "missao", JSON.stringify({dia: "2000-1-1", feita: true})); Missao.redesenhar()')
+    ck('feita' not in c.inner_text(), 'outro dia, missão nova')
+    ck(not errs, 'sem erro na página: %s' % errs[:2])
+    b.close()
+
+print('OK' if not ERR else 'FALHAS: %d' % len(ERR)); sys.exit(1 if ERR else 0)

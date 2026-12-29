@@ -11,9 +11,9 @@
     var p = Math.round((100 * ac) / resp);
     return p >= 80 ? { k: "dominado", t: "Dominado", p: p } : p >= 60 ? { k: "quase", t: "Quase lá", p: p } : { k: "aprendendo", t: "Aprendendo", p: p };
   }
-  function contas(area) {
+  function contas(area, quizId) {
     var P = window.Perfil ? Perfil.ler() : {}, c = { n: 0, resp: 0, ac: 0 };
-    ((window.BANKS || {})[at.quizId] || []).forEach(function (q) {
+    ((window.BANKS || {})[quizId || at.quizId] || []).forEach(function (q) {
       if (q.t !== area) return;
       c.n++;
       var e = P[q.id];
@@ -100,5 +100,7 @@
     if (botao) botao.onclick = lista;
     pintar();
   }
-  window.Tema = { montar: montar, nivel: nivel, redesenhar: function () { if (at) montar(at.botao, at.quizId, at.prefixo, at.praticar, at.areas); } };
+  /* domínio de um tema (também usado pela missão do dia, app-missao.js): {n, resp, ac, k, t, p} */
+  function dominio(quizId, area) { var c = contas(area, quizId), n = nivel(c.resp, c.ac); c.k = n.k; c.t = n.t; c.p = n.p; return c; }
+  window.Tema = { montar: montar, nivel: nivel, dominio: dominio, redesenhar: function () { if (at) montar(at.botao, at.quizId, at.prefixo, at.praticar, at.areas); } };
 })();

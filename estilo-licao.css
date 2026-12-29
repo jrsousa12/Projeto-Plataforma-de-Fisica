@@ -44,3 +44,10 @@
 .tema-cam span{display:grid;gap:2px}
 .tema-cam small{font-weight:400;opacity:.85}
 .tema-cam:disabled{opacity:.5}
+
+/* Missão do dia (app-missao.js): cartão no alto da tela do assunto */
+.missao{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;margin:10px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.missao[hidden]{display:none}
+.missao .mis-txt{display:grid;gap:2px;flex:1 1 180px}
+.missao .mis-txt small{color:var(--muted)}
+.missao .btn{margin:0}
