@@ -80,6 +80,36 @@
     return p;
   };
 
+  /* ---- gráfico com eixos (fenômeno e figuras estáticas de gráfico) ---- */
+  function r1(v) {
+    return Math.round(v * 10) / 10;
+  }
+  /* escala: valor -> pixel; origem (x0,y0), tamanho w×h, máximos xm e ym */
+  N.escala = function (x0, y0, w, h, xm, ym) {
+    return {
+      gx: function (v) { return x0 + (w * v) / xm; },
+      gy: function (v) { return y0 - (h * v) / ym; }
+    };
+  };
+  /* eixos em L com rótulos: o = {xl, yl, xe, ye (valores nas pontas), yIni (origem, padrão "0"), xIni (extra sob a origem)} */
+  N.eixos = function (x0, y0, w, h, o) {
+    var t = N.t;
+    return (
+      '<path d="M' + x0 + " " + (y0 - h - 4) + "V" + y0 + "H" + (x0 + w + 4) + '" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+      t(x0 + w, y0 + 13, o.xe + (o.xl ? " " + o.xl : ""), { s: 10, a: "end" }) +
+      t(x0 - 4, y0 + 4, o.yIni || "0", { s: 10, a: "end" }) +
+      (o.xIni ? t(x0, y0 + 13, o.xIni, { s: 10, a: "start" }) : "") +
+      t(x0 - 4, y0 - h + 4, o.ye, { s: 10, a: "end" }) +
+      t(x0 + 4, y0 - h - 8, o.yl, { s: 11, a: "start" })
+    );
+  };
+  /* caminho "d" da curva fn(u), u de 0 a 1 em n passos, já na escala (gx, gy) */
+  N.traco = function (fn, n, gx, gy) {
+    var d = "", i;
+    for (i = 0; i <= n; i++) d += (i ? "L" : "M") + r1(gx(i / n)) + " " + r1(gy(fn(i / n))) + " ";
+    return d;
+  };
+
   /* mola horizontal de x1 a x2 na altura y; n voltas, meia-altura a (padrão 8) */
   N.mola = function (x1, x2, y, n, a, cl) {
     n = n || 8; a = a || 8;

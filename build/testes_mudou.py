@@ -38,6 +38,7 @@ REGRAS = [
     (r'^(app-leitura|leitura-.*)\.js$|^estilo-inicio\.css$', ['t_leitura.py']),
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),
+    (r'^(figuras-anim-kit|figuras-grafico.*)\.js$|^build/grafico.*\.py$', ['t_grafico.py', 't_anim.py', 't_figs2.py']),  # peças de gráfico
     (r'^figuras', ['t_anim.py', 't_figs2.py']),
     (r'^(eq\.js|app-subscritos\.js)', ['t_eq.py']),
     (r'^(nuvem\.js|firebase-config\.js)', ['t_nuvem.py', 't_painel_professor.py']),
