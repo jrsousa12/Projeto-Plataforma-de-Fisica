@@ -28,7 +28,7 @@ tmp = tempfile.mkdtemp(); arq = os.path.join(tmp, 'd.js')
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figuras-grafico-dados.js'), arq)
 gd.gravar(it, arq); gd.gravar(it, arq)
 lista = json.loads(open(arq, encoding='utf-8').read().split('/*GRAF:BEGIN*/')[1].split('/*GRAF:END*/')[0])
-ck(len(lista) == 1, 'gravar duas vezes a mesma chave deixa 1 item')
+ck(sum(1 for e in lista if e['key'] == 'graf_m999') == 1, 'gravar duas vezes a mesma chave deixa 1 item')
 shutil.rmtree(tmp)
 # fórmulas que dão conta impossível ou gigante: erro claro (ValueError), sem travar
 import time
