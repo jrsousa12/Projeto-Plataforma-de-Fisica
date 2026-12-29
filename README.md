@@ -87,6 +87,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-ajuda.js` | Ajuda no erro (modo estudo): motivo da alternativa marcada, Tentar de novo e Ver resolução |
 | `app-espacada.js` | Revisão espaçada: fila das questões erradas (volta em 1, 3, 7 e 21 dias) |
 | `app-missao.js` | Missão do dia: cartão no alto do assunto; 8 questões do tema do dia com revisão e dificuldade que sobe e desce |
+| `app-reforco.js` | Missão extra (reforço automático): tema abaixo de 50%, revisão rápida e 5 questões fáceis |
 | `app-formulas.js` | Fichas de fórmulas: botão Fórmulas e fórmulas no Lembrar do tema |
 | `formulas-edin.js` | Fichas de fórmulas de Eletrodinâmica (conteúdo, física conferida) |
 | `formulas-eletro.js`, `formulas-fluidos.js`, `formulas-mec.js` | Fichas de fórmulas de Eletrostática, Fluidos e Mecânica |

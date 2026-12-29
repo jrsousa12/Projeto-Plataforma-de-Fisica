@@ -379,6 +379,7 @@ window.__boot = function (id) {
     });
     dots();
     if (window.Missao) Missao.terminou(order); /* marca a missão do dia como feita */
+    if (window.Reforco) Reforco.terminou(order); /* missão extra: app-reforco.js */
     if (window.Tema) Tema.redesenhar(); /* domínio novo no botão Temas */
   }
   $("redo").onclick = function () {
@@ -750,6 +751,7 @@ window.__boot = function (id) {
   if (window.Tema && window.Licao) Tema.montar($("licopen"), id, QZ.prefix, praticar, QZ.areas); /* página do tema (app-tema.js) + lições em telas (app-licao.js, licao-<quiz>.js) */
   if (window.Formulas && window.Licao) Formulas.montar($("formopen"), id, QZ.areas); /* fichas de fórmulas: app-formulas.js + formulas-<quiz>.js */
   if (window.Missao && window.Tema) Missao.montar($("missao"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas); /* missão do dia: app-missao.js */
+  if (window.Reforco && window.Tema) Reforco.montar($("reforco"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas);
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");

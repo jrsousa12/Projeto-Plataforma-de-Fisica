@@ -69,3 +69,7 @@
 .fo-uso,.fo-nota{margin:0;color:var(--ink)}
 .fo-nota{padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:8px;margin-bottom:10px}
 .fo-fonte{color:var(--muted);font-size:.85em;margin:4px 0 0}
+
+/* Missão extra (app-reforco.js): usa o cartão .missao */
+.ref-curta .ref-intro{margin:0 0 8px;color:var(--muted)}
+.ref-curta .btn{margin-top:10px}

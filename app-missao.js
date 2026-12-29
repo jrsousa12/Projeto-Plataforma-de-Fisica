@@ -120,5 +120,7 @@
     if (window.Espacada) Espacada.semear(prefixo); /* caderno de erros entra na fila uma vez */
     pintar();
   }
-  window.Missao = { montar: montar, planejar: planejar, terminou: terminou, redesenhar: pintar };
+  /* tema da missão de hoje (a missão extra, app-reforco.js, evita repeti-lo) */
+  function temaHoje() { var p = at && plano(); return p ? p.tema : null; }
+  window.Missao = { montar: montar, planejar: planejar, terminou: terminou, redesenhar: pintar, temaHoje: temaHoje };
 })();

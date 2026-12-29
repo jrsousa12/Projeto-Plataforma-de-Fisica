@@ -12,7 +12,7 @@
 3. ~~**Missão do dia planejada**~~ (feito em 29/12/2026: `app-missao.js`; 8 questões = 6 do tema + até 2 de revisão): novas + revisão, dificuldade sobe e desce; tela curta "Hoje: tema · 8 questões · revisão de 2". Ref.: `motor/missao.js`, `ui/antes-missao.js`.
 4. ~~**Revisão espaçada**~~ (feito em 29/12/2026: `app-espacada.js`; "Revisão de hoje" no cartão da missão): erro volta em 1 dia; acerto avança 3 → 7 → 21 dias e sai da fila. Ref.: `motor/revisao.js`, `motor/caderno.js`.
 5. ~~**Ajuda no erro**~~ (feito em 29/12/2026: `app-ajuda.js`; resolução = explicação já existente em passos): nova tentativa com pista (motivo da alternativa marcada, sem dar a certa) e resolução passo a passo. Ref.: `ui/nova-tentativa.js`, `motor/passos.js`.
-6. **Reforço automático**: abaixo de 50% num tema → lição curta + 5 questões fáceis. Ref.: `motor/recomposicao.js`.
+6. ~~**Reforço automático**~~ (feito em 29/12/2026 como "Missão extra", `app-reforco.js`, nos 7 assuntos): abaixo de 50% num tema → lição curta + 5 questões fáceis. Ref.: `motor/recomposicao.js`.
 7. **Para lembrar** (fichas de fórmulas feitas nos 7 assuntos, 29/12/2026: `formulas-<quiz>.js`; faltam a colinha, o glossário e a busca): colinhas (todas as fichas-resumo), glossário sublinhado na lição, busca "O que você quer rever?". Ref.: `motor/colinhas.js`, `motor/glossario.js`, `motor/busca-estudo.js`.
 8. **Véspera da prova**: ficha-resumo → treino dos erros → simulado curto (datas das provas pelo professor). Ref.: `ui/vespera.js`, `motor/prova.js`.
 - Menores: curiosidade do dia, "Ouvir o texto" (`motor/fala.js`), mini-simulado da semana, resposta escrita corrigida no painel (`motor/abertas.js`).
