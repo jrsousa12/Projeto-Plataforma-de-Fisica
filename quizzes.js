@@ -14,7 +14,7 @@
       letra: "q",
       arquivos: [
         "perguntas-eletro.js",
-        "quiz-eletro.js",
+        "quiz-eletro.js", "formulas-eletro.js",
         "figuras.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
@@ -42,7 +42,7 @@
       letra: "f",
       arquivos: [
         "perguntas-fluidos.js",
-        "quiz-fluidos.js",
+        "quiz-fluidos.js", "formulas-fluidos.js",
         "figuras-fluidos.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
@@ -66,7 +66,7 @@
       letra: "t",
       arquivos: [
         "perguntas-termo.js",
-        "quiz-termo.js",
+        "quiz-termo.js", "formulas-termo.js",
         "figuras-termo.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
@@ -91,7 +91,7 @@
       letra: "o",
       arquivos: [
         "perguntas-onda.js",
-        "quiz-onda.js",
+        "quiz-onda.js", "formulas-onda.js",
         "leitura-onda.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
@@ -114,7 +114,7 @@
       letra: "p",
       arquivos: [
         "perguntas-optica.js",
-        "quiz-optica.js",
+        "quiz-optica.js", "formulas-optica.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",
@@ -136,7 +136,7 @@
       letra: "m",
       arquivos: [
         "perguntas-mec.js",
-        "quiz-mec.js",
+        "quiz-mec.js", "formulas-mec.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",

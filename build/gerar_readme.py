@@ -92,6 +92,8 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["app-missao.js"], "Missão do dia: cartão no alto do assunto; 8 questões do tema do dia com revisão e dificuldade que sobe e desce"),
  (["app-formulas.js"], "Fichas de fórmulas: botão Fórmulas e fórmulas no Lembrar do tema"),
  (["formulas-edin.js"], "Fichas de fórmulas de Eletrodinâmica (conteúdo, física conferida)"),
+ (["formulas-eletro.js", "formulas-fluidos.js", "formulas-mec.js"], "Fichas de fórmulas de Eletrostática, Fluidos e Mecânica"),
+ (["formulas-onda.js", "formulas-optica.js", "formulas-termo.js"], "Fichas de fórmulas de Ondulatória, Óptica e Termologia"),
  (["app-tema.js"], "Página do tema: botão Temas, domínio de cada tema e os caminhos Aprender, Lembrar e Treinar"),
  (["licao-edin.js"], "Lições em telas de Eletrodinâmica (conteúdo; física conferida na fonte de cada lição)"),
  (["estilo-licao.css"], "Visual da lição em telas"),

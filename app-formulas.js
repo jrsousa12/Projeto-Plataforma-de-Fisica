@@ -11,7 +11,7 @@
     var D = dados(quizId), T = D && D[area], u = Licao.ui;
     if (!T) return "";
     return (T.nota ? '<p class="fo-nota">' + u.txt(T.nota) + "</p>" : "") + T.f.map(function (f) {
-      return '<div class="fo-card"><b class="fo-nome">' + u.txt(f.nome) + '</b><p class="fo-eq">' + u.txt(f.eq) + '</p><ul class="fo-letras">' +
+      return '<div class="fo-card"><b class="fo-nome">' + u.txt(f.nome) + '</b><p class="fo-eq">' + u.txt(f.eq).split(" ; ").join("<br>") + '</p><ul class="fo-letras">' +
         f.letras.map(function (l) { return "<li><b>" + u.txt(l[0]) + "</b>: " + u.txt(l[1]) + " <small>· " + u.txt(l[2]) + "</small></li>"; }).join("") +
         '</ul><p class="fo-uso">' + u.txt(f.uso) + "</p></div>";
     }).join("");

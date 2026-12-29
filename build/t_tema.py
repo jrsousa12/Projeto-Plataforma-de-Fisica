@@ -56,11 +56,11 @@ with sync_playwright() as p:
     pg.locator('#licopen').click(); pg.locator('#licao .tema-item[data-a="cr"]').click(); pg.wait_for_timeout(100)
     ck('respondeu 2 de 5' in pg.locator('#licao .tema-dom').inner_text(), 'Começando diz quantas respondeu')
     pg.close()
-    # assunto sem lições: Temas aparece; Aprender e Lembrar apagados; Treinar ligado
+    # assunto sem lições: Temas aparece; Aprender apagado; Lembrar só com as fórmulas (app-formulas.js); Treinar ligado
     pg = novo('index.html?q=mec')
     ck(pg.locator('#licopen').is_visible(), 'mec: botão Temas aparece')
     pg.locator('#licopen').click(); pg.locator('#licao .tema-item').first.click(); pg.wait_for_timeout(100)
-    ck(pg.locator('#temaaprender').is_disabled() and pg.locator('#temalembrar').is_disabled(), 'mec: Aprender e Lembrar apagados')
+    ck(pg.locator('#temaaprender').is_disabled() and not pg.locator('#temalembrar').is_disabled(), 'mec: Aprender apagado, Lembrar ligado pelas fórmulas')
     ck(not pg.locator('#tematreinar').is_disabled(), 'mec: Treinar ligado')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ck(not pg.locator('#licao').is_visible() and pg.evaluate('document.activeElement && document.activeElement.id') == 'licopen', 'Esc fecha e devolve o foco')

@@ -13,8 +13,11 @@ FONTES = ('https://www.todamateria.com.br/', 'https://www.infoescola.com/', 'htt
 LIM = {'nome': 50, 'eq': 90, 'uso': 200, 'nota': 220}
 
 def erros_ficha(F, areas):
-    e = []
+    e = []; sem = F.get('_sem', [])
+    for s in sem:
+        if s not in areas: e.append('_sem: tema %s não existe no assunto' % s)
     for a, T in F.items():
+        if a == '_sem': continue
         if a not in areas: e.append('tema %s não existe no assunto' % a); continue
         if not str(T.get('fonte', '')).startswith(FONTES): e.append('%s: fonte fora da lista confiável' % a)
         if not T.get('f') and not T.get('nota'): e.append('%s: sem fórmula nem nota' % a)
@@ -28,7 +31,7 @@ def erros_ficha(F, areas):
             for l in L:
                 if len(l) != 3 or not all(str(x).strip() for x in l): e.append('%s: letra incompleta %r (símbolo, o que é, unidade)' % (a, l))
     for a in areas:
-        if a not in F: e.append('tema %s sem ficha' % a)
+        if a not in F and a not in sem: e.append('tema %s sem ficha' % a)
     return e
 
 # 0) conteúdo de todos os formulas-*.js
@@ -71,11 +74,23 @@ with sync_playwright() as p:
     pg.locator('#licao .tema-item[data-a="rm"]').click(); pg.locator('#temalembrar').click(); pg.wait_for_timeout(100)
     ck('por partes' in pg.locator('#licao').inner_text(), 'tema sem fórmula nova mostra a nota')
     pg.close()
-    # assunto sem ficha: botão escondido; Lembrar continua apagado sem lição
-    pg = novo('index.html?q=mec')
-    ck(not pg.locator('#formopen').is_visible(), 'mec: sem ficha, botão escondido')
-    pg.locator('#licopen').click(); pg.locator('#licao .tema-item').first.click(); pg.wait_for_timeout(100)
-    ck(pg.locator('#temalembrar').is_disabled(), 'mec: Lembrar apagado')
+    # outro assunto: botão aparece, temas de história ficam fora; Lembrar de "Cientistas" apagado, de "Calorimetria" ligado
+    pg = novo('index.html?q=termo')
+    ck(pg.locator('#formopen').is_visible(), 'termo: botão Fórmulas aparece')
+    pg.locator('#formopen').click(); pg.wait_for_timeout(150)
+    ck(pg.locator('#licao .fo-tema').count() == 5 and 'Q = m · c · ΔT' in pg.locator('#licao').inner_text(), 'termo: 5 temas com fórmula (sem o de história)')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
+    pg.locator('#licopen').click(); pg.locator('#licao .tema-item[data-a="ct"]').click(); pg.wait_for_timeout(100)
+    ck(pg.locator('#temalembrar').is_disabled(), 'termo/ct: Lembrar apagado')
+    pg.locator('#licvolta').click(); pg.wait_for_timeout(80)
+    pg.locator('#licao .tema-item[data-a="cl"]').click(); pg.wait_for_timeout(100)
+    ck('Fórmulas do tema' in pg.locator('#temalembrar').inner_text(), 'termo/cl: Lembrar só com fórmulas')
+    # nenhuma fórmula transborda num celular pequeno (360 px), em nenhum assunto
+    pg.set_viewport_size({'width': 360, 'height': 740})
+    for q in sorted(os.path.basename(f)[9:-3] for f in glob.glob(RAIZ + '/formulas-*.js')):
+        pg.goto(B + 'index.html?q=' + q); pg.wait_for_timeout(500); pg.locator('#formopen').click(); pg.wait_for_timeout(120)
+        lar = pg.evaluate("[...document.querySelectorAll('#licao .fo-eq')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)")
+        ck(not lar, '%s: fórmulas largas demais em 360 px: %s' % (q, lar))
     ck(not errs, 'sem erro na página: %s' % errs[:2])
     b.close()
 
