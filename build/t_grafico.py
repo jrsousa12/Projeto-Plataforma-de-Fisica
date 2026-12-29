@@ -24,6 +24,18 @@ with sync_playwright() as p:
     ck(r['ex'].count('>0</text>') == 1, 'eixos: um "0" na origem')
     ck('>0</text>' not in r['ey'] and '>5</text>' in r['ey'], 'eixos: yIni troca o "0"')
     ck(r['tr'] == 'M40 120 L140 70 L240 20 ', 'traço: %r' % r['tr'])
+    # ---- 2) figura estática a partir de dados (figuras-grafico.js) ----
+    item = {'key': 'graf_t', 'alt': 'Gráfico de teste', 'x': ['t (s)', 10], 'y': ['v (m/s)', 2.5],
+            'curvas': [{'pontos': [[0, 0.5], [10, 2]]}], 'marcas': [[10, 2]], 'guias': True, 'area': True}
+    s = pg.evaluate('it => window.Grafico.desenhar(it)', item)
+    ck('2,5' in s and '2.5' not in s, 'números com vírgula')
+    ck('v (m/s)' in s and '10 t (s)' in s, 'rótulos dos eixos')
+    ck(s.count('<circle') == 1, 'uma marca')
+    ck('stroke-dasharray' in s, 'guia tracejada')
+    ck('fill-opacity' in s, 'área sob a curva')
+    import re as _re
+    ck(not _re.search(r'#[0-9a-f]{3,6}\b|black|white', s, _re.I), 'sem cor fixa (modo escuro)')
+    ck(pg.evaluate('typeof window.GRAF') == 'object', 'dados GRAF carregados')
     ck(not errs, 'sem erro na página: %s' % errs[:2])
     b.close()
 

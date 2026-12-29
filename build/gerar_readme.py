@@ -86,6 +86,8 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["figuras-anim-passos.js"], "Animações de resolução passo a passo (cena com legendas, medidores, termômetro)"),
  (["figuras-animq-auto.js"], "Desenho das animações de resolução automáticas (moldes)"),
  (["figuras-animq-conceito.js"], "Desenho das animações de conceito automáticas (antes/depois, etapas, comparação, gráfico)"),
+ (["figuras-grafico.js"], "Figuras estáticas de gráfico (eixos, curvas, marcas) montadas a partir dos dados"),
+ (["figuras-grafico-dados.js"], "Dados das figuras de gráfico, gravados por build/grafico.py (não editar à mão)"),
  (["figuras-animq-auto-dados.js"], "Dados das animações de resolução, gravados por build/novas.py (não editar à mão)"),
  (["figuras-animq-*.js"], "Animações feitas à mão para cada questão, por área"),
  (["figuras-fenomeno-*.js"], "Simulações do fenômeno (corpo em movimento + gráfico desenhado no tempo), que substituem as resoluções passo a passo"),
