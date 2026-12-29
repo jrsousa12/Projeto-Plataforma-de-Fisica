@@ -1,4 +1,4 @@
-/* Fichas de fórmulas (botão "Fórmulas" em "Para estudar"): a ficha do assunto, por tema, no painel #licao (Licao.ui).
+/* Colinha (botão #formopen em "Para estudar"): resumo da lição (licao-<quiz>.js) e fórmulas de cada tema, no painel #licao (Licao.ui).
    Dados em formulas-<quiz>.js (window.FORMULAS[quiz][área] = {fonte, nota?, f: [{nome, eq, letras, uso}]}).
    Formulas.html(quiz, área) também serve ao "Lembrar" da página do tema (app-tema.js). */
 (function () {
@@ -16,13 +16,20 @@
         '</ul><p class="fo-uso">' + u.txt(f.uso) + "</p></div>";
     }).join("");
   }
+  function resumo(a) {
+    var l = ((window.LICOES || {})[at.quizId] || []).filter(function (x) { return x.area === a; })[0];
+    return l && l.resumo && l.resumo.length ? l.resumo : null;
+  }
+  /* colinha: cada tema com o resumo da lição (se houver) e as fórmulas */
   function ficha() {
-    var u = Licao.ui, p = u.painel(), D = dados(at.quizId);
-    var temas = Object.keys(at.areas || {}).filter(function (a) { return tem(at.quizId, a); });
-    p.innerHTML = '<div class="lic-topo"><b>Fórmulas</b><button type="button" class="btn alt" id="licfechar" aria-label="Fechar">' + u.ic("fechar") +
+    var u = Licao.ui, p = u.painel(), D = dados(at.quizId) || {};
+    var temas = Object.keys(at.areas || {}).filter(function (a) { return tem(at.quizId, a) || resumo(a); });
+    p.innerHTML = '<div class="lic-topo"><b>Colinha</b><button type="button" class="btn alt" id="licfechar" aria-label="Fechar">' + u.ic("fechar") +
       '</button></div><div class="lic-tela fo-ficha">' + temas.map(function (a) {
-        return '<section class="fo-tema"><h3>' + u.esc(at.areas[a]) + "</h3>" + html(at.quizId, a) +
-          '<p class="fo-fonte">Fonte: ' + u.esc(String(D[a].fonte || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</p></section>";
+        var R = resumo(a);
+        return '<section class="fo-tema"><h3>' + u.esc(at.areas[a]) + "</h3>" +
+          (R ? '<ul class="fo-resumo">' + R.map(function (s) { return "<li>" + u.txt(s) + "</li>"; }).join("") + "</ul>" : "") + html(at.quizId, a) +
+          (D[a] && D[a].fonte ? '<p class="fo-fonte">Fonte: ' + u.esc(String(D[a].fonte).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</p>" : "") + "</section>";
       }).join("") + "</div>";
     Licao.focoAoFechar(at.botao);
     u.mostrar(); u.focar();
@@ -31,8 +38,9 @@
   function montar(botao, quizId, areas) {
     at = { botao: botao, quizId: quizId, areas: areas };
     if (!botao) return;
-    var D = dados(quizId);
-    botao.hidden = !D;
+    var D = dados(quizId), L = Object.keys(areas || {}).some(resumo);
+    botao.hidden = !D && !L;
+    botao.innerHTML = Licao.ui.ic("caderno") + "Colinha<small>" + (L && D ? "Resumo e fórmulas de cada tema" : L ? "Resumo de cada tema" : "Fórmulas de cada tema") + "</small>";
     botao.onclick = ficha;
   }
   window.Formulas = { montar: montar, html: html, tem: tem };

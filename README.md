@@ -88,8 +88,11 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-espacada.js` | Revisão espaçada: fila das questões erradas (volta em 1, 3, 7 e 21 dias) |
 | `app-missao.js` | Missão do dia: cartão no alto do assunto; 8 questões do tema do dia com revisão e dificuldade que sobe e desce |
 | `app-reforco.js` | Missão extra (reforço automático): tema abaixo de 50%, revisão rápida e 5 questões fáceis |
-| `app-formulas.js` | Fichas de fórmulas: botão Fórmulas e fórmulas no Lembrar do tema |
+| `app-formulas.js` | Colinha (resumo e fórmulas de cada tema) e fórmulas no Lembrar do tema |
+| `app-busca.js` | Busca "O que você quer rever?": temas, lições, fórmulas e textos |
+| `app-glossario.js` | Glossário: termos sublinhados nas lições, com definição curta |
 | `formulas-edin.js` | Fichas de fórmulas de Eletrodinâmica (conteúdo, física conferida) |
+| `glossario-edin.js` | Glossário de Eletrodinâmica (30 termos, física conferida) |
 | `formulas-eletro.js`, `formulas-fluidos.js`, `formulas-mec.js` | Fichas de fórmulas de Eletrostática, Fluidos e Mecânica |
 | `formulas-onda.js`, `formulas-optica.js`, `formulas-termo.js` | Fichas de fórmulas de Ondulatória, Óptica e Termologia |
 | `app-tema.js` | Página do tema: botão Temas, domínio de cada tema e os caminhos Aprender, Lembrar e Treinar |

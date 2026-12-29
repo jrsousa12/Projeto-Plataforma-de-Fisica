@@ -750,6 +750,7 @@ window.__boot = function (id) {
   if (window.Leitura) Leitura.montar($("ler"), id, QZ.prefix, praticar);
   if (window.Tema && window.Licao) Tema.montar($("licopen"), id, QZ.prefix, praticar, QZ.areas); /* página do tema (app-tema.js) + lições em telas (app-licao.js, licao-<quiz>.js) */
   if (window.Formulas && window.Licao) Formulas.montar($("formopen"), id, QZ.areas); /* fichas de fórmulas: app-formulas.js + formulas-<quiz>.js */
+  if (window.Busca && window.Licao) Busca.montar($("buscaopen"), id, QZ.areas); /* busca "O que você quer rever?" (app-busca.js) */
   if (window.Missao && window.Tema) Missao.montar($("missao"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas); /* missão do dia: app-missao.js */
   if (window.Reforco && window.Tema) Reforco.montar($("reforco"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas);
   $("go2").querySelector("small").textContent = QZ.tempoDesc;

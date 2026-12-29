@@ -103,5 +103,7 @@
   }
   /* domínio de um tema (também usado pela missão do dia, app-missao.js): {n, resp, ac, k, t, p} */
   function dominio(quizId, area) { var c = contas(area, quizId), n = nivel(c.resp, c.ac); c.k = n.k; c.t = n.t; c.p = n.p; return c; }
-  window.Tema = { montar: montar, nivel: nivel, dominio: dominio, redesenhar: function () { if (at) montar(at.botao, at.quizId, at.prefixo, at.praticar, at.areas); } };
+  window.Tema = { montar: montar, nivel: nivel, dominio: dominio,
+    /* abrir direto a página ou o Lembrar de um tema (busca, app-busca.js) */
+    pagina: function (a) { if (at) pagina(a); }, lembrar: function (a) { if (at) lembrar(a, licaoDe(a)); }, redesenhar: function () { if (at) montar(at.botao, at.quizId, at.prefixo, at.praticar, at.areas); } };
 })();

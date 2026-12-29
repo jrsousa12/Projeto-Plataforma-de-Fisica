@@ -1,4 +1,4 @@
-"""Fichas de fórmulas (app-formulas.js + formulas-<quiz>.js): conferência do conteúdo (temas, letras com unidade,
+"""Colinha e fichas de fórmulas (app-formulas.js + formulas-<quiz>.js): conferência do conteúdo (temas, letras com unidade,
 tamanhos, fonte confiável), botão Fórmulas, ficha por tema e as fórmulas no Lembrar do tema.
 Rodar: cd build && python3 t_formulas.py"""
 import glob, json, os, subprocess, sys
@@ -62,6 +62,9 @@ with sync_playwright() as p:
     t = pg.locator('#licao').inner_text()
     ck('U = R · i' in t and '3,6 × 10' in t and 'Fonte: todamateria.com.br' in t, 'ficha mostra fórmulas e fonte')
     ck(pg.locator('#licao .fo-eq sub').count() >= 1, 'índices viram subscrito')
+    ck('Colinha' in bt.inner_text() and 'Resumo e fórmulas' in bt.inner_text(), 'edin: botão Colinha anuncia resumo e fórmulas')
+    ck(pg.locator('#licao .lic-topo b').inner_text() == 'Colinha' and pg.locator('#licao .fo-resumo').count() == 10, 'colinha com o resumo das 10 lições')
+    ck('movimento ordenado de cargas' in t, 'colinha mostra o texto do resumo')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
     ck(not pg.locator('#licao').is_visible() and pg.evaluate('document.activeElement && document.activeElement.id') == 'formopen', 'Esc fecha e o foco volta a Fórmulas')
     # Lembrar do tema: resumo e fórmulas (rm: só nota)
@@ -79,6 +82,7 @@ with sync_playwright() as p:
     ck(pg.locator('#formopen').is_visible(), 'termo: botão Fórmulas aparece')
     pg.locator('#formopen').click(); pg.wait_for_timeout(150)
     ck(pg.locator('#licao .fo-tema').count() == 5 and 'Q = m · c · ΔT' in pg.locator('#licao').inner_text(), 'termo: 5 temas com fórmula (sem o de história)')
+    ck(pg.locator('#licao .fo-resumo').count() == 0 and 'Fórmulas de cada tema' in pg.locator('#formopen').inner_text(), 'termo (sem lições): colinha só com fórmulas')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
     pg.locator('#licopen').click(); pg.locator('#licao .tema-item[data-a="ct"]').click(); pg.wait_for_timeout(100)
     ck(pg.locator('#temalembrar').is_disabled(), 'termo/ct: Lembrar apagado')

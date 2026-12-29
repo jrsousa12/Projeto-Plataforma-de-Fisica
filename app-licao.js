@@ -110,6 +110,7 @@
         (k + 1) + " de " + telas.length + '</span><i style="width:' + Math.round((100 * (k + 1)) / telas.length) + '%"></i></div><div class="lic-tela lic-' + t.tipo + '">' +
         corpo(t, l) + '</div><div class="lic-nav"><button type="button" class="btn alt" id="licant"' + (k ? "" : " disabled") + ">" + ic("voltar") +
         "Anterior</button>" + (k < telas.length - 1 ? '<button type="button" class="btn" id="licprox"' + (trava ? " disabled" : "") + ">Próxima</button>" : "") + "</div>";
+      if (window.Glossario) Glossario.ligar(p.querySelector(".lic-tela"), atual.quizId); /* termos sublinhados: app-glossario.js */
       document.getElementById("licfechar").onclick = fechar;
       document.getElementById("licvolta").onclick = volta;
       document.getElementById("licant").onclick = function () { if (k) ir(k - 1); };
