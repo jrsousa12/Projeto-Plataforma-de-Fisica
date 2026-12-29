@@ -43,7 +43,7 @@ window.LICOES.edin = [
         e: "Isso: U = 5 · 4 = 20 V." }
     ],
     resumo: ["Resistência é a dificuldade à passagem da corrente; a unidade é o ohm (Ω).", "U = R · i; no resistor ôhmico, R fica constante (1ª lei de Ohm).",
-      "No resistor ôhmico, R é constante e o gráfico U × i é uma reta pela origem.", "Com a mesma tensão, maior resistência dá menor corrente."]
+      "O gráfico U × i do resistor ôhmico é uma reta que passa pela origem.", "Com a mesma tensão, maior resistência dá menor corrente."]
   },
   {
     area: "sg", titulo: "2ª lei de Ohm e resistividade", minutos: 6,

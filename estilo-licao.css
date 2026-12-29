@@ -29,3 +29,18 @@
 .lic-fim .btn{display:block;width:100%;margin-top:10px}
 .lic-nav{display:flex;gap:10px;margin-top:14px}
 .lic-nav .btn{flex:1}
+
+/* Página do tema (app-tema.js): selo de domínio, barra e os três caminhos */
+.tema-selo{display:inline-block;padding:1px 8px;border-radius:99px;font-weight:700;font-size:.85em;background:var(--line);color:var(--ink)}
+.tema-selo.tema-aprendendo{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.tema-selo.tema-quase{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.tema-selo.tema-dominado{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.tema-dom{display:grid;gap:6px;padding:12px;border-radius:14px;background:var(--bg);margin-bottom:14px}
+.tema-dom span{color:var(--muted);font-size:.92em}
+.tema-dom i{display:block;height:8px;border-radius:99px;background:var(--acc)}
+.tema-dom.tema-aprendendo i{background:var(--bad)}
+.tema-dom.tema-dominado i{background:var(--ok)}
+.tema-cam{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px}
+.tema-cam span{display:grid;gap:2px}
+.tema-cam small{font-weight:400;opacity:.85}
+.tema-cam:disabled{opacity:.5}
