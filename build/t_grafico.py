@@ -49,6 +49,16 @@ gd.DADOS = antigo
 ck(rc == 1, 'gravação impossível devolve erro (%s)' % rc)
 ck(subprocess.run(['git', 'diff', '--quiet', 'perguntas-mec.js'], cwd=raiz).returncode == 0, 'questão não foi ligada')
 subprocess.run(['git', 'checkout', '--', 'perguntas-mec.js'], cwd=raiz)
+# --chave: grava a figura sem ligar a nenhuma questão (figura de lição)
+tmp2 = tempfile.mkdtemp(); d2 = os.path.join(tmp2, 'd.js')
+shutil.copy(os.path.join(raiz, 'figuras-grafico-dados.js'), d2); json.dump(base, open(os.path.join(tmp2, 'x.json'), 'w'))
+gd.DADOS = d2
+try: rc = grafico.main(['--chave', 'licao_t', os.path.join(tmp2, 'x.json')])
+except Exception as e: rc = 'exceção %s' % e
+gd.DADOS = antigo
+ck(rc == 0 and '"graf_licao_t"' in open(d2, encoding='utf-8').read(), '--chave grava graf_licao_t (%s)' % rc)
+ck(subprocess.run(['git', 'diff', '--quiet', 'perguntas-mec.js'], cwd=raiz).returncode == 0, '--chave não mexe no banco')
+shutil.rmtree(tmp2)
 shutil.rmtree(tmp)
 
 # ---- 1) peças do kit (no navegador) ----

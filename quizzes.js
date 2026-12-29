@@ -158,6 +158,7 @@
       arquivos: [
         "perguntas-edin.js",
         "quiz-edin.js",
+        "licao-edin.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",

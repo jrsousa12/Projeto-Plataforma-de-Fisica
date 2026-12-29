@@ -1,10 +1,10 @@
 /* Lição em telas (app-licao.js): painel de tela cheia por cima do assunto. Só cores do tema. */
-.licao{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);color:var(--ink);padding:14px 16px 28px}
+.licao{position:fixed;inset:0;z-index:2000;overflow-y:auto;background:var(--bg);color:var(--ink);padding:14px 16px 28px}
 .licao[hidden]{display:none}
 .licao>*{max-width:640px;margin-left:auto;margin-right:auto}
 .lic-topo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .lic-topo b{flex:1;font-size:1.05rem}
-.lic-topo .btn{min-width:48px;padding:8px}
+.lic-topo .btn{flex:0 0 48px;width:48px;min-height:48px;padding:0;display:flex;align-items:center;justify-content:center}
 .lic-item{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin:8px 0;text-align:left}
 .lic-item small{color:var(--muted)}
 .lic-barra{position:relative;height:26px;border-radius:13px;background:var(--surface);border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
@@ -21,8 +21,8 @@
 .lic-certo{border-left:4px solid var(--ok);padding-left:10px}
 .lic-fig{width:100%;height:auto;margin-top:8px}
 .lic-alt{display:block;width:100%;text-align:left;margin:8px 0}
-.lic-alt.lic-ok{border-color:var(--ok);color:var(--ok)}
-.lic-alt.lic-no{border-color:var(--bad);opacity:.75}
+.licao .lic-alt.lic-ok{border-color:var(--ok);color:var(--ok)}
+.licao .lic-alt.lic-no{border-color:var(--bad);opacity:.75}
 .lic-msg.lic-ok{color:var(--ok)}
 .lic-msg.lic-no{color:var(--bad)}
 .lic-dica{margin:4px 0 8px}

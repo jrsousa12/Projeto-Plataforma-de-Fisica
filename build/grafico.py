@@ -3,6 +3,7 @@
 Uso (da raiz ou de build/):
   python3 build/grafico.py ID arquivo.json      confere, grava em figuras-grafico-dados.js e liga f="graf_ID" na questão
   python3 build/grafico.py --conferir arquivo.json   só confere (não grava)
+  python3 build/grafico.py --chave NOME arquivo.json grava FIG["graf_NOME"] sem ligar questão (figura de lição)
 
 Descrição (exemplo):
   {"alt": "Velocidade do carro: sobe de 5 a 20 m/s em 10 s",
@@ -32,6 +33,12 @@ def main(args):
     if len(args) == 2 and args[0] == '--conferir':
         _, erros = preparar(args[1], 'teste')
         print('\n'.join('ERRO: ' + e for e in erros) or 'Descrição ok.'); return 1 if erros else 0
+    if len(args) == 3 and args[0] == '--chave':   # figura de lição: grava graf_<NOME> sem ligar a questão
+        item, erros = preparar(args[2], args[1])
+        if erros: print('\n'.join(f'ERRO ({args[1]}): {e}' for e in erros)); return 1
+        try: gd.gravar(item)
+        except (OSError, ValueError) as e: print(f'ERRO ({args[1]}): não consegui gravar o gráfico: {e}'); return 1
+        print(f'{item["key"]}: gravado (sem questão).'); return 0
     if len(args) != 2: print(__doc__); return 2
     qid, arquivo = args
     item, erros = preparar(arquivo, qid)
