@@ -1,0 +1,122 @@
+/* Lição em telas (botão "Lições" em "Para estudar"): lista das lições do assunto e cada lição em telas curtas
+   (ideia, exemplo, atenção, guiado e fim com resumo). Dados em licao-<quiz>.js (window.LICOES[quiz]).
+   Feitas guardadas em <prefixo>licoes (lista de áreas). "Praticar este tema" usa praticar([área]) do script.js. */
+(function () {
+  "use strict";
+  var atual = null; /* {botao, quizId, prefixo, praticar} da última montagem */
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  /* texto do autor: escapa e troca [[ ]] por destaque; <sub>/<sup> simples continuam valendo */
+  function txt(t) {
+    return esc(t).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>").replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>");
+  }
+  function ic(n) { return window.Icone ? Icone(n) + " " : ""; }
+  function feitas(prefixo) {
+    try { var v = JSON.parse(localStorage.getItem(prefixo + "licoes")); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function marcar(prefixo, area) {
+    var F = feitas(prefixo);
+    if (F.indexOf(area) < 0) F.push(area);
+    try { localStorage.setItem(prefixo + "licoes", JSON.stringify(F)); } catch (e) {}
+  }
+  function lista() { return atual ? (window.LICOES || {})[atual.quizId] || [] : []; }
+  function painel() {
+    var p = document.getElementById("licao");
+    if (!p) {
+      p = document.createElement("section");
+      p.id = "licao"; p.className = "licao"; p.hidden = true;
+      p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Lição");
+      document.body.appendChild(p);
+    }
+    return p;
+  }
+  function fechar() { painel().hidden = true; pintarBotao(); }
+  function pintarBotao() {
+    if (!atual || !atual.botao) return;
+    var L = lista(), F = feitas(atual.prefixo), n = L.filter(function (l) { return F.indexOf(l.area) >= 0; }).length;
+    atual.botao.hidden = !L.length;
+    atual.botao.innerHTML = ic("livro") + "Lições<small>" + n + " de " + L.length + " feitas</small>";
+  }
+
+  function mostrarLista() {
+    var p = painel(), F = feitas(atual.prefixo);
+    p.innerHTML = '<div class="lic-topo"><b>Lições</b><button type="button" class="btn alt" id="licfechar" aria-label="Fechar">' + ic("fechar") + "</button></div>" +
+      lista().map(function (l, i) {
+        var ok = F.indexOf(l.area) >= 0;
+        return '<button type="button" class="btn alt lic-item" data-i="' + i + '"><span>' + (i + 1) + ". " + esc(l.titulo) +
+          "</span><small>" + (l.minutos || 5) + " min" + (ok ? " · " + ic("certo") + "Feita" : "") + "</small></button>";
+      }).join("");
+    p.hidden = false;
+    document.getElementById("licfechar").onclick = fechar;
+    p.querySelectorAll(".lic-item").forEach(function (b) { b.onclick = function () { abrir(lista()[+b.getAttribute("data-i")]); }; });
+  }
+
+  function corpo(t, l) {
+    if (t.tipo === "ideia") return "<p>" + txt(t.texto) + "</p>" + (t.figura && window.FIG && FIG[t.figura] ?
+      '<svg class="lic-fig" viewBox="0 0 320 140" role="img" aria-label="' + esc(FIG[t.figura].a) + '">' + FIG[t.figura].s + "</svg>" : "");
+    if (t.tipo === "exemplo") return "<h3>" + txt(t.titulo) + '</h3><p class="lic-enun">' + txt(t.enunciado) + "</p><ol>" +
+      t.passos.map(function (s) { return "<li" + (/^Resposta:/i.test(s) ? ' class="lic-resp"' : "") + ">" + txt(s) + "</li>"; }).join("") + "</ol>";
+    if (t.tipo === "atencao") return '<h3>' + ic("dica") + 'Atenção</h3><p class="lic-erro"><b>Erro comum:</b> ' + txt(t.erro) +
+      '</p><p class="lic-certo"><b>O certo:</b> ' + txt(t.certo) + "</p>";
+    if (t.tipo === "guiado") return "<h3>" + ic("alvo") + "Sua vez</h3><p>" + txt(t.q) + '</p><button type="button" class="btn alt lic-dica">' +
+      ic("dica") + 'Ver dica</button><p class="lic-dtxt" hidden>' + txt(t.dica) + "</p>" +
+      t.o.map(function (o, i) { return '<button type="button" class="btn alt lic-alt" data-i="' + i + '">' + "ABCD"[i] + ") " + txt(o) + "</button>"; }).join("") +
+      '<p class="lic-msg" aria-live="polite"></p>';
+    return "<h3>" + ic("certo") + "Resumo</h3><ul>" + l.resumo.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("") + "</ul>" +
+      '<button type="button" class="btn" id="licpraticar">' + ic("alvo") + 'Praticar este tema</button><button type="button" class="btn alt" id="licconcluir">' +
+      ic("certo") + "Concluir lição</button>";
+  }
+
+  function abrir(l) {
+    var telas = l.telas.concat([{ tipo: "fim" }]), k = 0, feito = {}, p = painel();
+    function ir(n) {
+      k = n;
+      var t = telas[k], trava = t.tipo === "guiado" && !feito[k];
+      p.innerHTML = '<div class="lic-topo"><button type="button" class="btn alt" id="licvolta" aria-label="Voltar à lista">' + ic("voltar") + "</button><b>" + esc(l.titulo) +
+        '</b><button type="button" class="btn alt" id="licfechar" aria-label="Fechar">' + ic("fechar") + '</button></div><div class="lic-barra"><span>' +
+        (k + 1) + " de " + telas.length + '</span><i style="width:' + Math.round((100 * (k + 1)) / telas.length) + '%"></i></div><div class="lic-tela lic-' + t.tipo + '">' +
+        corpo(t, l) + '</div><div class="lic-nav"><button type="button" class="btn alt" id="licant"' + (k ? "" : " disabled") + ">" + ic("voltar") +
+        "Anterior</button>" + (k < telas.length - 1 ? '<button type="button" class="btn" id="licprox"' + (trava ? " disabled" : "") + ">Próxima</button>" : "") + "</div>";
+      document.getElementById("licfechar").onclick = fechar;
+      document.getElementById("licvolta").onclick = mostrarLista;
+      document.getElementById("licant").onclick = function () { if (k) ir(k - 1); };
+      var px = document.getElementById("licprox");
+      if (px) px.onclick = function () { ir(k + 1); };
+      if (t.tipo === "guiado") guiado(t, px);
+      if (t.tipo === "fim") {
+        document.getElementById("licconcluir").onclick = function () { marcar(atual.prefixo, l.area); mostrarLista(); pintarBotao(); };
+        document.getElementById("licpraticar").onclick = function () { marcar(atual.prefixo, l.area); fechar(); atual.praticar([l.area]); };
+      }
+      p.scrollTop = 0;
+    }
+    function guiado(t, px) {
+      var erros = 0, msg = p.querySelector(".lic-msg");
+      p.querySelector(".lic-dica").onclick = function () { p.querySelector(".lic-dtxt").hidden = false; this.hidden = true; };
+      p.querySelectorAll(".lic-alt").forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.getAttribute("data-i");
+          if (i === t.a) {
+            b.classList.add("lic-ok"); msg.className = "lic-msg lic-ok"; msg.innerHTML = txt(t.e); feito[k] = true; if (px) px.disabled = false;
+            p.querySelectorAll(".lic-alt").forEach(function (o) { o.disabled = true; });
+            return;
+          }
+          erros++; b.disabled = true; b.classList.add("lic-no"); msg.className = "lic-msg lic-no";
+          if (erros < 2) { msg.innerHTML = txt(t.x[i]) + " Tente de novo."; return; }
+          msg.innerHTML = txt(t.x[i]) + " A resposta certa é " + "ABCD"[t.a] + ") " + txt(t.o[t.a]) + ". " + txt(t.e);
+          p.querySelectorAll(".lic-alt").forEach(function (o) { o.disabled = true; if (+o.getAttribute("data-i") === t.a) o.classList.add("lic-ok"); });
+          feito[k] = true; if (px) px.disabled = false;
+        };
+      });
+    }
+    ir(0);
+  }
+
+  function montar(botao, quizId, prefixo, praticar) {
+    atual = { botao: botao, quizId: quizId, prefixo: prefixo, praticar: praticar };
+    if (botao) botao.onclick = mostrarLista;
+    painel().hidden = true;
+    pintarBotao();
+  }
+  window.Licao = { montar: montar, feitas: feitas, redesenhar: function () { if (atual) montar(atual.botao, atual.quizId, atual.prefixo, atual.praticar); } };
+})();

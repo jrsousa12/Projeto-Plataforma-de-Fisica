@@ -720,6 +720,7 @@ window.__boot = function (id) {
   $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */
   /* Lida, Terminei de ler e Praticar este tema: app-leitura.js (áreas por leitura em leitura-areas.js) */
   if (window.Leitura) Leitura.montar($("ler"), id, QZ.prefix, praticar);
+  if (window.Licao) Licao.montar($("licopen"), id, QZ.prefix, praticar); /* lições em telas: app-licao.js + licao-<quiz>.js */
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");
