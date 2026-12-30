@@ -1,6 +1,7 @@
 """Versão do app (app-versao.js, sw.js, build/versao.py): o sw.js responde o número de versao.json; o Perfil mostra
 "Versão do app: X"; depois de atualizar, avisa uma vez; a faixa de versão nova tem o botão Atualizar; versao.py
-soma 1 no último dígito quando algo muda e não mexe quando nada muda."""
+soma 1 no último dígito quando algo muda e não mexe quando nada muda; notificação de versão nova
+(app-notificacao.js) desligada de início, liga com permissão e guarda a escolha para o sw.js."""
 import json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
 from navegador import abrir, B
@@ -45,6 +46,24 @@ with sync_playwright() as p:
     assert 'Versão nova (9.9.10) pronta.' in pg.inner_text('#faixaver')
     pg.wait_for_timeout(5500); assert pg.locator('#faixaver').is_visible(), 'faixa não some sozinha'
     pg.click('#faixaver button'); assert pg.evaluate('window.__rec') == 1, 'Atualizar recarrega'
+    # notificação (app-notificacao.js): desligada de início; liga com permissão; a escolha vai ao cache do sw.js
+    c3 = b.new_context(viewport={'width': 400, 'height': 820}, permissions=['notifications']); p3 = c3.new_page()
+    p3.on('pageerror', lambda e: errs.append(str(e)))
+    p3.goto(B + 'index.html'); p3.wait_for_function("localStorage.getItem('eletriz:versao')", timeout=60000)
+    avisos = "caches.open('fisica-avisos').then(c=>c.match('notificar')).then(r=>r?r.text():null)"
+    p3.evaluate("Abas.ir('perfil')"); p3.wait_for_timeout(300)
+    assert p3.locator('#notif').is_visible() and p3.get_attribute('#notif', 'aria-pressed') == 'false', 'começa desligada'
+    p3.click('#notif'); p3.wait_for_function("document.getElementById('notif').getAttribute('aria-pressed')==='true'")
+    assert p3.evaluate(avisos) == 'sim' and 'Pronto' in p3.inner_text('#notifmsg')
+    p3.reload(); p3.evaluate("Abas.ir('perfil')"); p3.wait_for_timeout(300)
+    assert p3.get_attribute('#notif', 'aria-pressed') == 'true', 'continua ligada ao voltar'
+    assert p3.evaluate("caches.keys()").count('fisica-avisos') == 1, 'sw.js não apaga o cache da escolha'
+    p3.click('#notif'); p3.wait_for_function("document.getElementById('notif').getAttribute('aria-pressed')==='false'")
+    assert p3.evaluate(avisos) == 'nao'
+    # celular que não deixa: fica desligada e explica
+    p3.evaluate("void Object.defineProperty(Notification,'requestPermission',{value:()=>Promise.resolve('denied')})")
+    p3.click('#notif'); p3.wait_for_timeout(400)
+    assert p3.get_attribute('#notif', 'aria-pressed') == 'false' and 'não deixou' in p3.inner_text('#notifmsg')
     assert not errs, ('erros', errs)
     b.close()
 print('t_versao: ok')

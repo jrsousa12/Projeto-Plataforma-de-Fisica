@@ -72,6 +72,7 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
     (["app-conquistas.js"], "Conquistas no Perfil: coleção de selos, selo grande e painel retroativo"),
     (["app-acolhida.js"], "Acolhida: abertura, boas-vindas na primeira vez e aviso sem internet"),
     (["app-versao.js", "versao.json"], "Versão do app: número (gerado por build/versao.py), faixa Atualizar, aviso depois de atualizar e versão no Perfil"),
+    (["app-notificacao.js"], "Notificação de versão nova (opcional, botão Avisar versão nova no Perfil; o sw.js mostra)"),
     (["app-projetor.js"], "Modo projetor: sempre claro, letra grande, resposta só em Mostrar resposta"),
     (["estilo-largas.css"], "Telas largas: tablet e computador (barra à esquerda, duas colunas, painel em cartão)"),
     (["estilo-selos.css"], "Selos: tamanho, silhueta e movimento por nível"),

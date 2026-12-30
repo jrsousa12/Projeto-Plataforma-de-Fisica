@@ -1,5 +1,5 @@
 /* Ícones desenhados do app. GERADO por build/gerar_icones.py (não editar à mão; nomes em build/icones.json).
- * Desenhos: Lucide 1.96.0 (https://lucide.dev), licença ISC: Copyright (c) for portions of Lucide are held by
+ * Desenhos: Lucide 1.97.0 (https://lucide.dev), licença ISC: Copyright (c) for portions of Lucide are held by
  * Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
  * Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted,
  * provided that the above copyright notice and this permission notice appear in all copies. */
@@ -51,6 +51,7 @@
     "instalar": "<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />",
     "telacheia": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /><path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />",
     "lupa": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />",
+    "sino": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /><path d=\"M22 8c0-2.3-.8-4.3-2-6\" /><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" /><path d=\"M4 2C2.8 3.7 2 5.7 2 8\" />",
   };
   /* Icone("fogo") devolve o SVG do ícone (cor = currentColor); nome desconhecido devolve "" e avisa no console. */
   function Icone(nome, classe) {

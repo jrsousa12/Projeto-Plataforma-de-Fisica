@@ -1,6 +1,6 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var VERSAO = "2.9.0"; /* número que o aluno vê (build/versao.py) */
-var CACHE = "quiz-fisica-36457b42";
+var VERSAO = "2.9.1"; /* número que o aluno vê (build/versao.py) */
+var CACHE = "quiz-fisica-8cc0d38f";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -92,6 +92,7 @@ var BASE = [
   "app-nav.js",
   "app-escolha.js",
   "app-versao.js",
+  "app-notificacao.js",
   "app-subscritos.js",
   "app-sombra.js",
   "fx.js",
@@ -135,16 +136,53 @@ self.addEventListener("install", function (e) {
       })
   );
 });
+/* Notificação de versão nova (app-notificacao.js): só se o aluno ligou no Perfil e o app não está na frente
+   (com o app na frente, a faixa do app-versao.js já avisa). A escolha fica no cache AVISOS, que o sw.js lê. */
+var AVISOS = "fisica-avisos";
+var eraAtualizacao = false;
+function avisarVersaoNova() {
+  return caches
+    .open(AVISOS)
+    .then(function (c) { return c.match("notificar"); })
+    .then(function (r) { return r ? r.text() : "nao"; })
+    .then(function (t) {
+      if (t !== "sim") return;
+      return self.clients.matchAll({ type: "window" }).then(function (abertas) {
+        if (abertas.some(function (c) { return c.focused && c.visibilityState === "visible"; })) return;
+        return self.registration.showNotification("Quiz de Física", {
+          body: "Versão nova (" + VERSAO + ") pronta. Toque para abrir o app.",
+          icon: "icon-192.png",
+          tag: "versao-nova",
+        });
+      });
+    })
+    .catch(function () {});
+}
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: "window" }).then(function (abertas) {
+      return abertas[0] ? abertas[0].focus() : self.clients.openWindow("./");
+    })
+  );
+});
+/* Android com Chrome e app instalado: o Chrome acorda o app cerca de uma vez por dia para procurar versão nova. */
+self.addEventListener("periodicsync", function (e) {
+  if (e.tag === "procurar-versao") e.waitUntil(self.registration.update().catch(function () {}));
+});
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches
       .keys()
       .then(function (ks) {
+        var velhas = ks.filter(function (k) {
+          return k !== CACHE && k !== AVISOS;
+        });
+        eraAtualizacao = velhas.some(function (k) {
+          return k.indexOf("quiz-fisica-") === 0;
+        });
         return Promise.all(
-          ks
-            .filter(function (k) {
-              return k !== CACHE;
-            })
+          velhas
             .map(function (k) {
               return caches.delete(k);
             })
@@ -152,6 +190,9 @@ self.addEventListener("activate", function (e) {
       })
       .then(function () {
         return self.clients.claim();
+      })
+      .then(function () {
+        if (eraAtualizacao) avisarVersaoNova(); /* sem esperar: não trava a troca de versão */
       })
   );
 });
