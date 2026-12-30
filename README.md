@@ -95,10 +95,12 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `app-glossario.js` | Glossário: termos sublinhados nas lições, com definição curta |
 | `formulas-edin.js` | Fichas de fórmulas de Eletrodinâmica (conteúdo, física conferida) |
 | `glossario-edin.js` | Glossário de Eletrodinâmica (30 termos, física conferida) |
+| `glossario-eletro.js` | Glossário de Eletrostática (23 termos, física conferida) |
 | `formulas-eletro.js`, `formulas-fluidos.js`, `formulas-mec.js` | Fichas de fórmulas de Eletrostática, Fluidos e Mecânica |
 | `formulas-onda.js`, `formulas-optica.js`, `formulas-termo.js` | Fichas de fórmulas de Ondulatória, Óptica e Termologia |
 | `app-tema.js` | Página do tema: botão Temas, domínio de cada tema e os caminhos Aprender, Lembrar e Treinar |
 | `licao-edin.js` | Lições em telas de Eletrodinâmica (conteúdo; física conferida na fonte de cada lição) |
+| `licao-eletro.js` | Lições em telas de Eletrostática (7 temas; física conferida na fonte de cada lição) |
 | `estilo-licao.css` | Visual da lição em telas |
 | `figuras-grafico.js` | Figuras estáticas de gráfico (eixos, curvas, marcas) montadas a partir dos dados |
 | `figuras-grafico-dados.js` | Dados das figuras de gráfico, gravados por build/grafico.py (não editar à mão) |

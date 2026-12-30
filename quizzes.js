@@ -14,7 +14,7 @@
       letra: "q",
       arquivos: [
         "perguntas-eletro.js",
-        "quiz-eletro.js", "formulas-eletro.js",
+        "quiz-eletro.js", "formulas-eletro.js", "licao-eletro.js", "glossario-eletro.js",
         "figuras.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
