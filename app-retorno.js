@@ -62,7 +62,10 @@ window.AppRetorno = function (c) {
       "</b><p></p></div>";
     fmtE($("fb").querySelector("p"), G ? G.e + " Resposta: " + G.at : d.e, !!(G || d.c));
     if (d.an && window.ANIM && window.ANIM[d.an]) {
+      /* No painel (tela nova) o botão Próxima já fica sempre à vista: não rola, para não tirar do aluno o
+         texto que ele está lendo quando a animação acaba. Só a tela antiga, sem painel, rola até o botão. */
       window.AppAnimacao.montar($("fb"), window.ANIM[d.an], esc, function () {
+        if (window.Painel) return;
         setTimeout(function () {
           var n = $("next");
           if (n && !n.classList.contains("hidden")) n.scrollIntoView({ block: "center", behavior: "smooth" });

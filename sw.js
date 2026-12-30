@@ -1,6 +1,6 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var VERSAO = "1.0.0"; /* número que o aluno vê (build/versao.py) */
-var CACHE = "quiz-fisica-1c4de2af";
+var VERSAO = "1.0.1"; /* número que o aluno vê (build/versao.py) */
+var CACHE = "quiz-fisica-36457b42";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",

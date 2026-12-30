@@ -1,5 +1,5 @@
 """Painel de retorno que sobe de baixo (app-painel.js + app-retorno.js): verde no acerto, vermelho no erro com a
-resposta certa; Continuar sempre visível e com o foco; fecha ao seguir; nunca abre no simulado nem fica no resultado."""
+resposta certa; Continuar sempre visível e com o foco; não rola sozinho no fim da animação; fecha ao seguir; nunca abre no simulado nem fica no resultado."""
 from playwright.sync_api import sync_playwright
 from navegador import abrir, B
 
@@ -29,6 +29,9 @@ with sync_playwright() as p:
     assert pg.evaluate("document.activeElement.id") == 'next', 'foco no Continuar'
     assert pg.evaluate("(()=>{const e=document.getElementById('painel');return e.scrollHeight>e.clientHeight||getComputedStyle(e).overflowY!=='visible'})()"), 'painel deveria rolar por dentro'
     assert pg.evaluate("document.body.classList.contains('painel-on')")
+    # fim da animação não rola o painel (o Continuar já está à vista): o aluno continua onde estava lendo
+    pg.evaluate("document.getElementById('painel').scrollTop=120"); pg.wait_for_timeout(10500)
+    assert pg.evaluate("document.getElementById('painel').scrollTop") == 120, 'painel pulou no fim da animação'
     pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)"); pg.wait_for_timeout(100)
     cob = pg.evaluate("[document.querySelector('#opts .opt:last-child').getBoundingClientRect().bottom,document.getElementById('painel').getBoundingClientRect().top]")
     assert cob[0] <= cob[1] + 1, ('painel cobre as alternativas', cob)
