@@ -750,7 +750,7 @@ window.__boot = function (id) {
   document.title = "Física: " + QZ.nome;
   document.querySelector(".hero h1").innerHTML = Icone(id) + " " + esc(QZ.nome);
   document.querySelector(".hero p").textContent = QZ.subt;
-  /* QZ.resumo segue em uso: Colinha, busca, véspera e Lembrar do tema (o "Resumo rápido" saiu em 30/12/2026) */
+  /* o "Resumo rápido" (QZ.resumo) saiu da tela em 30/12/2026; Colinha, busca e Lembrar usam o resumo da lição */
   $("ler").hidden = !QZ.leitura; $("ler").innerHTML = QZ.leitura || ""; /* textos para ler (leitura-<quiz>.js) */
   /* Lida, Terminei de ler e Praticar este tema: app-leitura.js (áreas por leitura em leitura-areas.js) */
   if (window.Leitura) Leitura.montar($("ler"), id, QZ.prefix, praticar);
