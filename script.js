@@ -53,6 +53,7 @@ window.__boot = function (id) {
     mode: function () {
       return mode;
     },
+    total: function () { return order.length; }, /* simulado: 2 min por questão (app-relogio.js) */
     locked: function () {
       return locked;
     },
@@ -380,6 +381,7 @@ window.__boot = function (id) {
     dots();
     if (window.Missao) Missao.terminou(order); /* marca a missão do dia como feita */
     if (window.Reforco) Reforco.terminou(order); /* missão extra: app-reforco.js */
+    if (window.Vespera && Vespera.terminou) Vespera.terminou(order); /* véspera da prova: app-vespera*.js */
     if (window.Tema) Tema.redesenhar(); /* domínio novo no botão Temas */
   }
   $("redo").onclick = function () {
@@ -753,6 +755,7 @@ window.__boot = function (id) {
   if (window.Busca && window.Licao) Busca.montar($("buscaopen"), id, QZ.areas); /* busca "O que você quer rever?" (app-busca.js) */
   if (window.Missao && window.Tema) Missao.montar($("missao"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas); /* missão do dia: app-missao.js */
   if (window.Reforco && window.Tema) Reforco.montar($("reforco"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas);
+  if (window.Vespera && Vespera.montar) Vespera.montar($("vespera"), id, QZ.prefix, function (l, m) { mode = m || "estudo"; start(l, false); }, QZ.areas);
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {
     var k = b.getAttribute("data-a");

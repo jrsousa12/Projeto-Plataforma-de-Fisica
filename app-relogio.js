@@ -20,7 +20,7 @@ window.AppRelogio = function (c) {
     if (pz) return;
     var sc2 = Math.floor((Date.now() - t0) / 1000);
     if (c.mode() === "simulado") {
-      var r = 2400 - sc2;
+      var r = 120 * (c.total ? c.total() || 20 : 20) - sc2; /* 2 min por questão: 20 questões = 40 min */
       $("tm").textContent = fmt(Math.max(r, 0));
       if (r <= 0 && !$("quiz").classList.contains("hidden")) {
         c.finish();

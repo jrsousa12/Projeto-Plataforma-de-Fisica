@@ -82,3 +82,13 @@
 .glo{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;min-height:0;cursor:pointer;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
 .glo[aria-expanded="true"]{color:var(--acc)}
 .glo-box{border-left:4px solid var(--acc);background:var(--bg);border-radius:0 12px 12px 0;padding:10px 14px;margin:8px 0;font-size:.95em}
+/* véspera da prova (app-vespera-tela.js) */
+.vsp-form{flex:1 1 100%;gap:8px}
+.vsp-data input{margin-left:8px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;max-width:100%}
+.vsp-temas{display:grid;gap:6px}
+.vsp-tema{display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
+.vsp-aviso{color:var(--bad,#c0392b)}
+.vsp-aviso:empty{display:none}
+.vsp-bts,.vsp-passos{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.vsp-passos .btn{flex:1 1 100%;text-align:left}
+.vsp-passo.feito{opacity:.75}
