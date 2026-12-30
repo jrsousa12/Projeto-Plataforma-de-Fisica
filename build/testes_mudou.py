@@ -10,6 +10,7 @@ REGRAS = [
     (r'\.(md|txt|png|svg|webmanifest)$|^\.gitignore$|^build/(novas|exemplos)/', []),  # textos e dados de rascunho
     (r'^build/(navegador\.py|run2\.sh|mockfb\.py|testes(_mudou)?\.py|lista_quizzes\.py)$', TODOS),
     (r'^build/(novas|fichas/|importar_app|importar_tipos)', ['t_novas.py']),
+    (r'^(app-passeio\.js|build/t_passeio\.py)$', ['t_passeio.py']),
     (r'^build/(bundle|compactar)\.py$', ['t_flow.py', 't_estilo.py']),
     (r'^build/(converter.*|modelo_word)\.py$', ['t_converter.py']),
     (r'^build/catalogo_pecas\.py$', ['t_catalogo_pecas.py']),

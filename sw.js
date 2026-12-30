@@ -1,6 +1,6 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var VERSAO = "2.9.3"; /* número que o aluno vê (build/versao.py) */
-var CACHE = "quiz-fisica-648b5245";
+var VERSAO = "2.9.4"; /* número que o aluno vê (build/versao.py) */
+var CACHE = "quiz-fisica-46eaab18";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -47,6 +47,7 @@ var BASE = [
   "app-espacada.js",
   "app-missao.js",
   "app-reforco.js",
+  "app-passeio.js",
   "app-vespera.js",
   "app-vespera-tela.js",
   "app-revisar.js",

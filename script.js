@@ -759,6 +759,7 @@ window.__boot = function (id) {
   if (window.Busca && window.Licao) Busca.montar($("buscaopen"), id, QZ.areas); /* busca "O que você quer rever?" (app-busca.js) */
   if (window.Missao && window.Tema) Missao.montar($("missao"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas); /* missão do dia: app-missao.js */
   if (window.Reforco && window.Tema) Reforco.montar($("reforco"), id, QZ.prefix, function (l) { mode = "estudo"; start(l, false); }, QZ.areas);
+  if (window.Passeio) Passeio.mostrar(); /* dicas da 1ª vez: app-passeio.js */
   if (window.Vespera && Vespera.montar) Vespera.montar($("vespera"), id, QZ.prefix, function (l, m) { mode = m || "estudo"; start(l, false); }, QZ.areas);
   $("go2").querySelector("small").textContent = QZ.tempoDesc;
   document.querySelectorAll(".chip2[data-a]").forEach(function (b) {

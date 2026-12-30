@@ -73,3 +73,8 @@
 #ler .lrod .btn{flex:1 1 180px;min-height:48px}
 .tiles .btn small{display:block;margin-top:2px;font-weight:400}
 #projb small{display:block}
+/* passeio da 1ª vez (app-passeio.js) */
+.passeio{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:1500;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--pri);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.passeio small{color:var(--muted);font-size:13px}.passeio b{display:block;font-size:18px;margin:2px 0 4px}.passeio p{margin:0 0 12px}
+.passbt{display:flex;gap:10px}.passbt .btn{flex:1;min-height:44px;margin:0}
+.passeio-alvo{outline:3px solid var(--ouro);outline-offset:4px;border-radius:16px;position:relative;z-index:1}
