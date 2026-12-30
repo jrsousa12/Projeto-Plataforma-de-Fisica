@@ -42,7 +42,7 @@
       letra: "f",
       arquivos: [
         "perguntas-fluidos.js",
-        "quiz-fluidos.js", "formulas-fluidos.js",
+        "quiz-fluidos.js", "formulas-fluidos.js", "licao-fluidos.js", "glossario-fluidos.js",
         "figuras-fluidos.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",

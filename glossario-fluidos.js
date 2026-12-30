@@ -1,0 +1,51 @@
+/* Glossário de Mecânica dos Fluidos (sublinhado nas lições por app-glossario.js). Escrito pelo Claude em 30/12/2026,
+   física conferida na fonte de cada termo; o dono revisa no Gemini.
+   Formato: ver glossario-edin.js. */
+window.GLOSSARIO = window.GLOSSARIO || {};
+(function () {
+  var TM = "https://www.todamateria.com.br/", IE = "https://www.infoescola.com/";
+  window.GLOSSARIO.fluidos = [
+    { t: "Densidade", v: ["densidade"], fonte: TM + "densidade/",
+      d: "Quanto de massa cabe num volume: d = m / V. Usa o volume todo do corpo, até os vazios. Unidade no SI: kg/m³; também g/cm³." },
+    { t: "Massa específica", v: ["massa específica"], fonte: TM + "massa-especifica/",
+      d: "Massa dividida pelo volume só do material, sem os vazios. Num corpo maciço, num líquido ou num gás, é igual à densidade." },
+    { t: "Flutuar", v: ["flutua"], fonte: TM + "hidrostatica/",
+      d: "Ficar boiando no líquido. Acontece com o corpo menos denso que o líquido, como a madeira e o gelo na água." },
+    { t: "Pressão", v: ["pressão"], fonte: IE + "fisica/pressao/",
+      d: "Força dividida pela área em que ela age: p = F / A. É uma grandeza escalar (não tem direção). Unidade: pascal (Pa)." },
+    { t: "Pascal (Pa)", v: ["pascal"], cs: true, fonte: IE + "fisica/pressao/",
+      d: "Unidade de pressão do SI: 1 Pa = 1 N/m². O nome homenageia Blaise Pascal." },
+    { t: "Pressão hidrostática", v: ["pressão hidrostática"], fonte: TM + "pressao-hidrostatica/",
+      d: "Pressão causada pelo peso do próprio líquido: p = d · g · h. Quanto mais fundo, maior." },
+    { t: "Paradoxo hidrostático", v: ["paradoxo hidrostático"], fonte: TM + "pressao-hidrostatica/",
+      d: "Recipientes de formas diferentes, cheios do mesmo líquido até a mesma altura, têm a mesma pressão no fundo." },
+    { t: "Pressão atmosférica", v: ["pressão atmosférica"], fonte: TM + "pressao-atmosferica/",
+      d: "Pressão feita pelo peso do ar. Ao nível do mar vale 1 atm = 760 mmHg ≈ 1,01 × 10⁵ Pa; diminui com a altitude." },
+    { t: "Altitude", v: ["altitude"], fonte: IE + "fisica/pressao-atmosferica/",
+      d: "Altura de um lugar acima do nível do mar. Quanto maior a altitude, menor a pressão atmosférica." },
+    { t: "Barômetro", v: ["barômetro"], fonte: TM + "pressao-atmosferica/",
+      d: "Instrumento que mede a pressão atmosférica. O de mercúrio foi inventado por Torricelli em 1643." },
+    { t: "Lei de Stevin", v: ["lei de Stevin"], fonte: TM + "teorema-de-stevin/",
+      d: "A diferença de pressão entre dois pontos de um líquido parado é d · g · Δh. Com o ar em cima: p = pressão atmosférica + d · g · h." },
+    { t: "Vasos comunicantes", v: ["vasos comunicantes"], fonte: TM + "pressao-hidrostatica/",
+      d: "Recipientes ligados por baixo. Com um só líquido, ele fica no mesmo nível em todos eles, qualquer que seja a forma." },
+    { t: "Empuxo", v: ["empuxo"], fonte: IE + "fisica/empuxo/",
+      d: "Força vertical, de baixo para cima, que um fluido faz num corpo mergulhado nele. Vale o peso do fluido deslocado." },
+    { t: "Princípio de Arquimedes", v: ["princípio de Arquimedes"], fonte: TM + "teorema-de-arquimedes/",
+      d: "Todo corpo mergulhado num fluido recebe um empuxo, de baixo para cima, igual ao peso do fluido que ele desloca." },
+    { t: "Volume submerso", v: ["volume submerso"], fonte: IE + "fisica/empuxo/",
+      d: "Parte do volume do corpo que fica dentro do líquido. É igual ao volume de líquido deslocado." },
+    { t: "Peso aparente", v: ["peso aparente"], fonte: TM + "teorema-de-arquimedes/",
+      d: "Quanto o corpo parece pesar dentro do líquido: peso menos empuxo (P − E). Por isso nos sentimos mais leves na piscina." },
+    { t: "Princípio de Pascal", v: ["princípio de Pascal"], fonte: TM + "principio-de-pascal/",
+      d: "Um aumento de pressão num líquido em equilíbrio passa inteiro para todos os pontos do líquido e para as paredes do recipiente." },
+    { t: "Prensa hidráulica", v: ["prensa hidráulica"], fonte: TM + "principio-de-pascal/",
+      d: "Dois cilindros com líquido, ligados, de áreas diferentes. Uma força pequena no êmbolo menor vira uma força grande no maior." },
+    { t: "Êmbolo", v: ["êmbolos", "êmbolo"], fonte: TM + "principio-de-pascal/",
+      d: "Peça que desliza dentro do cilindro, como um pistão, e empurra o líquido (ou é empurrada por ele)." },
+    { t: "Mercúrio", v: ["mercúrio"], fonte: TM + "massa-especifica/",
+      d: "Metal líquido muito denso (cerca de 13,6 g/cm³). Usado por Torricelli porque forma uma coluna curta, de 76 cm." },
+    { t: "mmHg", v: ["mmHg", "cmHg"], cs: true, fonte: IE + "fisica/pressao-atmosferica/",
+      d: "Milímetro (ou centímetro) de mercúrio: pressão medida pela altura de uma coluna de mercúrio. 1 atm = 76 cmHg = 760 mmHg." }
+  ];
+})();
