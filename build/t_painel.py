@@ -1,7 +1,7 @@
 """Painel de retorno que sobe de baixo (app-painel.js + app-retorno.js): verde no acerto, vermelho no erro com a
 resposta certa; Continuar sempre visível e com o foco; não rola sozinho no fim da animação; fecha ao seguir; nunca abre no simulado nem fica no resultado."""
 from playwright.sync_api import sync_playwright
-from navegador import abrir, B
+from navegador import abrir, B, parada
 
 with sync_playwright() as p:
     b = abrir(p); errs = []
@@ -16,6 +16,7 @@ with sync_playwright() as p:
     ix = qz('Q.findIndex(function(d){return d.an&&!d.g&&ANIM[d.an]})')
     mc = qz('Q.findIndex(function(d,k){return !d.g&&!d.an})')
     qz('order=[%d,%d];i=0;res=[];show()' % (ix, mc)); pg.wait_for_timeout(200)
+    parada(pg)  # o Modo estudo fica mais abaixo: espera a tela parar antes de clicar
     assert not pg.locator('#painel.on').count(), 'painel aberto antes de responder'
     # erro numa questão com animação (explicação longa)
     k = qz('perm.findIndex(function(o){return o!==Q[order[i]].a})')

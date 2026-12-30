@@ -24,3 +24,15 @@ def abrir(p, ajuda=False, passeio=False):
         pg = npg(*a, **k); pg.context.add_init_script(js); return pg
     b.new_context, b.new_page = contexto, pagina
     return b
+
+
+def parada(pg, sel='#opts .opt', vezes=30):
+    """Espera o elemento parar de se mexer antes de clicar: rolagem e transições de tela rodam em tempo
+    real (fora do relógio falso); clicar com a tela andando acerta outro botão (t_projetor, t_painel)."""
+    import time
+    pos = None
+    for _ in range(vezes):
+        agora = pg.evaluate("s=>{const o=document.querySelector(s);return o?Math.round(o.getBoundingClientRect().top)+':'+scrollY:''}", sel)
+        if agora and agora == pos:
+            return
+        pos = agora; time.sleep(0.1)

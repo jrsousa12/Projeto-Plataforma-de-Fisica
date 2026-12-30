@@ -3,7 +3,7 @@ esconde anéis, apelido e selos; a resposta (cores, painel, som) só aparece em 
 tempo esgota e o botão aparece; no simulado o botão nunca aparece."""
 from playwright.sync_api import sync_playwright
 import time
-from navegador import abrir, B
+from navegador import abrir, B, parada
 
 def pronta(pg):
     """Espera a pergunta na tela: a troca de tela é animação de CSS (tempo real, fora do relógio falso)."""
@@ -11,12 +11,7 @@ def pronta(pg):
         if pg.evaluate("!!document.querySelector('#opts .opt:not([disabled])') && !document.getElementById('quiz').classList.contains('hidden') && !document.querySelector('main>section[class*=tr-]')"): break
         time.sleep(0.1); pg.clock.run_for(50)
     pg.clock.run_for(300)
-    # a tela ainda pode estar se mexendo (rolagem e transição em tempo real): espera a 1ª alternativa parar
-    pos = None
-    for _ in range(30):
-        p2 = pg.evaluate("(()=>{const o=document.querySelector('#opts .opt');return o?Math.round(o.getBoundingClientRect().top)+':'+scrollY:''})()")
-        if p2 and p2 == pos: break
-        pos = p2; time.sleep(0.1)
+    parada(pg)  # a tela ainda pode estar se mexendo: espera a 1ª alternativa parar
 
 ESPIA = "window.__hit=0;const h=FX.hit;FX.hit=function(){__hit++;return h.apply(this,arguments)};0"
 ERRADA = "__qz('perm.indexOf(Q[order[i]].a)')"
@@ -41,6 +36,8 @@ with sync_playwright() as p:
     pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
     assert pg.get_attribute('html', 'data-theme') == 'light', 'projetor perdeu o tema claro ao recarregar'
     pg.click('#go'); pronta(pg); pg.evaluate(ESPIA)
+    # só múltipla escolha: questão de digitar número não tem alternativas (o teste dividia por zero)
+    pg.evaluate("__qz('order=order.filter(function(k){return !Q[k].g&&Q[k].o&&Q[k].o.length>1});i=0;show()')"); pronta(pg)
     sinais = "[document.getElementById('pts').textContent,document.querySelectorAll('#dots .ok,#dots .bad').length,document.getElementById('seqbar')?document.getElementById('seqbar').className:'']" 
     fq = pg.evaluate("parseFloat(getComputedStyle(document.getElementById('q')).fontSize)")
     assert fq >= 1.3 * 19.2 - 0.5, ('letra maior', fq)
