@@ -8,6 +8,10 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={'width': 400, 'height': 820}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(B + 'index.html'); pg.wait_for_timeout(100)
+    # nome do app (pedido do dono, 30/12/2026): só "Física"
+    assert pg.title() == 'Física' and pg.inner_text('.hero h1').strip() == 'Física', (pg.title(), pg.inner_text('.hero h1'))
+    import json as _j; _m = _j.load(open('../manifest.webmanifest', encoding='utf-8'))
+    assert _m['name'] == 'Física' and _m['short_name'] == 'Física', _m['name']
     # abertura: não intercepta toques e some sozinha
     ab = pg.evaluate("(()=>{const a=document.getElementById('abertura');return a?getComputedStyle(a).pointerEvents:'falta'})()")
     assert ab == 'none', ('abertura', ab)

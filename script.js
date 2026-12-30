@@ -747,7 +747,7 @@ window.__boot = function (id) {
   document.documentElement.setAttribute("data-quiz", id);
   $("navb").classList.remove("off");
   $("homebtn").hidden = true;
-  document.title = "Quiz: " + QZ.nome;
+  document.title = "Física: " + QZ.nome;
   document.querySelector(".hero h1").innerHTML = Icone(id) + " " + esc(QZ.nome);
   document.querySelector(".hero p").textContent = QZ.subt;
   /* QZ.resumo segue em uso: Colinha, busca, véspera e Lembrar do tema (o "Resumo rápido" saiu em 30/12/2026) */

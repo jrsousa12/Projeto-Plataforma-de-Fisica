@@ -1,6 +1,6 @@
-# Quiz de Física (Eletrostática, Mecânica dos Fluidos e Termologia)
+# Física (app de estudo para o ensino médio)
 
-Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar nada.
+App de estudo de Física (ensino médio), com lições, fórmulas e quizzes, que funciona direto no navegador, sem instalar nada.
 
 ## Arquivos
 

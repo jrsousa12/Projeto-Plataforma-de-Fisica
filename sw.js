@@ -1,6 +1,6 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var VERSAO = "2.9.4"; /* número que o aluno vê (build/versao.py) */
-var CACHE = "quiz-fisica-46eaab18";
+var VERSAO = "2.9.5"; /* número que o aluno vê (build/versao.py) */
+var CACHE = "quiz-fisica-e894cb09";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -150,7 +150,7 @@ function avisarVersaoNova() {
       if (t !== "sim") return;
       return self.clients.matchAll({ type: "window" }).then(function (abertas) {
         if (abertas.some(function (c) { return c.focused && c.visibilityState === "visible"; })) return;
-        return self.registration.showNotification("Quiz de Física", {
+        return self.registration.showNotification("Física", {
           body: "Versão nova (" + VERSAO + ") pronta. Toque para abrir o app.",
           icon: "icon-192.png",
           tag: "versao-nova",

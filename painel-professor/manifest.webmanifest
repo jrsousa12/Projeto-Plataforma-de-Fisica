@@ -1,7 +1,7 @@
 {
-  "name": "Painel do professor · Quiz de Física",
+  "name": "Painel do professor · Física",
   "short_name": "Painel Física",
-  "description": "Acompanhe as turmas do Quiz de Física: quem precisa de atenção, acertos por assunto e questões mais erradas.",
+  "description": "Acompanhe as turmas no app Física: quem precisa de atenção, acertos por assunto e questões mais erradas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

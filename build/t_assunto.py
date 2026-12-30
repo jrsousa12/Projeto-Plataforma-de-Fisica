@@ -17,6 +17,7 @@ with sync_playwright() as p:
     assert '75%' in pg.inner_text('#atopo') and 'Mecânica' in pg.inner_text('#atopo'), pg.inner_text('#atopo')
     fundo = pg.evaluate("getComputedStyle(document.getElementById('atopo')).backgroundImage + getComputedStyle(document.getElementById('atopo')).backgroundColor")
     assert fundo and fundo != 'none' + 'rgba(0, 0, 0, 0)', fundo
+    assert pg.title().startswith('Física: '), ('título da aba no assunto', pg.title())
     assert 'Como você quer jogar?' in pg.inner_text('#home')
     assert all(vis(s) for s in ('#go', '#go2', '#mopen')), 'três modos visíveis'
     assert pg.locator('#ajuste').count() and not pg.evaluate("document.getElementById('ajuste').open"), 'Ajustar rodada fechado'
