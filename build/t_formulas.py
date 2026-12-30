@@ -77,18 +77,18 @@ with sync_playwright() as p:
     pg.locator('#licao .tema-item[data-a="rm"]').click(); pg.locator('#temalembrar').click(); pg.wait_for_timeout(100)
     ck('por partes' in pg.locator('#licao').inner_text(), 'tema sem fórmula nova mostra a nota')
     pg.close()
-    # outro assunto: botão aparece, temas de história ficam fora; Lembrar de "Cientistas" apagado, de "Espelhos esféricos" ligado
-    pg = novo('index.html?q=optica')
-    ck(pg.locator('#formopen').is_visible(), 'optica: botão Fórmulas aparece')
+    # outro assunto: botão aparece, temas de história ficam fora; Lembrar de "Cientistas" apagado, de "Empuxo" ligado
+    pg = novo('index.html?q=fluidos')
+    ck(pg.locator('#formopen').is_visible(), 'fluidos: botão Fórmulas aparece')
     pg.locator('#formopen').click(); pg.wait_for_timeout(150)
-    ck(pg.locator('#licao .fo-tema').count() == 7 and 'n = c / v' in pg.locator('#licao').inner_text(), 'optica: 7 temas com fórmula (sem o de história)')
-    ck(pg.locator('#licao .fo-resumo').count() == 0 and 'Fórmulas de cada tema' in pg.locator('#formopen').inner_text(), 'optica (sem lições): colinha só com fórmulas')
+    ck(pg.locator('#licao .fo-tema').count() == 6 and 'p = d · g · h' in pg.locator('#licao').inner_text(), 'fluidos: 6 temas com fórmula (sem o de história)')
+    ck(pg.locator('#licao .fo-resumo').count() == 0 and 'Fórmulas de cada tema' in pg.locator('#formopen').inner_text(), 'fluidos (sem lições): colinha só com fórmulas')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
-    pg.locator('#licopen').click(); pg.locator('#licao .tema-item[data-a="cx"]').click(); pg.wait_for_timeout(100)
-    ck(pg.locator('#temalembrar').is_disabled(), 'optica/cx: Lembrar apagado')
+    pg.locator('#licopen').click(); pg.locator('#licao .tema-item[data-a="cs"]').click(); pg.wait_for_timeout(100)
+    ck(pg.locator('#temalembrar').is_disabled(), 'fluidos/cs: Lembrar apagado')
     pg.locator('#licvolta').click(); pg.wait_for_timeout(80)
-    pg.locator('#licao .tema-item[data-a="ee"]').click(); pg.wait_for_timeout(100)
-    ck('Fórmulas do tema' in pg.locator('#temalembrar').inner_text(), 'optica/ee: Lembrar só com fórmulas')
+    pg.locator('#licao .tema-item[data-a="em"]').click(); pg.wait_for_timeout(100)
+    ck('Fórmulas do tema' in pg.locator('#temalembrar').inner_text(), 'fluidos/em: Lembrar só com fórmulas')
     # nenhuma fórmula transborda num celular pequeno (360 px), em nenhum assunto
     pg.set_viewport_size({'width': 360, 'height': 740})
     for q in sorted(os.path.basename(f)[9:-3] for f in glob.glob(RAIZ + '/formulas-*.js')):

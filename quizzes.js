@@ -114,7 +114,7 @@
       letra: "p",
       arquivos: [
         "perguntas-optica.js",
-        "quiz-optica.js", "formulas-optica.js",
+        "quiz-optica.js", "formulas-optica.js", "licao-optica.js", "glossario-optica.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",

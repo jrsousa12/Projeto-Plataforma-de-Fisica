@@ -98,6 +98,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `glossario-eletro.js` | Glossário de Eletrostática (23 termos, física conferida) |
 | `glossario-mec.js` | Glossário de Mecânica (26 termos, física conferida) |
 | `glossario-termo.js` | Glossário de Termologia (26 termos, física conferida) |
+| `glossario-optica.js` | Glossário de Óptica (25 termos, física conferida) |
 | `formulas-eletro.js`, `formulas-fluidos.js`, `formulas-mec.js` | Fichas de fórmulas de Eletrostática, Fluidos e Mecânica |
 | `formulas-onda.js`, `formulas-optica.js`, `formulas-termo.js` | Fichas de fórmulas de Ondulatória, Óptica e Termologia |
 | `app-tema.js` | Página do tema: botão Temas, domínio de cada tema e os caminhos Aprender, Lembrar e Treinar |
@@ -105,6 +106,7 @@ Quiz de Física (ensino médio) que funciona direto no navegador, sem instalar n
 | `licao-eletro.js` | Lições em telas de Eletrostática (7 temas; física conferida na fonte de cada lição) |
 | `licao-mec.js` | Lições em telas de Mecânica (11 temas; física conferida na fonte de cada lição) |
 | `licao-termo.js` | Lições em telas de Termologia (5 temas; física conferida na fonte de cada lição) |
+| `licao-optica.js` | Lições em telas de Óptica (7 temas; física conferida na fonte de cada lição) |
 | `estilo-licao.css` | Visual da lição em telas |
 | `figuras-grafico.js` | Figuras estáticas de gráfico (eixos, curvas, marcas) montadas a partir dos dados |
 | `figuras-grafico-dados.js` | Dados das figuras de gráfico, gravados por build/grafico.py (não editar à mão) |
