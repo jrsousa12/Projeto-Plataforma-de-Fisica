@@ -11,6 +11,12 @@ def pronta(pg):
         if pg.evaluate("!!document.querySelector('#opts .opt:not([disabled])') && !document.getElementById('quiz').classList.contains('hidden') && !document.querySelector('main>section[class*=tr-]')"): break
         time.sleep(0.1); pg.clock.run_for(50)
     pg.clock.run_for(300)
+    # a tela ainda pode estar se mexendo (rolagem e transição em tempo real): espera a 1ª alternativa parar
+    pos = None
+    for _ in range(30):
+        p2 = pg.evaluate("(()=>{const o=document.querySelector('#opts .opt');return o?Math.round(o.getBoundingClientRect().top)+':'+scrollY:''})()")
+        if p2 and p2 == pos: break
+        pos = p2; time.sleep(0.1)
 
 ESPIA = "window.__hit=0;const h=FX.hit;FX.hit=function(){__hit++;return h.apply(this,arguments)};0"
 ERRADA = "__qz('perm.indexOf(Q[order[i]].a)')"
@@ -24,6 +30,7 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('eletriz:theme',JSON.stringify('dark'));localStorage.removeItem('termo:sess')")
     pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
     f0 = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.atopo b,.atopo h2,.atopo')).fontSize)")
+    pg.click('#prof summary'); pg.clock.run_for(100)  # projetor fica em Para o professor
     tb = pg.evaluate("(()=>{const b=document.getElementById('projb'),s=b.querySelector('small'),r=document.createRange();r.selectNodeContents(b.childNodes[b.childNodes.length-2]||b);return [s.getBoundingClientRect().top,b.getBoundingClientRect().top]})()")
     assert tb[0] > tb[1] + 22, ('descrição do projetor abaixo do título', tb)
     pg.click('#projb'); pg.clock.run_for(200)

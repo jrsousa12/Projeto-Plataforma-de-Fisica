@@ -79,7 +79,7 @@ with sync_playwright() as p:
     pg.click('#bnav [data-aba=revisar]'); pg.wait_for_timeout(80)
     assert 'tr-aba' in cls(pg, '#revisar'), cls(pg, '#revisar')
     pg.goto(B + 'index.html?q=termo'); pg.wait_for_timeout(600)
-    pg.click('#sopen'); pg.wait_for_timeout(80)
+    pg.click('#prof summary'); pg.click('#sopen'); pg.wait_for_timeout(80)  # lista fica em Para o professor
     assert 'tr-fundo' in cls(pg, '#sheet'), cls(pg, '#sheet')
     pg.go_back(); pg.wait_for_timeout(200)
     assert 'tr-volta' in cls(pg, '#home'), cls(pg, '#home')
