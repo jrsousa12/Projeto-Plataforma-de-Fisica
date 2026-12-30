@@ -26,7 +26,7 @@
 
 ---
 
-### Tarefa 1: Limpeza rápida (Resumo rápido e dois defeitos de tela)
+### Task 1: Limpeza rápida (Resumo rápido e dois defeitos de tela)
 
 **Arquivos:** `index.html`, `script.js` (linha 753), `estilo-inicio.css`, `app-acolhida.js`; testes `build/t_menu3.py`, `build/t_projetor.py`, `build/t_acolhida.py`.
 
@@ -35,7 +35,7 @@
 - [ ] Tirar o `<details class="sum">` do `#home` (o dado `QZ.resumo` continua: Colinha, busca, véspera e tema usam); a linha 753 do `script.js` passa a checar se o elemento existe. CSS: `#projb small{display:block}`. `app-acolhida.js`: esconde/mostra o `.cnt` do `#landing` junto com o `#bemvindo`.
 - [ ] Rodar os três: passam. `testes.py --mudou`. Commit "Tela do assunto: sai o Resumo rápido; ajustes no projetor e na acolhida".
 
-### Tarefa 2: A missão começa pela lição quando o tema é novo
+### Task 2: A missão começa pela lição quando o tema é novo
 
 **Arquivos:** `app-licao.js`, `app-missao.js`, `app-sugestao.js`; teste `build/t_missao.py` (ampliar), `build/t_sugestao.py`.
 
@@ -49,7 +49,7 @@
 - [ ] Teste `t_sugestao.py`: em assunto nunca começado, o "Começar" da Sugestão do dia abre a tela do assunto (com a missão), e não um quiz de 10. Rodar (falha), ajustar `app-sugestao.js` (texto: "Comece pela missão de hoje"), rodar (passa).
 - [ ] `testes.py --mudou`. Commit "Missão: tema novo começa pela lição".
 
-### Tarefa 3: Tela do assunto em blocos (só depois do sim do dono ao desenho)
+### Task 3: Tela do assunto em blocos (só depois do sim do dono ao desenho)
 
 **Arquivos:** `index.html` (marcação do `#home`), `estilo-inicio.css`, `estilo-largas.css` (se o tablet precisar); testes `build/t_assunto.py`, `build/t_projetor.py`, `build/t_largas.py`.
 
@@ -59,7 +59,7 @@
 - [ ] Reordenar a marcação do `#home` (mantendo todos os `id`, que os módulos usam); estilos dos títulos de bloco em `estilo-inicio.css`.
 - [ ] Rodar `t_assunto.py`, `t_projetor.py`, `t_largas.py`: passam. `testes.py --mudou`. Commit "Tela do assunto em blocos: Hoje, Estudar, Praticar".
 
-### Tarefa 4: Passeio rápido na primeira vez
+### Task 4: Passeio rápido na primeira vez
 
 **Arquivos:** criar `app-passeio.js` (< 120 linhas); `index.html` (script, depois de `app-missao.js`), lista BASE do `sw.js` (à mão, só a lista), estilo no fim de `estilo-inicio.css`; teste novo `build/t_passeio.py` + linha em `REGRAS`.
 
@@ -70,11 +70,11 @@
 - [ ] Implementar `app-passeio.js`; chamar `Passeio.mostrar()` quando a tela do assunto abre (pelo mesmo gancho que já monta a missão, sem tocar no `script.js`).
 - [ ] Rodar: passa. `testes.py --mudou`. Commit "Passeio rápido para o aluno novo".
 
-### Tarefa 5 (opcional, decisão do dono): nome do app
+### Task 5: (opcional, decisão do dono) nome do app
 
 - [ ] O dono escolhe o nome (sugestão: "Física: estudo e quiz"). Trocar em `index.html` (`<title>` e topo), `manifest.webmanifest`, `build/gerar_readme.py`; ajustar os testes que conferem o título (`grep -l "Quiz de Física" build/t_*.py`). Commit.
 
-### Tarefa 6: Fechamento
+### Task 6: Fechamento
 
 - [ ] `python3 build/testes.py` completo (~15 min); corrigir o que falhar.
 - [ ] `python3 build/versao.py --grande`; `bash build/tudo.sh`.

@@ -9,7 +9,8 @@ O sw.js não lê o localStorage: a escolha também fica no cache "fisica-avisos"
     ETIQUETA = "procurar-versao",
     UM_DIA = 24 * 60 * 60 * 1000;
   var possivel = function () {
-    return typeof Notification !== "undefined" && "serviceWorker" in navigator && typeof caches !== "undefined";
+    /* em moldura protegida (prévia do editor, página de teste) até ler "caches" dá erro: aí não há notificação */
+    try { return typeof Notification !== "undefined" && "serviceWorker" in navigator && typeof caches !== "undefined"; } catch (e) { return false; }
   };
   var quer = function () {
     try { return localStorage.getItem(CHAVE) === "sim"; } catch (e) { return false; }

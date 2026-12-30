@@ -47,9 +47,11 @@
     return false;
   }
   var bv = $("bemvindo");
+  /* o rótulo "Escolha o quiz" some enquanto as boas-vindas estão na tela */
+  function rotulo(esc) { var c = document.querySelector("#landing > .cnt"); if (c) c.hidden = esc; }
   if (bv && inicio && !jaUsa()) {
     var meta = 10;
-    bv.hidden = false;
+    bv.hidden = false; rotulo(true);
     bv.querySelectorAll("[data-meta]").forEach(function (b) {
       b.onclick = function () {
         meta = +b.getAttribute("data-meta");
@@ -63,7 +65,7 @@
       if (n) grava("eletriz:nick", JSON.stringify(n));
       if (window.Meta && Meta.goal) Meta.goal(meta);
       grava("eletriz:bemvindo", "1");
-      bv.hidden = true;
+      bv.hidden = true; rotulo(false);
     };
   }
   /* sem internet */

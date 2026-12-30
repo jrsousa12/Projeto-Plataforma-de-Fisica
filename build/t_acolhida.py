@@ -15,9 +15,11 @@ with sync_playwright() as p:
     assert not pg.locator('#abertura').is_visible(), 'abertura some'
     # boas-vindas
     assert pg.locator('#bemvindo').is_visible(), 'boas-vindas no aparelho novo'
+    assert not pg.locator('#landing > .cnt').is_visible(), 'sem "Escolha o quiz" em cima das boas-vindas'
     assert 'Que bom ter você aqui. Vamos colocar a física em movimento?' in pg.inner_text('#bemvindo')
     pg.fill('#bvnick', 'Ana'); pg.click('#bemvindo [data-meta="20"]'); pg.click('#bvok'); pg.wait_for_timeout(300)
     assert not pg.locator('#bemvindo').is_visible()
+    assert pg.locator('#landing > .cnt').is_visible(), '"Escolha o quiz" volta depois de Começar'
     v = pg.evaluate("[localStorage.getItem('eletriz:nick'),JSON.parse(localStorage.getItem('eletriz:meta')).goal,localStorage.getItem('eletriz:bemvindo')]")
     assert v[0] in ('Ana', '"Ana"') and v[1] == 20 and v[2], v
     pg.goto('about:blank'); pg.goto(B + 'index.html'); pg.wait_for_timeout(600)

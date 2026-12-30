@@ -26,9 +26,8 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/m1.png')
     pg.click('#bnav [data-aba=inicio]');pg.wait_for_timeout(300)
     # resumo
-    pg.click('details.sum:not(#ler) summary');pg.wait_for_timeout(200)
-    ck(pg.locator('details.sum:not(#ler) .fr').count()>=4,'frações no resumo')
-    pg.locator('details.sum:not(#ler)').scroll_into_view_if_needed();pg.screenshot(path='/tmp/m3.png')
+    ck(pg.locator('#home details.sum:not(#ler)').count()==0,'sem Resumo rápido (a Colinha substitui)')
+    ck(pg.locator('#formopen').is_visible(),'Colinha visível')
     ck(pg.locator('#ler').is_hidden(),'quiz sem textos: bloco de leitura oculto')
     # cartões
     pg.eval_on_selector('#fopen','b=>b.click()');pg.wait_for_timeout(200)

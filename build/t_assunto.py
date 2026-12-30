@@ -23,12 +23,12 @@ with sync_playwright() as p:
     assert not vis('#chips'), 'áreas escondidas até abrir'
     pg.click('#ajuste summary'); pg.wait_for_timeout(150)
     assert vis('#chips') and pg.locator('#chips .chip2, #chips button').count() > 0 and vis('#lvs') and vis('#reinf')
-    assert 'Para estudar' in pg.inner_text('#home') and vis('details.sum') and vis('#sopen')
+    assert 'Para estudar' in pg.inner_text('#home') and vis('#formopen') and vis('#sopen')
     for s in ('#bopen', '#fopen', '#hopen'):
         assert pg.locator(s).count() == 1 and not vis(s), s + ' deveria sair da tela'
     # ordem: topo, modos, ajuste, para estudar
     y = lambda s: pg.evaluate(f"document.querySelector('{s}').getBoundingClientRect().top")
-    assert y('#atopo') < y('#go') < y('#ajuste') < y('details.sum'), 'ordem da tela do assunto'
+    assert y('#atopo') < y('#go') < y('#ajuste') < y('#sopen'), 'ordem da tela do assunto'
     # rodada de estudo inteira
     pg.click('#go'); pg.wait_for_timeout(300)
     for _ in range(10):

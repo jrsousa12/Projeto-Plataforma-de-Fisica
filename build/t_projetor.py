@@ -24,6 +24,8 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('eletriz:theme',JSON.stringify('dark'));localStorage.removeItem('termo:sess')")
     pg.goto('about:blank'); pg.goto(B + 'index.html?q=termo#debug'); pg.clock.run_for(800)
     f0 = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.atopo b,.atopo h2,.atopo')).fontSize)")
+    tb = pg.evaluate("(()=>{const b=document.getElementById('projb'),s=b.querySelector('small'),r=document.createRange();r.selectNodeContents(b.childNodes[b.childNodes.length-2]||b);return [s.getBoundingClientRect().top,b.getBoundingClientRect().top]})()")
+    assert tb[0] > tb[1] + 22, ('descrição do projetor abaixo do título', tb)
     pg.click('#projb'); pg.clock.run_for(200)
     assert pg.evaluate("localStorage.getItem('eletriz:proj')") == 'true' and pg.get_attribute('html', 'data-proj') is not None
     assert pg.get_attribute('html', 'data-theme') == 'light', 'projetor sempre claro'
