@@ -27,6 +27,7 @@ REGRAS = [
     (r'^app-resultado\.js$|^estilo-resultado\.css$', ['t_resultado.py']),
     (r'^estilo-largas\.css$', ['t_largas.py', 't_projetor.py']),
     (r'^app-acolhida\.js$', ['t_acolhida.py']),
+    (r'^(app-versao\.js|sw\.js|versao\.json|build/versao\.py)$', ['t_versao.py']),
     (r'^build/textos_telas\.py$|^build/importar_estudo\.py$|^build/textos/', ['t_textos.py']),
     (r'^app-projetor\.js$|^app-painel\.js$', ['t_projetor.py', 't_painel.py']),
     (r'^app-conquistas\.js$|^nuvem\.js$', ['t_conquistas.py', 't_nuvem.py']),

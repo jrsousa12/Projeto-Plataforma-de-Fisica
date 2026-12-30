@@ -199,7 +199,6 @@
         e.className = "offl" + (c ? " " + c : "");
       }
     };
-    var tinha = !!navigator.serviceWorker.controller;
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {});
       navigator.serviceWorker.ready
@@ -213,9 +212,6 @@
       try {
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
       } catch (e) {}
-    });
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (tinha) ofl("↻ Nova versão instalada. Feche e abra o app para usar as novidades.", "up");
     });
     window.addEventListener("offline", function () {
       ofl("Sem internet agora: tudo continua funcionando e seu progresso fica neste aparelho.", "off");

@@ -1,5 +1,6 @@
 /* Service worker: deixa o quiz funcionar sem internet depois da primeira visita. */
-var CACHE = "quiz-fisica-c45a818d";
+var VERSAO = "1.0.0"; /* número que o aluno vê (build/versao.py) */
+var CACHE = "quiz-fisica-1c4de2af";
 /* Arquivos gerais; os de cada quiz vêm da lista única em quizzes.js. */
 var BASE = [
   "./",
@@ -90,6 +91,7 @@ var BASE = [
   "script.js",
   "app-nav.js",
   "app-escolha.js",
+  "app-versao.js",
   "app-subscritos.js",
   "app-sombra.js",
   "fx.js",
@@ -112,6 +114,10 @@ var BASE = [
 ];
 importScripts("quizzes.js", "imagens.js");
 var ARQUIVOS = BASE.concat(self.QuizLista.todosArquivos(), self.IMAGENS || []);
+/* O app pergunta o número da versão (app-versao.js) e mostra para o aluno. */
+self.addEventListener("message", function (e) {
+  if (e.data === "versao" && e.ports && e.ports[0]) e.ports[0].postMessage(VERSAO);
+});
 /* Instala cada arquivo separadamente: se um falhar, o resto continua disponível offline. */
 self.addEventListener("install", function (e) {
   e.waitUntil(

@@ -207,3 +207,10 @@ body:has(#quiz:not(.hidden)) .topbar{position:static;box-shadow:none}
 .anim{overflow:hidden}
 #ler .rs>b.rt{margin-top:12px}#ler .rs>b.rt:first-of-type{margin-top:6px}
 #opts .opt span:last-child{white-space:pre-line}
+/* Aviso de versão nova (app-versao.js): faixa fixa com Atualizar, aviso curto depois e número no Perfil */
+.faixaver{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--spark);background:var(--surface);color:var(--ink);box-shadow:0 8px 24px rgb(10 8 40 / .25)}
+.faixaver p{margin:0;flex:1;font-size:.9rem}
+.faixaver .btn{flex:none;width:auto;margin:0;padding:8px 16px}
+.avisover{pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:999px;background:var(--deep);color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px rgb(10 8 40 / .25)}
+.pversao{margin:14px 0 0;font-size:.82rem;color:var(--muted,var(--ink));opacity:.8;text-align:center}
+@media print{.faixaver,.avisover{display:none}}
