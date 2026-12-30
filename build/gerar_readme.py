@@ -91,6 +91,8 @@ REGRAS = [  # (padrões, descrição); arquivos com a mesma descrição aparecem
  (["app-espacada.js"], "Revisão espaçada: fila das questões erradas (volta em 1, 3, 7 e 21 dias)"),
  (["app-missao.js"], "Missão do dia: cartão no alto do assunto; 8 questões do tema do dia com revisão e dificuldade que sobe e desce"),
  (["app-reforco.js"], "Missão extra (reforço automático): tema abaixo de 50%, revisão rápida e 5 questões fáceis"),
+ (["app-vespera.js"], "Véspera da prova: contas do treino dos erros e do simulado curto"),
+ (["app-vespera-tela.js"], "Véspera da prova: cartão com data e temas, ficha-resumo, treino e simulado curto"),
  (["app-formulas.js"], "Colinha (resumo e fórmulas de cada tema) e fórmulas no Lembrar do tema"),
  (["app-busca.js"], "Busca \"O que você quer rever?\": temas, lições, fórmulas e textos"),
  (["app-glossario.js"], "Glossário: termos sublinhados nas lições, com definição curta"),
