@@ -57,13 +57,32 @@ with sync_playwright() as p:
     # cartão na tela do assunto (Eletrodinâmica, aluno novo)
     pg.evaluate('localStorage.removeItem("eletriz:perfil"); localStorage.removeItem(QUIZZES.edin.prefix + "missao"); Missao.redesenhar()')
     c = pg.locator('#missao')
-    ck(c.is_visible() and 'Missão de hoje' in c.inner_text() and re.search(r'Corrente elétrica · \d+ questões', c.inner_text()), 'cartão: %r' % c.inner_text())
+    ck(c.is_visible() and 'Missão de hoje' in c.inner_text() and re.search(r'Corrente elétrica · (Lição \+ )?\d+ questões', c.inner_text()), 'cartão: %r' % c.inner_text())
+    pg.evaluate('localStorage.removeItem(QUIZZES.edin.prefix + "licoes"); Missao.redesenhar()')
+    tema = pg.evaluate('Missao.temaHoje()')
+    ck(re.search(r'Lição \+ \d+ questões', c.inner_text()), 'tema novo: lição + questões: %r' % c.inner_text())
     pg.locator('#misir').click(); pg.wait_for_timeout(400)
-    ck(pg.locator('#quiz').is_visible(), 'Começar missão abre a rodada')
+    ck(pg.locator('#licao').is_visible() and not pg.locator('#quiz').is_visible(), 'tema novo: Começar missão abre a lição')
+    pg.click('#licfechar'); pg.wait_for_timeout(300)
+    ck(not pg.locator('#licao').is_visible() and not pg.locator('#quiz').is_visible() and 'Lição +' in c.inner_text(),
+       'fechar a lição no meio não começa a missão')
+    pg.locator('#misir').click(); pg.wait_for_timeout(300)
+    for _ in range(60):
+        if pg.locator('#licquestoes').count(): break
+        px = pg.locator('#licprox')
+        if px.count() and px.is_enabled(): px.click()
+        else: pg.locator('.lic-alt:not([disabled])').first.click()
+        pg.wait_for_timeout(60)
+    ck(pg.locator('#licquestoes').count() == 1 and 'Começar as questões' in pg.inner_text('#licquestoes'), 'fim da lição: Começar as questões')
+    pg.click('#licquestoes'); pg.wait_for_timeout(500)
+    ck(pg.locator('#quiz').is_visible() and not pg.locator('#licao').is_visible(), 'Começar as questões abre a rodada da missão')
+    ck(tema in (pg.evaluate('JSON.parse(localStorage.getItem(QUIZZES.edin.prefix + "licoes"))') or []), 'lição do tema marcada como feita')
     # fim da rodada: só a da missão marca feita
     pg.evaluate('''() => { var el = document.getElementById("missao");
       Missao.montar(el, "edin", QUIZZES.edin.prefix, function (l) { window.__L = l; }, QUIZZES.edin.areas); }''')
+    ck('Lição +' not in c.inner_text() and re.search(r'· \d+ questões', c.inner_text()), 'lição feita: só as questões: %r' % c.inner_text())
     pg.evaluate('document.getElementById("misir").click()')
+    ck(pg.evaluate('Array.isArray(window.__L)'), 'lição feita: direto às questões')
     pg.evaluate('Missao.terminou([1, 2, 3])')
     ck('Missão de hoje' in c.inner_text() and 'feita' not in c.inner_text(), 'outra rodada não marca a missão')
     pg.evaluate('Missao.terminou(window.__L)')
@@ -71,6 +90,11 @@ with sync_playwright() as p:
     ck(pg.evaluate('JSON.parse(localStorage.getItem(QUIZZES.edin.prefix + "missao")).feita') is True, 'feita fica guardada')
     pg.evaluate('localStorage.setItem(QUIZZES.edin.prefix + "missao", JSON.stringify({dia: "2000-1-1", feita: true})); Missao.redesenhar()')
     ck('feita' not in c.inner_text(), 'outro dia, missão nova')
+    # tema do dia sem lição: direto às questões
+    pg.evaluate('window.__L = null; window.__bk = LICOES.edin; LICOES.edin = []; localStorage.removeItem(QUIZZES.edin.prefix + "licoes"); Missao.redesenhar()')
+    ck('Lição +' not in c.inner_text(), 'tema sem lição: cartão só com questões: %r' % c.inner_text())
+    pg.evaluate('document.getElementById("misir").click(); LICOES.edin = window.__bk')
+    ck(pg.evaluate('Array.isArray(window.__L)') and not pg.locator('#licao').is_visible(), 'tema sem lição: direto às questões')
     ck(not errs, 'sem erro na página: %s' % errs[:2])
     b.close()
 

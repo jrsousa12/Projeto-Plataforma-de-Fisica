@@ -91,18 +91,25 @@
     var rv = R.length ? '<div class="mis-rev"><span>' + ic("revisar") + "Revisão de hoje: " + R.length + (R.length === 1 ? " questão" : " questões") +
       '</span><button type="button" class="btn alt" id="revir">Revisar</button></div>' : "";
     if (!p) { el.innerHTML = rv; ligarRev(R); return; }
-    var nome = esc((at.areas || {})[p.tema] || p.tema), n = p.lista.length;
+    var nome = esc((at.areas || {})[p.tema] || p.tema), n = p.lista.length, L = licaoNova(p.tema);
     el.innerHTML = E.feita ?
       '<div class="mis-txt"><b>' + ic("certo") + 'Missão de hoje feita</b><small>Amanhã tem outra. Quer mais agora?</small></div>' +
       '<button type="button" class="btn alt" id="misir">Fazer outra</button>' :
-      '<div class="mis-txt"><b>' + ic("alvo") + 'Missão de hoje</b><small>' + nome + " · " + n + " questões" +
+      '<div class="mis-txt"><b>' + ic("alvo") + 'Missão de hoje</b><small>' + nome + " · " + (L ? "Lição + " : "") + n + " questões" +
       (p.rev ? " · revisão de " + p.rev : "") + '</small></div><button type="button" class="btn" id="misir">Começar missão</button>';
     el.innerHTML += rv; ligarRev(R);
     el.querySelector("#misir").onclick = function () {
       var q = plano();
       if (!q || !q.lista.length) return;
-      lista = q.lista; at.iniciar(lista);
+      var l = licaoNova(q.tema), U = window.Licao && Licao.ui;
+      if (!l) { lista = q.lista; at.iniciar(lista); return; }
+      U.mostrar(); U.abrir(l, U.fechar, function () { lista = q.lista; at.iniciar(lista); }); /* tema novo: lição antes */
     };
+  }
+  /* lição do tema ainda não feita (app-licao.js); sem lição ou já feita: null, e a missão vai direto às questões */
+  function licaoNova(tema) {
+    var l = window.Licao && Licao.de ? Licao.de(at.quizId, tema) : null;
+    return l && Licao.feitas(at.prefixo).indexOf(tema) < 0 ? l : null;
   }
   function ligarRev(R) {
     var b = at.el.querySelector("#revir");

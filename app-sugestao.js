@@ -63,7 +63,7 @@
         for (k in P) if (k.charAt(0) === q.letra) return false;
         return true;
       })[0];
-    if (novo) return { t: "Comece por " + novo.nome, s: "Você ainda não respondeu nada deste assunto. Dez perguntas e pronto.", ic: novo.id, id: novo.id, bt: "Começar" };
+    if (novo) return { t: "Comece por " + novo.nome, s: "Você ainda não respondeu nada deste assunto. Comece pela missão de hoje.", ic: novo.id, id: novo.id, bt: "Começar" };
     var h = window.Meta && Meta.hoje ? Meta.hoje() : { n: 0, goal: 10 };
     if (h.n < h.goal) {
       var f = h.goal - h.n;

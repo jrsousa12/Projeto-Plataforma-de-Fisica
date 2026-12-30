@@ -40,6 +40,10 @@ with sync_playwright() as p:
     pg.goto(B + 'index.html'); pg.evaluate("Object.keys(localStorage).filter(k=>/(sess|book)$/.test(k)).forEach(k=>localStorage.removeItem(k))")
     pg.goto('about:blank'); pg.goto(B + 'index.html'); pg.wait_for_timeout(400)
     assert 'Comece' in card() and 'Termologia' not in card(), card()
+    assert 'missão de hoje' in card(), ('assunto novo: aponta a missão', card())
+    pg.click('#sugestao button'); pg.wait_for_timeout(1200)
+    assert pg.locator('#missao').is_visible() and not pg.locator('#quiz').is_visible(), 'assunto novo: abre a tela do assunto com a missão'
+    pg.goto(B + 'index.html'); pg.wait_for_timeout(400)
     # tudo começado e meta de hoje não cumprida
     pg.evaluate("d=>{const P=JSON.parse(localStorage.getItem('eletriz:perfil')||'{}');for(const l of 'qftopmd')P[l+'001']=[1,1];localStorage.setItem('eletriz:perfil',JSON.stringify(P));localStorage.setItem('eletriz:meta',JSON.stringify({goal:10,day:d,n:7,ok:5,met:[]}))}", DK)
     pg.goto('about:blank'); pg.goto(B + 'index.html'); pg.wait_for_timeout(400)

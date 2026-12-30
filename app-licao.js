@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var atual = null; /* {botao, quizId, prefixo, praticar} da última montagem */
+  var depoisFim = null; /* a lição aberta pela missão (abrir com depois) */
   var focoFim = null; /* quem recebe o foco ao fechar (ficha de fórmulas, app-formulas.js); sem ele, o de sempre */
   function esc(t) {
     return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
@@ -96,11 +97,14 @@
       t.o.map(function (o, i) { return '<button type="button" class="btn alt lic-alt" data-i="' + i + '">' + "ABCD"[i] + ") " + txt(o) + "</button>"; }).join("") +
       '<p class="lic-msg" aria-live="polite"></p>';
     return "<h3>" + ic("certo") + "Resumo</h3><ul>" + l.resumo.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("") + "</ul>" +
-      '<button type="button" class="btn" id="licpraticar">' + ic("alvo") + 'Praticar este tema</button><button type="button" class="btn alt" id="licconcluir">' +
+      (depoisFim ? '<button type="button" class="btn" id="licquestoes">' + ic("alvo") + "Começar as questões</button>" :
+      '<button type="button" class="btn" id="licpraticar">' + ic("alvo") + "Praticar este tema</button>") + '<button type="button" class="btn alt" id="licconcluir">' +
       ic("certo") + "Concluir lição</button>";
   }
 
-  function abrir(l, voltar) {
+  /* depois (opcional, missão do dia): o fim troca "Praticar este tema" por "Começar as questões", que chama depois() */
+  function abrir(l, voltar, depois) {
+    depoisFim = depois || null;
     var volta = voltar || mostrarLista, telas = l.telas.concat([{ tipo: "fim" }]), k = 0, feito = {}, p = painel();
     function ir(n) {
       k = n;
@@ -119,7 +123,8 @@
       if (t.tipo === "guiado") guiado(t, px);
       if (t.tipo === "fim") {
         document.getElementById("licconcluir").onclick = function () { marcar(atual.prefixo, l.area); volta(); pintarBotao(); };
-        document.getElementById("licpraticar").onclick = function () {
+        if (depois) document.getElementById("licquestoes").onclick = function () { marcar(atual.prefixo, l.area); sair(); depois(); };
+        else document.getElementById("licpraticar").onclick = function () {
           if (atual.praticar([l.area]) === false) { /* área sem questões: avisa e fica na lição */
             p.querySelector(".lic-tela").insertAdjacentHTML("beforeend", '<p class="lic-msg lic-no">Ainda não há questões deste tema.</p>');
             this.disabled = true; return;
@@ -158,7 +163,12 @@
     if (!painel().hidden) { painel().hidden = true; inerte(false); }
     pintarBotao();
   }
-  window.Licao = { montar: montar, feitas: feitas, focoAoFechar: function (el) { focoFim = el || null; }, redesenhar: function () { if (atual) montar(atual.botao, atual.quizId, atual.prefixo, atual.praticar, atual.aoFechar); },
+  /* lição de um tema do assunto montado agora (null se não houver ou se o painel é de outro assunto) */
+  function de(quizId, area) {
+    if (!atual || atual.quizId !== quizId) return null;
+    return lista().filter(function (l) { return l.area === area; })[0] || null;
+  }
+  window.Licao = { montar: montar, feitas: feitas, de: de, focoAoFechar: function (el) { focoFim = el || null; }, redesenhar: function () { if (atual) montar(atual.botao, atual.quizId, atual.prefixo, atual.praticar, atual.aoFechar); },
     /* peças do painel para a página do tema (app-tema.js) */
     ui: { painel: painel, mostrar: mostrar, fechar: fechar, focar: focar, sair: sair, abrir: abrir, esc: esc, txt: txt, ic: ic } };
 })();

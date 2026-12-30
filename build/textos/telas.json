@@ -65,7 +65,7 @@
  {
   "id": "sug_novo",
   "arquivo": "app-sugestao.js",
-  "atual": "Você ainda não respondeu nada deste assunto. Dez perguntas e pronto.",
+  "atual": "Você ainda não respondeu nada deste assunto. Comece pela missão de hoje.",
   "onde": "Sugestão do dia: assunto que a pessoa nunca abriu",
   "max": 80
  },

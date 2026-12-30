@@ -65,7 +65,7 @@ res_90: Excelente
 res_70: Muito bom
 res_40: No caminho certo
 res_0: Hora de revisar
-sug_novo: Você ainda não respondeu nada deste assunto. Dez perguntas e pronto.
+sug_novo: Você ainda não respondeu nada deste assunto. Comece pela missão de hoje.
 sug_meta: Uma rodada rápida resolve.
 sug_fim: Quer mais? Escolha um assunto abaixo.
 rev_vazio: Nenhum erro guardado. Por enquanto, tudo em equilíbrio.
