@@ -29,8 +29,10 @@
     caixa.setAttribute("role", "dialog"); caixa.setAttribute("aria-label", "Dicas para começar");
     document.body.appendChild(caixa);
     function limpar() { if (alvo) alvo.classList.remove("passeio-alvo"); alvo = null; }
+    /* saiu da tela do assunto (rodada, lista de assuntos, outra aba): a caixa não pode cobrir a outra tela */
+    var vigia = setInterval(function () { if (!visivel(document.getElementById("home"))) fim(); }, 250);
     function fim() {
-      limpar(); caixa.remove(); document.removeEventListener("keydown", tecla, true);
+      clearInterval(vigia); limpar(); caixa.remove(); document.removeEventListener("keydown", tecla, true);
       try { localStorage.setItem(K, "1"); } catch (e) {}
     }
     function tecla(e) { if (e.key === "Escape") { e.preventDefault(); fim(); } }

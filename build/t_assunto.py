@@ -39,6 +39,8 @@ with sync_playwright() as p:
         p2.add_init_script("localStorage.setItem('eletriz:theme',JSON.stringify('%s'))" % tema)
         p2.goto(B + 'index.html?q=mec'); p2.wait_for_timeout(600)
         assert p2.evaluate('document.documentElement.scrollWidth') <= 360, ('rolagem lateral', tema)
+        dentro = p2.evaluate("(()=>{const c=document.querySelector('#prof summary .cnt').getBoundingClientRect(),d=document.getElementById('prof').getBoundingClientRect();return c.right<=d.right+0.5})()")
+        assert dentro, ('texto de Para o professor vaza do bloco', tema)
         p2.close()
     # rodada de estudo inteira
     pg.click('#go'); pg.wait_for_timeout(300)

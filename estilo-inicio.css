@@ -78,3 +78,4 @@
 .passeio small{color:var(--muted);font-size:13px}.passeio b{display:block;font-size:18px;margin:2px 0 4px}.passeio p{margin:0 0 12px}
 .passbt{display:flex;gap:10px}.passbt .btn{flex:1;min-height:44px;margin:0}
 .passeio-alvo{outline:3px solid var(--ouro);outline-offset:4px;border-radius:16px;position:relative;z-index:1}
+#home .prof summary .cnt{white-space:normal;text-align:right}
