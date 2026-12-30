@@ -136,7 +136,7 @@
       letra: "m",
       arquivos: [
         "perguntas-mec.js",
-        "quiz-mec.js", "formulas-mec.js",
+        "quiz-mec.js", "formulas-mec.js", "licao-mec.js", "glossario-mec.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
         "figuras-anim-kit.js",
