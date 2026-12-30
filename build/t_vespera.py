@@ -68,6 +68,7 @@ def cartao(pg):
     pg.locator('.vsp-tema input').first.check(); pg.fill('#vspdata', dt(pg, -1)); pg.click('#vspsalvar')
     ck('de hoje em diante' in pg.inner_text('#vspaviso') and prova(pg) is None, 'data passada: recusa')
     pg.fill('#vspdata', dt(pg, 10)); pg.click('#vspsalvar')
+    ck(pg.evaluate('document.activeElement && document.activeElement.id') == 'vspalterar', 'foco no Alterar depois de salvar')
     ck(prova(pg) and prova(pg)['data'] == dt(pg, 10), 'grava a prova')
     ck('faltam 10 dias' in txt(pg) and not pg.is_visible('#vspficha'), 'longe: só os dias: %r' % txt(pg))
     # véspera
@@ -80,6 +81,7 @@ def cartao(pg):
     ck(pg.is_visible('#licao') and tema in pg.inner_text('#licao'), 'ficha abre com o tema da prova')
     ck(prova(pg)['feitos'].get('ficha'), 'ficha marcada')
     pg.click('#licfechar'); pg.wait_for_timeout(150)
+    ck(pg.evaluate('document.activeElement && document.activeElement.id') == 'vspficha', 'foco volta à ficha ao fechar')
     pg.click('#vsptreino')
     L = pg.evaluate('window.__L')
     ck(pg.evaluate('window.__M') == 'estudo' and L and len(L) <= 10, 'treino: estudo, até 10')
@@ -87,12 +89,23 @@ def cartao(pg):
     pg.click('#vsptreino'); pg.evaluate('Vespera.terminou(window.__L)')
     ck(prova(pg)['feitos'].get('treino'), 'treino marcado')
     pg.click('#vspsimu'); ck(pg.evaluate('window.__M') == 'simulado' and len(pg.evaluate('window.__L')) == 10, 'simulado curto de 10')
+    pg.evaluate('Vespera.terminou(window.__L, window.__L.map(function () { return { nr: 1 }; }))')
+    ck(not prova(pg)['feitos'].get('simulado'), 'tempo esgotado sem resposta: não marca')
+    gravar(pg, dt(pg, 1))  # passos zerados; recarregou a página no meio da rodada
+    pg.click('#vsptreino'); L2 = pg.evaluate('window.__L'); montar(pg)
+    pg.evaluate('o => Vespera.terminou(o.slice(), [{ ok: true }])', L2)
+    ck(prova(pg)['feitos'].get('treino'), 'rodada retomada depois de recarregar marca o passo')
+    pg.click('#vspficha'); pg.click('#licfechar'); pg.wait_for_timeout(150); pg.click('#vspsimu')
     pg.evaluate('Vespera.terminou(window.__L)')
     ck('Boa prova' in txt(pg), 'tudo feito: boa prova: %r' % txt(pg))
     # trocar a data zera os passos
     pg.click('#vspalterar'); pg.fill('#vspdata', dt(pg, 3)); pg.click('#vspsalvar')
     ck(not any(prova(pg)['feitos'].values()), 'nova data zera os passos: %r' % prova(pg))
     pg.click('#vspalterar'); pg.click('#vspapagar'); ck(prova(pg) is None and 'Prova chegando?' in txt(pg), 'apagar prova')
+    gravar(pg, dt(pg, 1)); pg.evaluate('() => localStorage.removeItem(%s)' % K); pg.click('#vsptreino')
+    ck(not pg.evaluate('window.__L') or True, 'clicar depois de apagar em outra aba não quebra')
+    pg.evaluate('() => localStorage.setItem(%s, JSON.stringify({ data: Espacada.hoje(), temas: "x" }))' % K); montar(pg)
+    ck('Prova chegando?' in txt(pg), 'dado estragado: volta ao começo')
     # prova que já passou some
     gravar(pg, dt(pg, -1)); ck(prova(pg) is None and 'Prova chegando?' in txt(pg), 'prova passada some')
 

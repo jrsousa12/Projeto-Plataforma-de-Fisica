@@ -3,11 +3,13 @@
    script.js chama Vespera.montar ao abrir o assunto e Vespera.terminou(order) ao fim de cada rodada. */
 (function () {
   "use strict";
-  var V = window.Vespera, at = null, rodada = null; /* rodada = {lista, passo} em andamento */
+  var V = window.Vespera, at = null;
 
   function hoje() { return Espacada.hoje(); }
   function chave() { return at.prefixo + "prova"; }
-  function ler() { try { var v = JSON.parse(localStorage.getItem(chave())); return v && v.data ? v : null; } catch (e) { return null; } }
+  function ler() {
+    try { var v = JSON.parse(localStorage.getItem(chave())); return v && /^\d{4}-\d{2}-\d{2}$/.test(v.data) && Array.isArray(v.temas) ? v : null; } catch (e) { return null; }
+  }
   function gravar(p) { try { if (p) localStorage.setItem(chave(), JSON.stringify(p)); else localStorage.removeItem(chave()); } catch (e) {} }
   function ic(n) { return window.Icone ? Icone(n) + " " : ""; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -18,7 +20,10 @@
     return V.treino({ banco: banco(), perfil: window.Perfil ? Perfil.ler() : {}, fila: Espacada.ler(), temas: p.temas, hoje: hoje(),
       dominio: function (a) { return window.Tema ? Tema.dominio(at.quizId, a) : { resp: 0, p: null }; } });
   }
+  function ids(lista) { var b = banco(); return lista.map(function (i) { return (b[i] || {}).id; }).join(","); }
   function listaSimu(p) { return V.simulado({ banco: banco(), temas: p.temas }); }
+  /* foco no botão principal depois de repintar (o innerHTML apagou o que tinha o foco) */
+  function focar(sel) { var b = at.el.querySelector(sel); if (b) b.focus(); }
   function marcar(passo) { var p = ler(); if (!p) return; p.feitos = p.feitos || {}; p.feitos[passo] = true; gravar(p); }
 
   function form(p) {
@@ -29,15 +34,15 @@
         return '<label class="vsp-tema"><input type="checkbox" value="' + esc(a) + '"' + (!p || p.temas.indexOf(a) >= 0 ? " checked" : "") + "> " + nome(a) + "</label>";
       }).join("") + '</div><small class="vsp-aviso" id="vspaviso" role="alert"></small><div class="vsp-bts"><button type="button" class="btn" id="vspsalvar">Salvar</button>' +
       '<button type="button" class="btn alt" id="vspcancelar">Cancelar</button>' + (p ? '<button type="button" class="btn alt" id="vspapagar">Apagar prova</button>' : "") + "</div></div>";
-    el.querySelector("#vspcancelar").onclick = pintar;
-    if (p) el.querySelector("#vspapagar").onclick = function () { gravar(null); pintar(); };
+    el.querySelector("#vspcancelar").onclick = function () { pintar(); focar("#vspalterar, #vspmarcar"); };
+    if (p) el.querySelector("#vspapagar").onclick = function () { gravar(null); pintar(); focar("#vspmarcar"); };
     el.querySelector("#vspsalvar").onclick = function () {
       var d = el.querySelector("#vspdata").value, av = el.querySelector("#vspaviso"),
         T = Array.prototype.filter.call(el.querySelectorAll(".vsp-tema input"), function (c) { return c.checked; }).map(function (c) { return c.value; });
       if (!d || V.faltam(hoje(), d) < 0) { av.textContent = "Escolha uma data de hoje em diante."; return; }
       if (!T.length) { av.textContent = "Marque pelo menos um tema."; return; }
       gravar({ data: d, temas: T, feitos: p && p.data === d ? p.feitos || {} : {} });
-      pintar();
+      pintar(); focar("#vspalterar");
     };
     el.querySelector("#vspdata").focus();
   }
@@ -50,13 +55,16 @@
           fo + (!l && !fo ? "<p>Sem resumo neste tema.</p>" : "");
       }).join("") + "</div>";
     pn.querySelector("#licfechar").onclick = U.fechar;
-    Licao.focoAoFechar(at.el.querySelector("#vspficha"));
     marcar("ficha"); pintar();
+    Licao.focoAoFechar(at.el.querySelector("#vspficha")); /* o botão novo, depois de repintar */
     pn.scrollTop = 0; U.mostrar(); U.focar();
   }
   function rodar(passo, lista, modo) {
-    if (!lista.length) return;
-    rodada = { lista: lista, passo: passo }; at.iniciar(lista, modo);
+    var p = ler();
+    if (!p || !lista.length) return;
+    /* guardada com a prova: a rodada pode ser retomada depois de recarregar a página */
+    p.rodada = { passo: passo, ids: ids(lista) }; gravar(p);
+    at.iniciar(lista, modo);
   }
   function passo(id, n, texto, feito, vazio) {
     return '<button type="button" class="btn alt vsp-passo' + (feito ? " feito" : "") + '" id="' + id + '"' + (vazio ? " disabled" : "") + ">" +
@@ -84,19 +92,26 @@
         passo("vspficha", 1, "Ficha-resumo", F.ficha) + passo("vsptreino", 2, "Treinar os erros", F.treino, !tr.length) +
         passo("vspsimu", 3, "Simulado curto (" + si.length + " questões, " + 2 * si.length + " min)", F.simulado, !si.length) +
         '</div><button type="button" class="btn alt vsp-alt" id="vspalterar">Alterar</button>';
-      el.querySelector("#vspficha").onclick = function () { ficha(ler()); };
-      el.querySelector("#vsptreino").onclick = function () { rodar("treino", listaTreino(ler()), "estudo"); };
-      el.querySelector("#vspsimu").onclick = function () { rodar("simulado", listaSimu(ler()), "simulado"); };
+      /* a prova pode ter sido apagada em outra aba: repinta em vez de quebrar */
+      var se = function (f) { return function () { var q = ler(); if (q) f(q); else pintar(); }; };
+      el.querySelector("#vspficha").onclick = se(ficha);
+      el.querySelector("#vsptreino").onclick = se(function (q) { rodar("treino", listaTreino(q), "estudo"); });
+      el.querySelector("#vspsimu").onclick = se(function (q) { rodar("simulado", listaSimu(q), "simulado"); });
     }
     el.querySelector("#vspalterar").onclick = function () { form(ler()); };
   }
-  function terminou(order) {
+  /* res = respostas da rodada (script.js); tempo esgotado sem nenhuma resposta não conta como feito */
+  function terminou(order, res) {
     if (!at) return;
-    if (rodada && order === rodada.lista) { marcar(rodada.passo); rodada = null; }
+    var p = ler(), r = p && p.rodada;
+    if (r && order && ids(order) === r.ids) {
+      delete p.rodada; gravar(p);
+      if (!res || res.some(function (x) { return !x.nr; })) marcar(r.passo);
+    }
     pintar();
   }
   function montar(el, quizId, prefixo, iniciar, areas) {
-    at = { el: el, quizId: quizId, prefixo: prefixo, iniciar: iniciar, areas: areas }; rodada = null;
+    at = { el: el, quizId: quizId, prefixo: prefixo, iniciar: iniciar, areas: areas };
     pintar();
   }
   V.montar = montar; V.terminou = terminou; V.redesenhar = pintar;

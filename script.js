@@ -381,7 +381,7 @@ window.__boot = function (id) {
     dots();
     if (window.Missao) Missao.terminou(order); /* marca a missão do dia como feita */
     if (window.Reforco) Reforco.terminou(order); /* missão extra: app-reforco.js */
-    if (window.Vespera && Vespera.terminou) Vespera.terminou(order); /* véspera da prova: app-vespera*.js */
+    if (window.Vespera && Vespera.terminou) Vespera.terminou(order, res); /* véspera da prova: app-vespera*.js */
     if (window.Tema) Tema.redesenhar(); /* domínio novo no botão Temas */
   }
   $("redo").onclick = function () {
