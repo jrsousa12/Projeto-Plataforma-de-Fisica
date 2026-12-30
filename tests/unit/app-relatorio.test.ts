@@ -78,4 +78,15 @@ describe('AppRelatorio - relatório por área e conta na nuvem', () => {
   })
 
 
+  it('relatorio: com o mesmo acerto, a pergunta com mais tentativas vem antes', () => {
+    const Q = [
+      { id: 'q001', t: 'el', q: 'Poucas tentativas?', o: ['A', 'B'], a: 0 },
+      { id: 'q002', t: 'el', q: 'Muitas tentativas?', o: ['A', 'B'], a: 0 },
+    ]
+    const HI = { q001: 0, q002: 1 }
+    const ST = { get: vi.fn((k: string, def: any) => def) }
+    ;(window as any).Perfil.ler = vi.fn(() => ({ q001: [2, 1], q002: [4, 2] })) // os dois com 50%
+    const html = AppRelatorio({ id: 'eletro', Q, HI, ST, esc }).relatorio()
+    expect(html.indexOf('Muitas tentativas')).toBeLessThan(html.indexOf('Poucas tentativas'))
+  })
 })

@@ -109,6 +109,7 @@ window.__boot = function (id) {
         f: isFull,
         el: RL.elapsed(),
         qr: RL.qrem(),
+        gq: G && order[i] !== undefined ? { id: Q[order[i]].id, g: G } : null /* números sorteados da questão atual: ao retomar, voltam os mesmos */,
         at: Date.now(),
       });
     } catch (e) {}
@@ -128,6 +129,7 @@ window.__boot = function (id) {
     if (window.Meta) Meta.ui();
     if (S) {
       i = S.r.length;
+      GR = S.gq || null;
       score = S.sc;
       res = S.r;
       streak = S.st || 0;
@@ -184,7 +186,8 @@ window.__boot = function (id) {
     $("fpop").classList.add("hidden");
     $("fonteq").setAttribute("aria-expanded", "false");
     var d = Q[order[i]];
-    G = d.g ? d.g() : null;
+    G = d.g ? (GR && GR.id === d.id ? GR.g : d.g()) : null;
+    GR = null;
     $("quiz").setAttribute("data-a", d.t);
     $("quiz").classList.remove("qin");
     void $("quiz").offsetWidth;
@@ -570,6 +573,7 @@ window.__boot = function (id) {
   /* Questões numéricas (sorteio de valores, notação científica, leitura do número): app-numeros.js */
   Q.push.apply(Q, QZ.gq(NU.GQ, NU.Rn, NU.fc, NU.sc, NU.sup));
   var G = null,
+    GR = null /* questão sorteada guardada na sessão (save → start → show) */,
     NV = 0;
   function submitNum() {
     if (locked) return;

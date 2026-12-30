@@ -109,4 +109,14 @@ describe('AppPerfil - perfilUI', () => {
 
 
 
+  it('perfilUI sem #hp2 põe o quadro em #histbody', () => {
+    document.getElementById('hp2')!.remove()
+    const P = AppPerfil({
+      $, Q: window.Q, TN: window.TN, esc: window.esc,
+      relatorio: vi.fn(() => ''), contaHtml: vi.fn(() => ''), poolSel: vi.fn(() => []),
+      estudar: vi.fn(), renderHist: vi.fn(),
+    })
+    P.perfilUI()
+    expect(document.getElementById('perfilbox')!.parentElement!.id).toBe('histbody')
+  })
 })
