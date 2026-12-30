@@ -39,7 +39,7 @@ REGRAS = [
     (r'\.css$', ['t_estilo.py']),
     (r'^fontes/|^build/baixar_fontes\.sh$', ['t_estilo.py']),
     (r'^app-ajuda\.js$', ['t_ajuda.py']),
-    (r'^(app-licao\.js|app-tema\.js|app-missao\.js|app-espacada\.js|app-formulas\.js|app-reforco\.js|app-busca\.js|app-glossario\.js|estilo-licao\.css|licao-.*\.js|formulas-.*\.js|glossario-.*\.js)$', ['t_licao.py', 't_tema.py', 't_missao.py', 't_espacada.py', 't_formulas.py', 't_reforco.py', 't_busca.py', 't_glossario.py']),  # lições em telas
+    (r'^(app-licao\.js|app-tema\.js|app-missao\.js|app-espacada\.js|app-formulas\.js|app-reforco\.js|app-vespera\.js|app-busca\.js|app-glossario\.js|estilo-licao\.css|licao-.*\.js|formulas-.*\.js|glossario-.*\.js)$', ['t_licao.py', 't_tema.py', 't_missao.py', 't_espacada.py', 't_formulas.py', 't_reforco.py', 't_vespera.py', 't_busca.py', 't_glossario.py']),  # lições em telas
     (r'^(figuras-anim-kit|figuras-grafico.*)\.js$|^build/grafico.*\.py$', ['t_grafico.py', 't_anim.py', 't_figs2.py']),  # peças de gráfico
     (r'^figuras', ['t_anim.py', 't_figs2.py']),
     (r'^(eq\.js|app-subscritos\.js)', ['t_eq.py']),

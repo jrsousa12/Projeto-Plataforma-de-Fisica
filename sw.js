@@ -46,6 +46,7 @@ var BASE = [
   "app-espacada.js",
   "app-missao.js",
   "app-reforco.js",
+  "app-vespera.js",
   "app-revisar.js",
   "app-desempenho.js",
   "app-graficos.js",
