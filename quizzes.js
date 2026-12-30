@@ -66,7 +66,7 @@
       letra: "t",
       arquivos: [
         "perguntas-termo.js",
-        "quiz-termo.js", "formulas-termo.js",
+        "quiz-termo.js", "formulas-termo.js", "licao-termo.js", "glossario-termo.js",
         "figuras-termo.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
