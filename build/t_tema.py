@@ -10,9 +10,11 @@ def ck(c, m):
 
 with sync_playwright() as p:
     b = abrir(p); errs = []
-    def novo(url, perfil=None):
+    def novo(url, perfil=None, sem_licao=None):
         pg = b.new_page(viewport={'width': 400, 'height': 820})
         pg.on('pageerror', lambda e: errs.append(str(e)))
+        if sem_licao:  # todo assunto já tem lições: simula um assunto sem elas (arquivo vazio)
+            pg.route('**/licao-%s.js' % sem_licao, lambda r: r.fulfill(body='/* sem lições (teste) */', content_type='text/javascript'))
         pg.goto(B + url); pg.wait_for_timeout(600)
         if perfil is not None:
             pg.evaluate('P => { localStorage.setItem("eletriz:perfil", JSON.stringify(P)); Tema.redesenhar(); }', perfil)
@@ -57,7 +59,7 @@ with sync_playwright() as p:
     ck('respondeu 2 de 5' in pg.locator('#licao .tema-dom').inner_text(), 'Começando diz quantas respondeu')
     pg.close()
     # assunto sem lições: Temas aparece; Aprender apagado; Lembrar só com as fórmulas (app-formulas.js); Treinar ligado
-    pg = novo('index.html?q=onda')
+    pg = novo('index.html?q=onda', sem_licao='onda')
     ck(pg.locator('#licopen').is_visible(), 'onda: botão Temas aparece')
     pg.locator('#licopen').click(); pg.locator('#licao .tema-item').first.click(); pg.wait_for_timeout(100)
     ck(pg.locator('#temaaprender').is_disabled() and not pg.locator('#temalembrar').is_disabled(), 'onda: Aprender apagado, Lembrar ligado pelas fórmulas')

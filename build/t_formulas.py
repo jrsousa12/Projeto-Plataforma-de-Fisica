@@ -50,9 +50,11 @@ ck(len(r) == 3, 'conferência pega fonte, unidade vazia e tema sem ficha: %r' % 
 
 with sync_playwright() as p:
     b = abrir(p); errs = []
-    def novo(url):
+    def novo(url, sem_licao=None):
         pg = b.new_page(viewport={'width': 400, 'height': 820})
         pg.on('pageerror', lambda e: errs.append(str(e)))
+        if sem_licao:  # todo assunto já tem lições: simula um assunto sem elas (arquivo vazio)
+            pg.route('**/licao-%s.js' % sem_licao, lambda r: r.fulfill(body='/* sem lições (teste) */', content_type='text/javascript'))
         pg.goto(B + url); pg.wait_for_timeout(700); return pg
     pg = novo('index.html?q=edin')
     bt = pg.locator('#formopen')
@@ -78,7 +80,7 @@ with sync_playwright() as p:
     ck('por partes' in pg.locator('#licao').inner_text(), 'tema sem fórmula nova mostra a nota')
     pg.close()
     # outro assunto: botão aparece, temas de história ficam fora; Lembrar de "Cientistas" apagado, de "Efeito Doppler" ligado
-    pg = novo('index.html?q=onda')
+    pg = novo('index.html?q=onda', sem_licao='onda')
     ck(pg.locator('#formopen').is_visible(), 'onda: botão Fórmulas aparece')
     pg.locator('#formopen').click(); pg.wait_for_timeout(150)
     ck(pg.locator('#licao .fo-tema').count() == 10 and 'v = λ · f' in pg.locator('#licao').inner_text(), 'onda: 10 temas com fórmula (sem o de história)')

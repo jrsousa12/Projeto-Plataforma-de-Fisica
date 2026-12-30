@@ -91,7 +91,7 @@
       letra: "o",
       arquivos: [
         "perguntas-onda.js",
-        "quiz-onda.js", "formulas-onda.js",
+        "quiz-onda.js", "formulas-onda.js", "licao-onda.js", "glossario-onda.js",
         "leitura-onda.js",
         "figuras-anim.js",
         "figuras-anim-pecas.js",
