@@ -1,0 +1,409 @@
+{
+ "quiz": "edin",
+ "questoes": [
+  {
+   "t": "cr",
+   "q": "Pilhas e baterias fornecem corrente contínua. O que caracteriza esse tipo de corrente?",
+   "o": [
+    "Sentido e intensidade constantes.",
+    "Sentido que se inverte muitas vezes por segundo.",
+    "Intensidade que cai a zero a cada segundo.",
+    "Só existe em fios de cobre."
+   ],
+   "a": 0,
+   "h": "Pense no nome: contínua.",
+   "e": "Na corrente contínua (CC), gerada por pilhas e baterias, o sentido e a intensidade são constantes. Na alternada (CA), gerada pelas usinas, eles variam.",
+   "x": {
+    "1": "Sentido que se inverte é a corrente alternada, gerada pelas usinas.",
+    "2": "A corrente contínua não se anula: a intensidade é constante.",
+    "3": "O tipo de corrente não depende do material do fio."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/corrente-eletrica/",
+    "titulo": "Corrente elétrica",
+    "conferido_em": "2026-12-30",
+    "base": "tipos de corrente: contínua e alternada",
+    "verificar": [
+     "Corrente Contínua",
+     "pilhas"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "rs",
+   "q": "Três lâmpadas iguais, de 4 Ω cada, são ligadas em série a uma bateria de 12 V. Qual é a corrente no circuito?",
+   "o": [
+    "1 A",
+    "3 A",
+    "9 A",
+    "0,33 A"
+   ],
+   "a": 0,
+   "h": "Some as resistências e use i = U / R.",
+   "e": "Em série, Req = 4 + 4 + 4 = 12 Ω. A corrente é i = U / Req = 12 / 12 = 1 A.",
+   "x": {
+    "1": "Usou só uma lâmpada: 12 / 4.",
+    "2": "Calculou como se as lâmpadas estivessem em paralelo (12 / 1,33).",
+    "3": "Inverteu a conta: 4 / 12."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/associacao-de-resistores/",
+    "titulo": "Associação de resistores",
+    "conferido_em": "2026-12-30",
+    "base": "série, paralelo e mista",
+    "verificar": [
+     "série",
+     "paralelo"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "R": "4 ohm",
+     "U": "12 V"
+    },
+    "expr": "U/(3*R)",
+    "expr2": "U/(R+R+R)",
+    "unidade": "A",
+    "simbolo": "i",
+    "formula": "i = U / (R + R + R)"
+   }
+  },
+  {
+   "t": "rm",
+   "q": "Duas lâmpadas de 4 Ω, ligadas lado a lado (em paralelo), recebem a corrente que antes passa por um resistor de 2 Ω. Quanto vale a resistência equivalente desse circuito?",
+   "o": [
+    "4 Ω",
+    "10 Ω",
+    "6 Ω",
+    "1 Ω"
+   ],
+   "a": 0,
+   "h": "Resolva primeiro o paralelo.",
+   "e": "Os dois de 4 Ω em paralelo valem 4 / 2 = 2 Ω. Somando o de 2 Ω em série: Req = 2 + 2 = 4 Ω.",
+   "x": {
+    "1": "Somou tudo como se fosse série: 2 + 4 + 4.",
+    "2": "Usou só um dos resistores de 4 Ω: 2 + 4.",
+    "3": "Pôs os três resistores em paralelo."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/associacao-de-resistores/",
+    "titulo": "Associação de resistores",
+    "conferido_em": "2026-12-30",
+    "base": "série, paralelo e mista",
+    "verificar": [
+     "série",
+     "paralelo"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "R1": "2 ohm",
+     "R2": "4 ohm"
+    },
+    "expr": "R1 + R2*R2/(R2+R2)",
+    "expr2": "R1 + R2/2",
+    "unidade": "ohm",
+    "simbolo": "Req",
+    "formula": "Req = R₁ + (R₂ · R₂) / (R₂ + R₂)"
+   }
+  },
+  {
+   "t": "rm",
+   "q": "Dois ramos estão em paralelo: um tem resistores de 2 Ω e 4 Ω em série; o outro tem um resistor de 3 Ω. Qual é a resistência equivalente?",
+   "o": [
+    "2 Ω",
+    "9 Ω",
+    "6 Ω",
+    "0,92 Ω"
+   ],
+   "a": 0,
+   "h": "Resolva primeiro a série dentro do ramo.",
+   "e": "O ramo com 2 Ω e 4 Ω em série vale 6 Ω. Em paralelo com 3 Ω: Req = 6 · 3 / (6 + 3) = 18 / 9 = 2 Ω.",
+   "x": {
+    "1": "Somou tudo como se fosse série.",
+    "2": "Usou só o ramo de 6 Ω.",
+    "3": "Pôs os três resistores em paralelo."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/associacao-de-resistores/",
+    "titulo": "Associação de resistores",
+    "conferido_em": "2026-12-30",
+    "base": "série, paralelo e mista",
+    "verificar": [
+     "série",
+     "paralelo"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "Ra": "2 ohm",
+     "Rb": "4 ohm",
+     "Rc": "3 ohm"
+    },
+    "expr": "(Ra+Rb)*Rc/(Ra+Rb+Rc)",
+    "expr2": "1/(1/(Ra+Rb)+1/Rc)",
+    "unidade": "ohm",
+    "simbolo": "Req",
+    "formula": "Req = (Ra + Rb) · Rc / (Ra + Rb + Rc)"
+   }
+  },
+  {
+   "t": "rm",
+   "q": "Um resistor de 6 Ω está em série com um par de resistores em paralelo, de 12 Ω e 6 Ω. O conjunto é ligado a 20 V. Qual é a corrente fornecida pela fonte?",
+   "o": [
+    "2 A",
+    "0,83 A",
+    "3,3 A",
+    "5 A"
+   ],
+   "a": 0,
+   "h": "Ache a resistência equivalente e use i = U / R.",
+   "e": "O paralelo vale 12 · 6 / (12 + 6) = 4 Ω. Req = 6 + 4 = 10 Ω. A corrente é i = 20 / 10 = 2 A.",
+   "x": {
+    "1": "Somou os três resistores: 20 / 24.",
+    "2": "Usou só o resistor de 6 Ω: 20 / 6.",
+    "3": "Usou só a parte em paralelo: 20 / 4."
+   },
+   "n": 3,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/associacao-de-resistores/",
+    "titulo": "Associação de resistores",
+    "conferido_em": "2026-12-30",
+    "base": "série, paralelo e mista",
+    "verificar": [
+     "série",
+     "paralelo"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "R1": "6 ohm",
+     "R2": "12 ohm",
+     "R3": "6 ohm",
+     "U": "20 V"
+    },
+    "expr": "U/(R1 + R2*R3/(R2+R3))",
+    "expr2": "U/(R1+1/(1/R2+1/R3))",
+    "unidade": "A",
+    "simbolo": "i",
+    "formula": "i = U / Req"
+   }
+  },
+  {
+   "t": "rm",
+   "q": "Para achar a resistência equivalente de uma associação mista, qual é o caminho?",
+   "o": [
+    "Resolver por partes, trocando cada grupo pelo seu equivalente.",
+    "Somar as resistências, como num circuito em série.",
+    "Somar os inversos, como num circuito em paralelo.",
+    "Multiplicar as resistências e dividir pelo número delas."
+   ],
+   "a": 0,
+   "h": "Mista = um pouco de série e um pouco de paralelo.",
+   "e": "Na associação mista há trechos em série e trechos em paralelo. Cada trecho vira um resistor equivalente, e o desenho fica mais simples até sobrar um só.",
+   "x": {
+    "1": "Somar tudo só vale quando todos estão em série.",
+    "2": "A soma dos inversos só vale quando todos estão em paralelo.",
+    "3": "Essa conta não aparece em nenhuma associação de resistores."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/associacao-de-resistores/",
+    "titulo": "Associação de resistores",
+    "conferido_em": "2026-12-30",
+    "base": "associação mista",
+    "verificar": [
+     "mista",
+     "série"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "rm",
+   "q": "Num circuito, a lâmpada A está em série com as lâmpadas B e C, que estão em paralelo entre si. Se B queimar, o que acontece?",
+   "o": [
+    "A e C seguem acesas.",
+    "As três lâmpadas apagam.",
+    "Só a lâmpada A apaga.",
+    "A e C apagam, e B acende."
+   ],
+   "a": 0,
+   "h": "Em paralelo, cada lâmpada tem o seu caminho.",
+   "e": "B e C estão em paralelo: se B queimar, a corrente ainda passa por C, e o caminho por A continua fechado. A e C seguem acesas, mas o brilho delas muda.",
+   "x": {
+    "1": "O circuito só abriria se B fosse o único caminho; ela está num ramo em paralelo com C.",
+    "2": "A está no caminho principal, que continua fechado através de C.",
+    "3": "Lâmpada queimada não acende."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/associacao-de-resistores/",
+    "titulo": "Associação de resistores",
+    "conferido_em": "2026-12-30",
+    "base": "associação mista: série e paralelo no mesmo circuito",
+    "verificar": [
+     "mista",
+     "paralelo"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "ej",
+   "q": "Qual destes aparelhos funciona principalmente pelo efeito Joule?",
+   "o": [
+    "Torradeira",
+    "Ventilador",
+    "Liquidificador",
+    "Rádio"
+   ],
+   "a": 0,
+   "h": "Qual deles serve para esquentar?",
+   "e": "A torradeira aquece por efeito Joule: a corrente passa pelo resistor e a energia elétrica vira calor. Outros exemplos: chuveiro, ferro de passar e secador de cabelo.",
+   "x": {
+    "1": "No ventilador, a energia elétrica vira principalmente movimento.",
+    "2": "No liquidificador, a energia vira principalmente movimento do motor.",
+    "3": "No rádio, a energia vira principalmente som."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/efeito-joule/",
+    "titulo": "Efeito Joule",
+    "conferido_em": "2026-12-30",
+    "base": "aparelhos que funcionam pelo efeito Joule",
+    "verificar": [
+     "torradeira",
+     "chuveiro"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "ge",
+   "q": "Uma bateria tem força eletromotriz de 9 V e resistência interna de 0,5 Ω. Quando fornece 2 A, qual é a tensão entre seus terminais?",
+   "o": [
+    "8 V",
+    "10 V",
+    "9 V",
+    "1 V"
+   ],
+   "a": 0,
+   "h": "Use U = E − r · i.",
+   "e": "U = E − r · i = 9 − 0,5 · 2 = 9 − 1 = 8 V.",
+   "x": {
+    "1": "Somou a queda interna; ela se subtrai da fem.",
+    "2": "9 V é a fem; com corrente, parte da tensão se perde dentro da bateria.",
+    "3": "1 V é só a queda na resistência interna."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/geradores-eletricos/",
+    "titulo": "Geradores elétricos",
+    "conferido_em": "2026-12-30",
+    "base": "equação do gerador U = E − r·i",
+    "verificar": [
+     "força eletromotriz",
+     "resistência interna"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "E": "9 V",
+     "r": "0.5 ohm",
+     "i": "2 A"
+    },
+    "expr": "E - r*i",
+    "expr2": "E - i*r",
+    "unidade": "V",
+    "simbolo": "U",
+    "formula": "U = E − r · i"
+   }
+  },
+  {
+   "t": "ge",
+   "q": "O que é um gerador ideal?",
+   "o": [
+    "Um gerador sem resistência interna, em que U = E.",
+    "Um gerador que não fornece corrente a nenhum circuito.",
+    "Um gerador com resistência interna muito grande.",
+    "Um gerador cuja tensão nos terminais sobe com a corrente."
+   ],
+   "a": 0,
+   "h": "Ideal = sem perdas.",
+   "e": "No gerador ideal a resistência interna é zero: nada se perde dentro dele, e U = E para qualquer corrente. Nos reais, U = E − r · i.",
+   "x": {
+    "1": "Um gerador ideal fornece corrente normalmente.",
+    "2": "Resistência interna grande faria perder muita tensão dentro dele.",
+    "3": "Num gerador real, a tensão nos terminais diminui com a corrente; no ideal, fica igual."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/geradores-eletricos/",
+    "titulo": "Geradores elétricos",
+    "conferido_em": "2026-12-30",
+    "base": "gerador ideal e gerador real",
+    "verificar": [
+     "ideal",
+     "resistência interna"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  }
+ ]
+}

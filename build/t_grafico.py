@@ -40,6 +40,7 @@ for ruim_f in ['1/x', 'exp(1000*x)', '9**9**9+x', '(0-x)**0.5', 'log(x)']:
 # se a gravação falhar, a questão NÃO é ligada
 import subprocess, grafico
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+banco = os.path.join(raiz, 'perguntas-mec.js'); copia = open(banco, encoding='utf-8').read()  # compara com uma cópia; nunca desfazer pelo repositório (apagaria trabalho não salvo)
 tmp = tempfile.mkdtemp(); sem = os.path.join(tmp, 'sem.js'); open(sem, 'w').write('window.GRAF=[];')
 desc = os.path.join(tmp, 'd.json'); json.dump(base, open(desc, 'w'))
 antigo = gd.DADOS; gd.DADOS = sem
@@ -47,8 +48,8 @@ try: rc = grafico.main(['m011', desc])
 except Exception as e: rc = 'exceção %s' % e
 gd.DADOS = antigo
 ck(rc == 1, 'gravação impossível devolve erro (%s)' % rc)
-ck(subprocess.run(['git', 'diff', '--quiet', 'perguntas-mec.js'], cwd=raiz).returncode == 0, 'questão não foi ligada')
-subprocess.run(['git', 'checkout', '--', 'perguntas-mec.js'], cwd=raiz)
+ck(open(banco, encoding='utf-8').read() == copia, 'questão não foi ligada')
+open(banco, 'w', encoding='utf-8').write(copia)
 # --chave: grava a figura sem ligar a nenhuma questão (figura de lição)
 tmp2 = tempfile.mkdtemp(); d2 = os.path.join(tmp2, 'd.js')
 shutil.copy(os.path.join(raiz, 'figuras-grafico-dados.js'), d2); json.dump(base, open(os.path.join(tmp2, 'x.json'), 'w'))
@@ -57,7 +58,7 @@ try: rc = grafico.main(['--chave', 'licao_t', os.path.join(tmp2, 'x.json')])
 except Exception as e: rc = 'exceção %s' % e
 gd.DADOS = antigo
 ck(rc == 0 and '"graf_licao_t"' in open(d2, encoding='utf-8').read(), '--chave grava graf_licao_t (%s)' % rc)
-ck(subprocess.run(['git', 'diff', '--quiet', 'perguntas-mec.js'], cwd=raiz).returncode == 0, '--chave não mexe no banco')
+ck(open(banco, encoding='utf-8').read() == copia, '--chave não mexe no banco')
 shutil.rmtree(tmp2)
 shutil.rmtree(tmp)
 

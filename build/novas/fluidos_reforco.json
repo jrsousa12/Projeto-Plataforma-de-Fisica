@@ -1,0 +1,73 @@
+{
+ "quiz": "fluidos",
+ "questoes": [
+  {
+   "t": "cs",
+   "q": "Segundo o relato de Vitrúvio, o rei Hierão pediu a Arquimedes que descobrisse se uma coroa era toda de ouro. O que deu a ele a ideia para resolver o problema?",
+   "o": [
+    "Ver a água da banheira transbordar quando ele entrava nela.",
+    "Ver uma maçã cair de uma árvore.",
+    "Observar o mercúrio descer num tubo.",
+    "Medir a pressão do ar no alto de uma montanha."
+   ],
+   "a": 0,
+   "h": "Pense no famoso \"Eureka!\".",
+   "e": "Ao entrar na banheira e ver a água derramar, Arquimedes percebeu que o corpo desloca um volume de água. Teria saído gritando \"Eureka!\" (\"achei!\"). Daí veio o princípio do empuxo.",
+   "x": {
+    "1": "A maçã é uma história ligada a Newton e à gravidade.",
+    "2": "O tubo de mercúrio é do experimento de Torricelli.",
+    "3": "A montanha lembra o experimento pedido por Pascal."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/arquimedes/",
+    "titulo": "Arquimedes",
+    "conferido_em": "2026-12-30",
+    "base": "história da coroa de Hierão",
+    "verificar": [
+     "coroa",
+     "Eureka"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cs",
+   "q": "Além dos estudos sobre os líquidos, a quem é atribuída a invenção da Pascaline, uma das primeiras máquinas mecânicas de calcular?",
+   "o": [
+    "Blaise Pascal",
+    "Evangelista Torricelli",
+    "Simon Stevin",
+    "Arquimedes"
+   ],
+   "a": 0,
+   "h": "O nome da máquina dá a pista.",
+   "e": "Blaise Pascal, autor do Tratado sobre o equilíbrio dos líquidos, também inventou a Pascaline, máquina mecânica de calcular.",
+   "x": {
+    "1": "Torricelli é lembrado pelo barômetro de mercúrio.",
+    "2": "Stevin é lembrado pela lei da pressão nos líquidos.",
+    "3": "Arquimedes é lembrado pelo empuxo e pela alavanca."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/blaise-pascal/",
+    "titulo": "Blaise Pascal",
+    "conferido_em": "2026-12-30",
+    "base": "Pascaline e Tratado sobre o equilíbrio dos líquidos",
+    "verificar": [
+     "Pascaline",
+     "Pensamentos"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  }
+ ]
+}

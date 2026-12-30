@@ -1,0 +1,319 @@
+{
+ "quiz": "onda",
+ "questoes": [
+  {
+   "t": "oe",
+   "q": "Numa onda estacionária, qual é a distância entre um nó e o ventre vizinho?",
+   "o": [
+    "λ / 4",
+    "λ / 2",
+    "λ",
+    "2λ"
+   ],
+   "a": 0,
+   "h": "O ventre fica no meio entre dois nós.",
+   "e": "Dois nós vizinhos ficam a λ / 2; o ventre fica no meio deles. Então, de um nó ao ventre vizinho, a distância é λ / 4.",
+   "x": {
+    "1": "λ / 2 é a distância entre dois nós vizinhos.",
+    "2": "λ vai de um nó até o segundo nó adiante.",
+    "3": "2λ é bem maior que a distância entre pontos vizinhos."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-estacionarias/",
+    "titulo": "Ondas estacionárias e ressonância",
+    "conferido_em": "2026-12-30",
+    "base": "nós, ventres, ressonância e tubos",
+    "verificar": [
+     "nós",
+     "ventres"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "oe",
+   "q": "Numa corda, os nós vizinhos de uma onda estacionária ficam a 20 cm uns dos outros, e a frequência é 50 Hz. Qual é a velocidade das ondas na corda?",
+   "o": [
+    "20 m/s",
+    "10 m/s",
+    "1000 m/s",
+    "0,4 m/s"
+   ],
+   "a": 0,
+   "h": "Ache λ e use v = λ · f.",
+   "e": "Nós vizinhos ficam a λ / 2, então λ = 2 · 0,2 = 0,4 m. v = λ · f = 0,4 · 50 = 20 m/s.",
+   "x": {
+    "1": "Usou λ = 0,2 m; entre nós vizinhos a distância é λ / 2.",
+    "2": "Não passou centímetros para metros (20 · 50).",
+    "3": "0,4 m é o comprimento de onda, não a velocidade."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-estacionarias/",
+    "titulo": "Ondas estacionárias e ressonância",
+    "conferido_em": "2026-12-30",
+    "base": "nós, ventres, ressonância e tubos",
+    "verificar": [
+     "nós",
+     "ventres"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "d": "20 cm",
+     "f": "50 Hz"
+    },
+    "expr": "2*d*f",
+    "expr2": "(d*2)*f",
+    "unidade": "m/s",
+    "simbolo": "v",
+    "formula": "v = 2d · f"
+   }
+  },
+  {
+   "t": "oe",
+   "q": "O que é ressonância?",
+   "o": [
+    "Vibração que cresce ao ser empurrada na frequência natural.",
+    "Duas ondas que se encontram e se anulam por completo.",
+    "Onda que bate num obstáculo e volta pelo mesmo meio.",
+    "Onda que passa de um meio para outro e muda de velocidade."
+   ],
+   "a": 0,
+   "h": "Pense no balanço empurrado no ritmo certo.",
+   "e": "Na ressonância, a força externa coincide com uma frequência natural (um harmônico) do sistema, e a amplitude cresce muito, como ao empurrar um balanço no ritmo certo.",
+   "x": {
+    "1": "Ondas se anulando é interferência destrutiva.",
+    "2": "Voltar ao bater num obstáculo é reflexão.",
+    "3": "Mudar de meio é refração."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-estacionarias/",
+    "titulo": "Ondas estacionárias e ressonância",
+    "conferido_em": "2026-12-30",
+    "base": "definição de ressonância",
+    "verificar": [
+     "ressonância",
+     "frequência"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "ts",
+   "q": "Num tubo sonoro, o que acontece nas extremidades?",
+   "o": [
+    "Ponta fechada: nó; ponta aberta: ventre.",
+    "Ponta fechada: ventre; ponta aberta: nó.",
+    "As duas pontas do tubo são nós.",
+    "As duas pontas do tubo são ventres."
+   ],
+   "a": 0,
+   "h": "Onde o ar fica parado?",
+   "e": "Na ponta fechada o ar não pode se deslocar: ali há sempre um nó. Na ponta aberta o ar se move livremente: ali há um ventre.",
+   "x": {
+    "1": "Está trocado: onde o ar não pode se mover (ponta fechada) há um nó.",
+    "2": "A ponta aberta deixa o ar se mover: ali há um ventre.",
+    "3": "Na ponta fechada o ar fica parado: ali é nó, não ventre."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/ondas-estacionarias/",
+    "titulo": "Ondas estacionárias e ressonância",
+    "conferido_em": "2026-12-30",
+    "base": "tubos sonoros: nó na ponta fechada, ventre na aberta",
+    "verificar": [
+     "fechada",
+     "aberta"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cn",
+   "q": "O astrônomo Edwin Hubble viu que a luz das galáxias chega com \"desvio para o vermelho\". O que ele concluiu, com base no efeito Doppler?",
+   "o": [
+    "Que as galáxias se afastam: o universo se expande.",
+    "Que as galáxias estão se aproximando da nossa.",
+    "Que a luz perde velocidade ao cruzar o espaço.",
+    "Que as galáxias distantes são todas vermelhas."
+   ],
+   "a": 0,
+   "h": "Afastando, a frequência percebida diminui.",
+   "e": "Frequência percebida menor (desvio para o vermelho) indica afastamento. Hubble concluiu que as galáxias se afastam e que o universo está em expansão.",
+   "x": {
+    "1": "Aproximando, a frequência percebida aumentaria (desvio para o violeta).",
+    "2": "No vácuo a luz tem sempre a mesma velocidade.",
+    "3": "O desvio é na frequência percebida, não na cor de verdade das galáxias."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/efeito-doppler/",
+    "titulo": "Efeito Doppler",
+    "conferido_em": "2026-12-30",
+    "base": "Lei de Hubble e desvio para o vermelho",
+    "verificar": [
+     "Hubble",
+     "desvio para o vermelho"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cn",
+   "q": "No século XVII, Pierre Gassendi tentou medir a velocidade do som. Qual foi o método dele?",
+   "o": [
+    "Cronometrar do clarão de um tiro até o estrondo.",
+    "Medir o eco dentro de um tubo de mercúrio.",
+    "Medir o som debaixo da água de um lago.",
+    "Usar um aparelho eletrônico de medida."
+   ],
+   "a": 0,
+   "h": "A luz chega antes do som.",
+   "e": "Gassendi mediu a diferença de tempo entre ver o disparo de uma arma e ouvir o estrondo: a luz chega quase na hora, o som demora. O valor dele saiu alto, cerca de 478 m/s.",
+   "x": {
+    "1": "O tubo de mercúrio é do barômetro de Torricelli.",
+    "2": "O som na água só foi medido em 1826, por Colladon.",
+    "3": "Não existiam aparelhos eletrônicos no século XVII."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-12-30",
+    "base": "história das medidas da velocidade do som",
+    "verificar": [
+     "Gassendi",
+     "Viviani"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cn",
+   "q": "Verdadeiro ou falso: o primeiro valor preciso da velocidade do som no ar, cerca de 332 m/s, foi obtido pela Academia de Ciências de Paris, em 1738.",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "h": "Foi no século XVIII.",
+   "e": "Verdadeiro. Depois de medidas menos precisas no século XVII, a Academia de Ciências de Paris obteve, em 1738, cerca de 332 m/s.",
+   "x": {
+    "1": "É verdadeiro: a medida de 1738, em Paris, deu cerca de 332 m/s."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-12-30",
+    "base": "medida de 1738 da Academia de Ciências de Paris",
+    "verificar": [
+     "1738",
+     "Academia de Ciências"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cn",
+   "q": "Quem mediu pela primeira vez a velocidade do som na água, em 1826?",
+   "o": [
+    "Daniel Colladon",
+    "Christian Doppler",
+    "Ernst Mach",
+    "Alexander Graham Bell"
+   ],
+   "a": 0,
+   "h": "Foi um físico suíço.",
+   "e": "O físico suíço Daniel Colladon mediu a velocidade do som na água em 1826. Ela é cerca de quatro vezes maior que no ar.",
+   "x": {
+    "1": "Doppler estudou a mudança da frequência com o movimento.",
+    "2": "Mach dá nome ao número que compara uma velocidade com a do som.",
+    "3": "Graham Bell é homenageado na unidade bel (e no decibel)."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-12-30",
+    "base": "medida de Colladon na água",
+    "verificar": [
+     "Colladon",
+     "1826"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cn",
+   "q": "No século XVII, os italianos Borelli e Viviani mediram a velocidade do som com a mesma técnica de Gassendi. Que valor encontraram?",
+   "o": [
+    "Cerca de 350 m/s, bem perto do valor real.",
+    "Cerca de 300 000 km/s, a velocidade da luz.",
+    "Cerca de 1450 m/s, a velocidade do som na água.",
+    "Cerca de 34 m/s."
+   ],
+   "a": 0,
+   "h": "Lembre que no ar o som anda cerca de 340 m/s.",
+   "e": "Borelli e Viviani encontraram cerca de 350 m/s, bem mais perto do real (343 m/s a 20 °C) que os 478 m/s de Gassendi.",
+   "x": {
+    "1": "Esse é o valor da velocidade da luz, muito maior que a do som.",
+    "2": "Esse é o valor na água, não no ar.",
+    "3": "34 m/s é dez vezes menor que a velocidade do som no ar."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/velocidade-do-som/",
+    "titulo": "Velocidade do som",
+    "conferido_em": "2026-12-30",
+    "base": "história das medidas da velocidade do som",
+    "verificar": [
+     "Gassendi",
+     "Viviani"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  }
+ ]
+}

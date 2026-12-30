@@ -1,0 +1,348 @@
+{
+ "quiz": "optica",
+ "questoes": [
+  {
+   "t": "rt",
+   "q": "Que fenômeno forma o arco-íris?",
+   "o": [
+    "A dispersão da luz do Sol nas gotas de chuva.",
+    "A reflexão da luz nas nuvens escuras.",
+    "A difração do som da chuva no ar.",
+    "A sombra das nuvens projetada no céu."
+   ],
+   "a": 0,
+   "h": "A luz branca é uma mistura de cores.",
+   "e": "As gotículas de água separam a luz branca do Sol nas cores do espectro, do vermelho ao violeta: é a dispersão da luz.",
+   "x": {
+    "1": "O arco-íris aparece quando a luz atravessa gotas de água, não quando reflete em nuvens escuras.",
+    "2": "O arco-íris é um fenômeno da luz, não do som.",
+    "3": "Sombra é falta de luz; o arco-íris mostra as cores da luz."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/dispersao-da-luz/",
+    "titulo": "Dispersão da luz",
+    "conferido_em": "2026-12-30",
+    "base": "arco-íris como exemplo de dispersão",
+    "verificar": [
+     "arco-íris",
+     "gotículas"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "rt",
+   "q": "Verdadeiro ou falso: a dispersão da luz num prisma acontece porque o índice de refração do vidro é um pouco diferente para cada cor.",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "h": "Se todas as cores desviassem igual, elas se separariam?",
+   "e": "Verdadeiro. O índice de refração varia com a frequência (a cor) da luz. Cada cor desvia um pouco diferente, e a luz branca se abre num leque de cores.",
+   "x": {
+    "1": "É verdadeiro: cada cor tem um índice de refração diferente, por isso cada uma desvia de um jeito."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/luz/",
+    "titulo": "Luz",
+    "conferido_em": "2026-12-30",
+    "base": "dispersão: índice de refração varia com a frequência",
+    "verificar": [
+     "Dispersão",
+     "índice de refração"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "vi",
+   "q": "Qual é a causa mais comum da miopia?",
+   "o": [
+    "Olho alongado: a imagem se forma antes da retina.",
+    "Olho curto: a imagem se forma depois da retina.",
+    "A perda de flexibilidade do cristalino com a idade.",
+    "A falta de luz no ambiente onde a pessoa lê."
+   ],
+   "a": 0,
+   "h": "Míope vê mal de longe.",
+   "e": "Na miopia o globo ocular é alongado (ou a córnea é muito curva), e a imagem de objetos distantes se forma antes da retina. A correção é com lente divergente.",
+   "x": {
+    "1": "Olho mais curto é o caso da hipermetropia.",
+    "2": "Perda de flexibilidade com a idade é a presbiopia.",
+    "3": "A miopia é um defeito do olho, não da iluminação."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/visao/miopia/",
+    "titulo": "Miopia",
+    "conferido_em": "2026-12-30",
+    "base": "alongamento do globo ocular e imagem antes da retina",
+    "verificar": [
+     "globo ocular",
+     "retina"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "vi",
+   "q": "Uma lente divergente tem distância focal de −0,25 m. Qual é a sua vergência (o \"grau\" dos óculos)?",
+   "o": [
+    "−4 di",
+    "−0,25 di",
+    "4 di",
+    "−2,5 di"
+   ],
+   "a": 0,
+   "h": "Vergência = 1 / f, com f em metros.",
+   "e": "V = 1 / f = 1 / (−0,25) = −4 di (dioptrias). O sinal negativo indica lente divergente, a que corrige a miopia.",
+   "x": {
+    "1": "Usou a própria distância focal; a vergência é 1 / f.",
+    "2": "Esqueceu o sinal: lente divergente tem vergência negativa.",
+    "3": "Errou a vírgula: 1 / 0,25 = 4."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/vergencia/",
+    "titulo": "Vergência",
+    "conferido_em": "2026-12-30",
+    "base": "vergência V = 1/f em dioptrias",
+    "verificar": [
+     "vergência",
+     "dioptria"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "f": "-0.25 m"
+    },
+    "expr": "1/f",
+    "expr2": "f**-1",
+    "unidade": "1/m",
+    "simbolo": "V",
+    "formula": "V = 1 / f"
+   }
+  },
+  {
+   "t": "cx",
+   "q": "Quem construiu o primeiro telescópio de reflexão, que usa um espelho no lugar da lente, em 1668?",
+   "o": [
+    "Isaac Newton",
+    "Galileu Galilei",
+    "Willebrord Snell",
+    "Benjamin Franklin"
+   ],
+   "a": 0,
+   "h": "O mesmo cientista da gravitação.",
+   "e": "Isaac Newton construiu o primeiro telescópio de reflexão, em 1668. Ele também estudou a decomposição da luz e a cor dos corpos.",
+   "x": {
+    "1": "Galileu aperfeiçoou o telescópio de lentes, não o de espelho.",
+    "2": "Snell é lembrado pela lei da refração.",
+    "3": "Franklin é lembrado pelo para-raios e pelas lentes bifocais."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/isaac-newton/",
+    "titulo": "Isaac Newton",
+    "conferido_em": "2026-12-30",
+    "base": "primeiro telescópio de reflexão (1668)",
+    "verificar": [
+     "telescópio de reflexão",
+     "1668"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cx",
+   "q": "Galileu aperfeiçoou o telescópio, chegando a um aumento de cerca de 30 vezes. Qual destas descobertas ele fez com ele?",
+   "o": [
+    "Os satélites de Júpiter.",
+    "A decomposição da luz branca num prisma.",
+    "A lei da refração.",
+    "O para-raios."
+   ],
+   "a": 0,
+   "h": "Ele apontou o telescópio para o céu.",
+   "e": "Com o telescópio aperfeiçoado, Galileu observou o relevo da Lua, as estrelas da Via Láctea, as fases de Vênus e os satélites de Júpiter.",
+   "x": {
+    "1": "A decomposição da luz foi estudada por Newton.",
+    "2": "A lei da refração leva o nome de Snell.",
+    "3": "O para-raios foi criado por Franklin."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/galileu-galilei/",
+    "titulo": "Galileu Galilei",
+    "conferido_em": "2026-12-30",
+    "base": "telescópio e descobertas astronômicas",
+    "verificar": [
+     "Júpiter",
+     "telescópio"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cx",
+   "q": "Verdadeiro ou falso: Galileu tentou medir a velocidade da luz, mas os equipamentos da época não conseguiram.",
+   "o": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "a": 0,
+   "h": "A luz é rápida demais para os instrumentos da época.",
+   "e": "Verdadeiro. Galileu tentou medir a velocidade da luz, mas os equipamentos que usou não foram capazes de fazer a medição.",
+   "x": {
+    "1": "É verdadeiro: a tentativa existiu, mas os equipamentos não eram capazes de medir algo tão rápido."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/galileu-galilei/",
+    "titulo": "Galileu Galilei",
+    "conferido_em": "2026-12-30",
+    "base": "tentativa de medir a velocidade da luz",
+    "verificar": [
+     "velocidade da luz",
+     "equipamentos"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cx",
+   "q": "Há relatos de que um filósofo grego da Antiguidade já usava a câmara escura para observar os astros. Quem?",
+   "o": [
+    "Aristóteles",
+    "Arquimedes",
+    "Pitágoras",
+    "Tales de Mileto"
+   ],
+   "a": 0,
+   "h": "Foi um filósofo muito famoso, aluno de Platão.",
+   "e": "Há relatos de que Aristóteles usava a câmara escura para observações astronômicas. Muito depois, no século XIX, ela deu origem à fotografia.",
+   "x": {
+    "1": "Arquimedes é lembrado pelo empuxo e pela alavanca, não pela câmara escura.",
+    "2": "O relato do uso da câmara escura para ver os astros é sobre Aristóteles.",
+    "3": "O relato do uso da câmara escura para ver os astros é sobre Aristóteles."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/camara-escura/",
+    "titulo": "Câmara escura",
+    "conferido_em": "2026-12-30",
+    "base": "história: Aristóteles e Ibn al-Haitham",
+    "verificar": [
+     "Aristóteles",
+     "câmara escura"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cx",
+   "q": "No século XI, que estudioso árabe usou a câmara escura para observar um eclipse solar?",
+   "o": [
+    "Ibn al-Haitham",
+    "Isaac Newton",
+    "Leonardo da Vinci",
+    "Galileu Galilei"
+   ],
+   "a": 0,
+   "h": "O nome é árabe.",
+   "e": "No século XI, o árabe Ibn al-Haitham citou a câmara escura como ajuda na observação de um eclipse solar.",
+   "x": {
+    "1": "Newton viveu no século XVII.",
+    "2": "Leonardo da Vinci escreveu sobre a câmara escura no Renascimento, séculos depois.",
+    "3": "Galileu viveu nos séculos XVI e XVII."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/camara-escura/",
+    "titulo": "Câmara escura",
+    "conferido_em": "2026-12-30",
+    "base": "Ibn al-Haitham e o eclipse",
+    "verificar": [
+     "Ibn al-Haitham",
+     "eclipse"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "cx",
+   "q": "Que invenção ligada à visão é atribuída a Benjamin Franklin?",
+   "o": [
+    "As lentes bifocais.",
+    "As lentes de contato macias.",
+    "O microscópio composto.",
+    "A câmera fotográfica digital."
+   ],
+   "a": 0,
+   "h": "Uma lente com duas partes.",
+   "e": "Conta-se que Franklin teve a ideia das lentes bifocais ao ler no campo: queria ver de perto e de longe sem trocar de óculos.",
+   "x": {
+    "1": "A Franklin são atribuídas as lentes bifocais, não as de contato.",
+    "2": "A Franklin são atribuídas as lentes bifocais, não o microscópio.",
+    "3": "A câmera fotográfica surgiu da câmara escura, no século XIX."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/benjamin-franklin/",
+    "titulo": "Benjamin Franklin",
+    "conferido_em": "2026-12-30",
+    "base": "invenção das lentes bifocais",
+    "verificar": [
+     "bifocais",
+     "perto"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  }
+ ]
+}

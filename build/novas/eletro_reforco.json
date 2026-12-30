@@ -1,0 +1,107 @@
+{
+ "quiz": "eletro",
+ "questoes": [
+  {
+   "t": "ce",
+   "q": "Num dia de tempestade, Benjamin Franklin empinou uma pipa. O que ele mostrou com isso?",
+   "o": [
+    "Que o raio pode ser conduzido até o solo sem estragos.",
+    "Que os raios só caem em lugares muito altos e secos.",
+    "Que a carga da pipa vinha do atrito com o ar seco.",
+    "Que o som do trovão chega antes do relâmpago."
+   ],
+   "a": 0,
+   "h": "Pense na invenção mais famosa dele.",
+   "e": "Com a pipa, Franklin mostrou que os raios podem ser atraídos, conduzidos por um meio e neutralizados sem destruição. Disso veio o para-raios.",
+   "x": {
+    "1": "O experimento não tratou do lugar onde os raios caem.",
+    "2": "A carga veio da nuvem de tempestade, não do atrito da pipa com o ar.",
+    "3": "O som do trovão chega depois da luz do relâmpago."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/benjamin-franklin/",
+    "titulo": "Benjamin Franklin",
+    "conferido_em": "2026-12-30",
+    "base": "experimento da pipa e o para-raios",
+    "verificar": [
+     "pipa",
+     "para-raios"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "di",
+   "q": "Por que a ponta de um para-raios é pontiaguda?",
+   "o": [
+    "Porque a carga se concentra mais nas pontas.",
+    "Porque a ponta deixa a haste mais leve e barata.",
+    "Porque a ponta isola a casa da descarga do raio.",
+    "Porque o metal pontudo não conduz a corrente."
+   ],
+   "a": 0,
+   "h": "Onde a carga se acumula mais num condutor?",
+   "e": "Num condutor, a densidade de carga é maior nas regiões pontiagudas (poder das pontas). Por isso a ponta do para-raios oferece caminho ao raio, que desce pelos cabos até o solo.",
+   "x": {
+    "1": "O formato não tem a ver com o peso.",
+    "2": "A ponta não isola: ela oferece o caminho para a descarga até o solo.",
+    "3": "O para-raios é de metal justamente para conduzir."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/para-raio/",
+    "titulo": "Para-raio",
+    "conferido_em": "2026-12-30",
+    "base": "haste pontiaguda ligada ao solo",
+    "verificar": [
+     "pontiaguda",
+     "solo"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "di",
+   "q": "Num condutor carregado e em equilíbrio, onde ficam as cargas em excesso?",
+   "o": [
+    "Na superfície externa.",
+    "Espalhadas igualmente por todo o volume.",
+    "Concentradas no centro.",
+    "Só na parte de baixo, por causa da gravidade."
+   ],
+   "a": 0,
+   "h": "Cargas iguais se afastam o máximo que podem.",
+   "e": "As cargas em excesso se repelem e vão para a superfície externa do condutor. Por isso o campo elétrico no interior é nulo, como na gaiola de Faraday.",
+   "x": {
+    "1": "As cargas iguais se repelem e se afastam ao máximo, até a superfície.",
+    "2": "O centro é o lugar mais longe da superfície: as cargas não ficam lá.",
+    "3": "A gravidade quase não age sobre as cargas; quem manda é a repulsão."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/gaiola-de-faraday/",
+    "titulo": "Gaiola de Faraday",
+    "conferido_em": "2026-12-30",
+    "base": "cargas na superfície e campo nulo no interior",
+    "verificar": [
+     "superfície",
+     "campo elétrico"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  }
+ ]
+}

@@ -1,0 +1,515 @@
+{
+ "quiz": "mec",
+ "questoes": [
+  {
+   "t": "mu",
+   "q": "Um trem anda em movimento uniforme a 108 km/h. Que distância ele percorre em 10 s?",
+   "o": [
+    "300 m",
+    "1080 m",
+    "30 m",
+    "10,8 m"
+   ],
+   "a": 0,
+   "h": "Passe km/h para m/s (÷ 3,6).",
+   "e": "108 km/h ÷ 3,6 = 30 m/s. d = v · t = 30 · 10 = 300 m.",
+   "x": {
+    "1": "Usou 108 sem passar para m/s.",
+    "2": "30 m é o que ele anda em 1 s.",
+    "3": "Dividiu 108 por 10 sem converter a velocidade."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-uniforme/",
+    "titulo": "Movimento uniforme",
+    "conferido_em": "2026-12-30",
+    "base": "função horária do movimento uniforme",
+    "verificar": [
+     "movimento uniforme",
+     "velocidade"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "v": "108 km/h",
+     "t": "10 s"
+    },
+    "expr": "v*t",
+    "expr2": "t*v",
+    "unidade": "m",
+    "simbolo": "d",
+    "formula": "d = v · t"
+   }
+  },
+  {
+   "t": "mu",
+   "q": "No movimento uniforme, como é o gráfico da velocidade em função do tempo?",
+   "o": [
+    "Uma reta horizontal.",
+    "Uma reta inclinada, subindo.",
+    "Uma parábola com a boca para cima.",
+    "Uma reta que sai da origem."
+   ],
+   "a": 0,
+   "h": "A velocidade muda ou não muda?",
+   "e": "No movimento uniforme a velocidade é constante, então o gráfico v × t é uma reta horizontal.",
+   "x": {
+    "1": "Reta subindo seria velocidade aumentando, como no MUV.",
+    "2": "Parábola aparece no gráfico s × t do MUV.",
+    "3": "Reta saindo da origem seria velocidade crescendo a partir de zero."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-uniforme/",
+    "titulo": "Movimento uniforme",
+    "conferido_em": "2026-12-30",
+    "base": "velocidade constante no MU",
+    "verificar": [
+     "constante",
+     "gráfico"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "gráfico simples, já descrito no texto"
+   }
+  },
+  {
+   "t": "ql",
+   "q": "Uma pedra é solta do repouso do alto de um penhasco de 80 m. Com g = 10 m/s² e sem resistência do ar, quanto tempo ela leva para chegar ao chão?",
+   "o": [
+    "4 s",
+    "8 s",
+    "16 s",
+    "2,8 s"
+   ],
+   "a": 0,
+   "h": "Use h = g · t² / 2.",
+   "e": "h = g · t² / 2, então t = √(2 · h / g) = √(2 · 80 / 10) = √16 = 4 s.",
+   "x": {
+    "1": "Fez 80 / 10 e esqueceu a raiz e o 2.",
+    "2": "Fez 2 · 80 / 10 e não tirou a raiz.",
+    "3": "Esqueceu o 2 de h = g · t² / 2: √(80 / 10)."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/queda-livre/",
+    "titulo": "Queda livre",
+    "conferido_em": "2026-12-30",
+    "base": "equação da queda livre",
+    "verificar": [
+     "queda livre",
+     "aceleração da gravidade"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "h": "80 m",
+     "g": "10 m/s^2"
+    },
+    "expr": "sqrt(2*h/g)",
+    "expr2": "(2*h/g)**0.5",
+    "unidade": "s",
+    "simbolo": "t",
+    "formula": "t = √(2h / g)"
+   }
+  },
+  {
+   "t": "lo",
+   "q": "Uma bola sai do alto de um muro de 45 m com velocidade horizontal de 10 m/s. Com g = 10 m/s² e sem resistência do ar, a que distância da base do muro ela cai?",
+   "o": [
+    "30 m",
+    "45 m",
+    "90 m",
+    "10 m"
+   ],
+   "a": 0,
+   "h": "Ache o tempo de queda e use x = v · t.",
+   "e": "Tempo de queda: t = √(2 · 45 / 10) = √9 = 3 s. Na horizontal: x = 10 · 3 = 30 m.",
+   "x": {
+    "1": "45 m é a altura do muro, não o alcance.",
+    "2": "Usou t = 9 s: esqueceu de tirar a raiz.",
+    "3": "10 m é o que ela anda em 1 s."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/lancamento-horizontal/",
+    "titulo": "Lançamento horizontal",
+    "conferido_em": "2026-12-30",
+    "base": "queda livre na vertical e movimento uniforme na horizontal",
+    "verificar": [
+     "horizontal",
+     "queda livre"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "h": "45 m",
+     "v": "10 m/s",
+     "g": "10 m/s^2"
+    },
+    "expr": "v*sqrt(2*h/g)",
+    "expr2": "v*(2*h/g)**0.5",
+    "unidade": "m",
+    "simbolo": "x",
+    "formula": "x = v · √(2h / g)"
+   }
+  },
+  {
+   "t": "lo",
+   "q": "No lançamento horizontal, sem resistência do ar, que movimentos a bola faz ao mesmo tempo?",
+   "o": [
+    "Uniforme na horizontal e queda livre (MUV) na vertical.",
+    "Uniforme nas duas direções.",
+    "Queda livre nas duas direções.",
+    "Acelerado na horizontal e uniforme na vertical."
+   ],
+   "a": 0,
+   "h": "A gravidade puxa em que direção?",
+   "e": "Na horizontal não há aceleração: movimento uniforme. Na vertical a gravidade age: queda livre, um MUV. Os dois acontecem juntos.",
+   "x": {
+    "1": "Na vertical a gravidade acelera a bola.",
+    "2": "Na horizontal não há força, então a velocidade horizontal não muda.",
+    "3": "Está trocado: a aceleração é só na vertical."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/lancamento-horizontal/",
+    "titulo": "Lançamento horizontal",
+    "conferido_em": "2026-12-30",
+    "base": "composição de movimentos",
+    "verificar": [
+     "queda livre",
+     "movimento uniforme"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "já há cenas de lançamento no assunto"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Um carro faz uma curva circular com velocidade de módulo constante. Qual é a direção da força resultante sobre ele?",
+   "o": [
+    "Para o centro da curva (força centrípeta).",
+    "Para fora da curva.",
+    "Para a frente, na direção da velocidade.",
+    "Não há força resultante, pois o velocímetro não muda."
+   ],
+   "a": 0,
+   "h": "A direção da velocidade está mudando.",
+   "e": "No movimento circular uniforme a única aceleração é a centrípeta, que aponta para o centro. Pela 2ª lei de Newton, a força resultante também aponta para o centro.",
+   "x": {
+    "1": "A tendência de \"ir para fora\" é a inércia, não uma força para fora.",
+    "2": "Uma força para a frente aumentaria o módulo da velocidade.",
+    "3": "A direção da velocidade muda, então há aceleração e força resultante."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-circular/",
+    "titulo": "Movimento circular",
+    "conferido_em": "2026-12-30",
+    "base": "aceleração centrípeta no MCU",
+    "verificar": [
+     "centrípeta",
+     "centro da trajetória"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "A roda de uma bicicleta tem raio de 0,5 m e dá uma volta por segundo. Qual é a velocidade de um ponto da borda? (use π ≈ 3)",
+   "o": [
+    "3 m/s",
+    "1,5 m/s",
+    "6 m/s",
+    "0,5 m/s"
+   ],
+   "a": 0,
+   "h": "Use v = 2 · π · R / T.",
+   "e": "Numa volta o ponto anda 2 · π · R = 2 · 3 · 0,5 = 3 m, em 1 s. v = 3 / 1 = 3 m/s.",
+   "x": {
+    "1": "Usou π · R em vez de 2 · π · R.",
+    "2": "Usou o diâmetro no lugar do raio em 2 · π · R.",
+    "3": "0,5 m é o raio, não a velocidade."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/movimento-circular/",
+    "titulo": "Movimento circular",
+    "conferido_em": "2026-12-30",
+    "base": "velocidade no MCU, v = 2πR/T",
+    "verificar": [
+     "período",
+     "velocidade"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "R": "0.5 m",
+     "T": "1 s",
+     "pi": "3"
+    },
+    "expr": "2*pi*R/T",
+    "expr2": "pi*(2*R)/T",
+    "unidade": "m/s",
+    "simbolo": "v",
+    "formula": "v = 2πR / T"
+   }
+  },
+  {
+   "t": "at",
+   "q": "Um bloco de 4 kg é puxado sobre um piso horizontal por uma força de 30 N. O coeficiente de atrito cinético é 0,5. Com g = 10 m/s², qual é a aceleração do bloco?",
+   "o": [
+    "2,5 m/s²",
+    "7,5 m/s²",
+    "12,5 m/s²",
+    "5 m/s²"
+   ],
+   "a": 0,
+   "h": "O atrito se opõe ao movimento.",
+   "e": "Atrito: μ · m · g = 0,5 · 4 · 10 = 20 N. Resultante: 30 − 20 = 10 N. a = 10 / 4 = 2,5 m/s².",
+   "x": {
+    "1": "Ignorou o atrito: 30 / 4.",
+    "2": "Somou o atrito à força: (30 + 20) / 4.",
+    "3": "5 m/s² é só o atrito dividido pela massa (20 / 4)."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/forca-de-atrito/",
+    "titulo": "Força de atrito",
+    "conferido_em": "2026-12-30",
+    "base": "atrito cinético F = μ·N",
+    "verificar": [
+     "atrito cinético",
+     "coeficiente"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "m": "4 kg",
+     "F": "30 N",
+     "mu": "0.5",
+     "g": "10 m/s^2"
+    },
+    "expr": "(F - mu*m*g)/m",
+    "expr2": "F/m - mu*g",
+    "unidade": "m/s^2",
+    "simbolo": "a",
+    "formula": "a = (F − μ · m · g) / m"
+   }
+  },
+  {
+   "t": "tb",
+   "q": "Um livro de 2 kg cai de uma prateleira a 1,5 m do chão. Com g = 10 m/s², qual é o trabalho do peso na queda?",
+   "o": [
+    "30 J",
+    "3 J",
+    "20 J",
+    "300 J"
+   ],
+   "a": 0,
+   "h": "Trabalho do peso = m · g · h.",
+   "e": "O trabalho do peso é m · g · h = 2 · 10 · 1,5 = 30 J (positivo, porque o peso aponta no sentido da queda).",
+   "x": {
+    "1": "Esqueceu o g: 2 · 1,5.",
+    "2": "20 N é o peso; falta multiplicar pela altura.",
+    "3": "Errou a vírgula: 2 · 10 · 15."
+   },
+   "n": 1,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/trabalho-na-fisica/",
+    "titulo": "Trabalho na Física",
+    "conferido_em": "2026-12-30",
+    "base": "trabalho da força peso",
+    "verificar": [
+     "trabalho",
+     "peso"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "m": "2 kg",
+     "g": "10 m/s^2",
+     "h": "1.5 m"
+    },
+    "expr": "m*g*h",
+    "expr2": "m*h*g",
+    "unidade": "J",
+    "simbolo": "τ",
+    "formula": "τ = m · g · h"
+   }
+  },
+  {
+   "t": "tb",
+   "q": "Um motor de 1500 W funciona durante 2 minutos. Quanto trabalho ele realiza nesse tempo?",
+   "o": [
+    "180 000 J",
+    "3000 J",
+    "750 J",
+    "12,5 J"
+   ],
+   "a": 0,
+   "h": "Passe o tempo para segundos.",
+   "e": "Como a potência é o trabalho por segundo, τ = P · t = 1500 · 120 = 180 000 J (2 min = 120 s).",
+   "x": {
+    "1": "Usou 2 s em vez de 120 s.",
+    "2": "Dividiu 1500 por 2.",
+    "3": "Dividiu 1500 por 120."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/potencia/",
+    "titulo": "Potência",
+    "conferido_em": "2026-12-30",
+    "base": "potência como trabalho por tempo",
+    "verificar": [
+     "potência",
+     "watt"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "P": "1500 W",
+     "t": "2 min"
+    },
+    "expr": "P*t",
+    "expr2": "t*P",
+    "unidade": "J",
+    "simbolo": "τ",
+    "formula": "τ = P · t"
+   }
+  },
+  {
+   "t": "qm",
+   "q": "Um carrinho de 3 kg passa de 2 m/s para 8 m/s. Qual é o impulso da força resultante sobre ele?",
+   "o": [
+    "18 N·s",
+    "30 N·s",
+    "24 N·s",
+    "6 N·s"
+   ],
+   "a": 0,
+   "h": "Impulso = Q final − Q inicial.",
+   "e": "Impulso = variação da quantidade de movimento: I = m · (v − v₀) = 3 · (8 − 2) = 18 N·s.",
+   "x": {
+    "1": "Somou as velocidades: 3 · (8 + 2).",
+    "2": "Usou só a velocidade final: 3 · 8.",
+    "3": "6 m/s é a variação da velocidade, sem a massa."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "Toda Matéria",
+    "url": "https://www.todamateria.com.br/impulso/",
+    "titulo": "Impulso",
+    "conferido_em": "2026-12-30",
+    "base": "teorema do impulso",
+    "verificar": [
+     "impulso",
+     "variação"
+    ]
+   },
+   "animacao": {
+    "decisao": "molde",
+    "molde": "generico"
+   },
+   "c": 1,
+   "calc": {
+    "vars": {
+     "m": "3 kg",
+     "v1": "2 m/s",
+     "v2": "8 m/s"
+    },
+    "expr": "m*(v2-v1)",
+    "expr2": "m*v2-m*v1",
+    "unidade": "N*s",
+    "simbolo": "I",
+    "formula": "I = m · (v − v₀)"
+   }
+  },
+  {
+   "t": "gv",
+   "q": "Se as massas de dois corpos forem ambas dobradas, mantendo a mesma distância, o que acontece com a força gravitacional entre eles?",
+   "o": [
+    "Fica 4 vezes maior.",
+    "Fica 2 vezes maior.",
+    "Não muda.",
+    "Fica 4 vezes menor."
+   ],
+   "a": 0,
+   "h": "Olhe o produto m₁ · m₂.",
+   "e": "F = G · m₁ · m₂ / d². A força é proporcional ao produto das massas: dobrando as duas, o produto fica 2 · 2 = 4 vezes maior.",
+   "x": {
+    "1": "Cada massa dobra a força: 2 · 2 = 4, não 2.",
+    "2": "A força depende das massas: se elas mudam, a força muda.",
+    "3": "A força diminuiria se a distância aumentasse, não as massas."
+   },
+   "n": 2,
+   "fonte": {
+    "site": "InfoEscola",
+    "url": "https://www.infoescola.com/fisica/lei-da-gravitacao-universal/",
+    "titulo": "Lei da gravitação universal",
+    "conferido_em": "2026-12-30",
+    "base": "força proporcional ao produto das massas",
+    "verificar": [
+     "massas",
+     "proporcional"
+    ]
+   },
+   "animacao": {
+    "decisao": "nao_aplica",
+    "motivo": "conceito sem processo para animar"
+   }
+  }
+ ]
+}

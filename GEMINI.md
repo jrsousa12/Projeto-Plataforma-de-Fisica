@@ -23,7 +23,7 @@ Este projeto prioriza a economia de contexto e tokens. Toda interação deve seg
     4. ~~Conversor de Word (docx) e PDF + imagens~~ (feito em 25/12/2026: `build/converter.py`; o catálogo de peças segue no item 5).
     5. ~~Peça de gráfico com eixos no kit e motor~~ (feito em 29/12/2026: `N.escala/N.eixos/N.traco` no kit, `build/grafico.py`); falta redesenhar as imagens `[redesenhar]` quando o dono trouxer um Word com gráficos.
     6. Absorver o app Ondulatória (`jrsousa12/App-Ondulat-ria`): ~~etapas 1 a 5 (questões, textos para ler, tipos novos, laboratório com 6 abas, hoje dentro do LAB `app-lab-*.js`, opcionais decididos)~~ (10/12/2026); `t_lab.py` passou (10/12/2026); falta só revisar os avisos da etapa 1 (`NOTAS.md`).
-    7. App de estudo (plano guardado em `build/IDEIAS.md`, "App de estudo", 8 itens do app de Matemática): item 1 (lição em telas) feito em Eletrodinâmica com as 10 lições; itens 2 (página do tema), 3 (missão do dia), 4 (revisão espaçada), 5 (ajuda no erro) e 6 (missão extra = reforço automático) em todos os assuntos; item 7 (fichas de fórmulas, colinha, busca e glossário) feito (29/12/2026); item 8 (véspera da prova) feito (30/12/2026); plano de 8 itens completo; lições e glossário também em Eletrostática (7 temas), Mecânica (11 temas), Termologia (5 temas), Óptica (7 temas) e Fluidos (6 temas) (30/12/2026); falta o dono testar no celular e revisar no Gemini; próximo assunto com lições: Ondulatória (o último).
+    7. App de estudo (plano guardado em `build/IDEIAS.md`, "App de estudo", 8 itens do app de Matemática): item 1 (lição em telas) feito em Eletrodinâmica com as 10 lições; itens 2 (página do tema), 3 (missão do dia), 4 (revisão espaçada), 5 (ajuda no erro) e 6 (missão extra = reforço automático) em todos os assuntos; item 7 (fichas de fórmulas, colinha, busca e glossário) feito (29/12/2026); item 8 (véspera da prova) feito (30/12/2026); plano de 8 itens completo; lições e glossário também em Eletrostática (7 temas), Mecânica (11 temas), Termologia (5 temas), Óptica (7 temas), Fluidos (6 temas) e Ondulatória (10 temas) (30/12/2026): todos os assuntos têm lições e glossário; todo tema tem 8+ questões (46 novas, 30/12/2026); falta o dono testar no celular e revisar no Gemini.
     - Só o dono: atualizar o endereço do `origin` (`Projeto-Plataforma-de-Fisica`) e, no Claude Code, rodar `/fewer-permission-prompts`.
   - Animações: antes de criar ou editar, ler `build/GEMINI.md` (molde → reaproveitar → kit `figuras-anim-kit.js`; nunca recopiar peças).
   - `sw.js` (versão) e a tabela do README são gerados por `build/versao.py` e `build/gerar_readme.py`; não editar à mão.
@@ -113,16 +113,11 @@ Nunca prossiga editando um arquivo acima do limite sem antes **perguntar** se o 
 - **Commit publicado**: `b137a52` (38 arquivos, `main` → `origin/main`).
 - **Tela inicial vazia corrigida (23/12/2026, Claude Code)**: `estilo-abas.css` escondia todo `.tab-content` (a lista de assuntos e o resultado sumiam). Agora os blocos não escondem nada (`display: contents`); quem mostra telas continua sendo o `openOnly` do `script.js`. (`app-navegacao.js` saiu na junção com o visual novo, 24/12/2026: navegação só pela barra de 4 abas.) `app-escolha.js`: voltaram `BancoExtra.registrar` e `ls("pal")`, saiu a mensagem falsa "Quiz desconhecido". `package.json` sem `"type": "module"` (quebrava `build/*.py` e `tudo.sh`); `validar-banco.js` voltou a `require`. Teste: `build/t_abas.py`.
 
-### Plano — o que falta fazer (em ordem)
+### Plano de 23/12 — situação (30/12/2026)
 
-1. **Verificar o bug corrigido**: limpar cache do navegador e testar `http://localhost:8000/?q=mec` para confirmar que o quiz carrega direto (não fica na tela de escolha).
-2. **Criar testes Vitest** para módulos sem cobertura: `nuvem.js`, `quizzes.js`, `sw.js`, `app-escolha.js`, `editor.js`, todos `app-lab-*` (13 módulos).
-3. **Fechar cobertura parcial**: `app-telas.js` (68.88%), `app-perfil.js` (98.96%), `app-relatorio.js` (92%).
-4. **Migrar `t_*.py` prioritários para Vitest**; manter `t_novas.py` e `t_questao.py`.
-5. **Atualizar `GEMINI.md`**: rodar `python3 build/gerar_gemini.py` (gera do `GEMINI.md`).
-6. **Validar README**: rodar `python3 build/gerar_readme.py --verificar`.
-7. **Rodar `npm test`**: garantir que nenhum teste quebrou (522+ testes).
-8. **Atualizar `NOTAS.md`** com decisões tomadas nesta sessão.
+- Feito: testes Vitest de `nuvem.js`, `quizzes.js`, `sw.js`, `app-escolha.js`, `editor.js` e `app-lab-*`; `app-telas.js`, `app-perfil.js` e `app-relatorio.js` com 100% das linhas; contas puras da véspera e da revisão espaçada no Vitest (`tests/unit/vespera-espacada.test.ts`); `GEMINI.md`, README e `npm test` em dia.
+- Falta só o dono: testar `?q=mec` no navegador (item 1).
+- Retomar a rodada guarda os números sorteados da questão atual (`gq` na sessão, `script.js`): `t_sessao.py` deixou de falhar.
 
 ## 8. Motores e Automações
 
@@ -158,7 +153,7 @@ Motor = script que faz o trabalho pesado e devolve só um resumo curto. Criar qu
 - **Revisão espaçada**: `app-espacada.js` (`Espacada`; fila `eletriz:revisao` = {id: [etapa, "AAAA-MM-DD"]}, etapas 1/3/7/21 dias; `Perfil.registrar` chama `Espacada.registrar`; caderno `<prefixo>book` entra uma vez, `<prefixo>revsem`); "Revisão de hoje" (até 10 vencidas) no cartão da missão; teste `t_espacada.py`. Não confundir com `app-revisao.js` (botão Anterior do modo estudo).
 - **Missão do dia**: `app-missao.js` (cartão `#missao` no alto do assunto; `Missao.planejar` = conta pura: tema do dia = 1º não dominado, 6 do tema pela curva de dificuldade `q.n` + até 2 revisões nas posições 3 e 6; feita em `<prefixo>missao`; o `finish` do `script.js` chama `Missao.terminou(order)`); teste `t_missao.py`.
 - **Página do tema**: `app-tema.js` (botão `#licopen` "Temas" em "Para estudar": lista dos temas com domínio Começando/Aprendendo/Quase lá/Dominado = acerto nas respostas do tema, `Tema.nivel`; página com Aprender, Lembrar = resumo da lição, Treinar = 5 questões); usa o painel `#licao` (`Licao.ui`); teste `t_tema.py`.
-- **Lições em telas**: `app-licao.js` (aberta pelo Aprender da página do tema; telas ideia/exemplo/atenção/guiado/fim; feitas em `<prefixo>licoes`; "Praticar este tema") + conteúdo `licao-<quiz>.js` (hoje `edin`, `eletro`, `mec`, `termo`, `optica` e `fluidos`; `window.LICOES.<quiz>`, escrito à mão, física conferida e `fonte` anotada; registrar em `quizzes.js`) + `estilo-licao.css`; figura de lição: `grafico.py --chave NOME`; teste e conferência do conteúdo em `t_licao.py`.
+- **Lições em telas**: `app-licao.js` (aberta pelo Aprender da página do tema; telas ideia/exemplo/atenção/guiado/fim; feitas em `<prefixo>licoes`; "Praticar este tema") + conteúdo `licao-<quiz>.js` (todos os assuntos: `edin`, `eletro`, `mec`, `termo`, `optica`, `fluidos` e `onda`; `window.LICOES.<quiz>`, escrito à mão, física conferida e `fonte` anotada; registrar em `quizzes.js`) + `estilo-licao.css`; figura de lição: `grafico.py --chave NOME`; teste e conferência do conteúdo em `t_licao.py`.
 - **Gráficos estáticos**: `python3 build/grafico.py ID desc.json` (descrição curta → `FIG["graf_<ID>"]` ligada à questão; `--conferir` só confere); dados em `figuras-grafico-dados.js` (gerado), desenho em `figuras-grafico.js`; partes em `build/grafico_dados.py`; teste `t_grafico.py`.
 - **Extrator**: `node build/dump_banco.js` (bancos em JSON); `build/lista_quizzes.py`.
 - **Correção em lote**: `build/eqaudit.js`, `build/eqcheck.js`, `build/corrigir_eq.py` (frações).

@@ -1731,5 +1731,194 @@ window.AN_AUTO=/*AUTO:BEGIN*/[
 "formula": "icc = ε / r",
 "subst": "icc = 12 / 0,5",
 "resultado": "icc = 24 A"
+},
+{
+"key": "calc_d074",
+"alt": "Resolução animada: Três lâmpadas iguais, de 4 Ω cada, são ligadas em série a uma bateria de 12 V. Qual é a corrente no circuito?",
+"molde": "generico",
+"vars": [
+"R = 4 ohm",
+"U = 12 V"
+],
+"formula": "i = U / (R + R + R)",
+"subst": "i = 12 / (3 · 4)",
+"resultado": "i = 1 A"
+},
+{
+"key": "calc_d075",
+"alt": "Resolução animada: Duas lâmpadas de 4 Ω, ligadas lado a lado (em paralelo), recebem a corrente que antes passa por um resistor de 2 Ω. Quanto vale a resistênci",
+"molde": "generico",
+"vars": [
+"R1 = 2 ohm",
+"R2 = 4 ohm"
+],
+"formula": "Req = R₁ + (R₂ · R₂) / (R₂ + R₂)",
+"subst": "Req = 2 + 4 · 4 / (4 + 4)",
+"resultado": "Req = 4 ohm"
+},
+{
+"key": "calc_d076",
+"alt": "Resolução animada: Dois ramos estão em paralelo: um tem resistores de 2 Ω e 4 Ω em série; o outro tem um resistor de 3 Ω. Qual é a resistência equivalente?",
+"molde": "generico",
+"vars": [
+"Ra = 2 ohm",
+"Rb = 4 ohm",
+"Rc = 3 ohm"
+],
+"formula": "Req = (Ra + Rb) · Rc / (Ra + Rb + Rc)",
+"subst": "Req = (2 + 4) · 3 / (2 + 4 + 3)",
+"resultado": "Req = 2 ohm"
+},
+{
+"key": "calc_d077",
+"alt": "Resolução animada: Um resistor de 6 Ω está em série com um par de resistores em paralelo, de 12 Ω e 6 Ω. O conjunto é ligado a 20 V. Qual é a corrente fornecid",
+"molde": "generico",
+"vars": [
+"R1 = 6 ohm",
+"R2 = 12 ohm",
+"R3 = 6 ohm",
+"U = 20 V"
+],
+"formula": "i = U / Req",
+"subst": "i = 20 / (6 + 12 · 6 / (12 + 6))",
+"resultado": "i = 2 A"
+},
+{
+"key": "calc_d081",
+"alt": "Resolução animada: Uma bateria tem força eletromotriz de 9 V e resistência interna de 0,5 Ω. Quando fornece 2 A, qual é a tensão entre seus terminais?",
+"molde": "generico",
+"vars": [
+"E = 9 V",
+"r = 0,5 ohm",
+"i = 2 A"
+],
+"formula": "U = E − r · i",
+"subst": "U = 9 − 0,5 · 2",
+"resultado": "U = 8 V"
+},
+{
+"key": "calc_m077",
+"alt": "Resolução animada: Um trem anda em movimento uniforme a 108 km/h. Que distância ele percorre em 10 s?",
+"molde": "generico",
+"vars": [
+"v = 108 km/h",
+"t = 10 s"
+],
+"formula": "d = v · t",
+"subst": "d = 108 · 10",
+"resultado": "d = 300 m"
+},
+{
+"key": "calc_m079",
+"alt": "Resolução animada: Uma pedra é solta do repouso do alto de um penhasco de 80 m. Com g = 10 m/s² e sem resistência do ar, quanto tempo ela leva para chegar ao c",
+"molde": "generico",
+"vars": [
+"h = 80 m",
+"g = 10 m/s^2"
+],
+"formula": "t = √(2h / g)",
+"subst": "t = √(2 · 80 / 10)",
+"resultado": "t = 4 s"
+},
+{
+"key": "calc_m080",
+"alt": "Resolução animada: Uma bola sai do alto de um muro de 45 m com velocidade horizontal de 10 m/s. Com g = 10 m/s² e sem resistência do ar, a que distância da bas",
+"molde": "generico",
+"vars": [
+"h = 45 m",
+"v = 10 m/s",
+"g = 10 m/s^2"
+],
+"formula": "x = v · √(2h / g)",
+"subst": "x = 10 · √(2 · 45 / 10)",
+"resultado": "x = 30 m"
+},
+{
+"key": "calc_m083",
+"alt": "Resolução animada: A roda de uma bicicleta tem raio de 0,5 m e dá uma volta por segundo. Qual é a velocidade de um ponto da borda? (use π ≈ 3)",
+"molde": "generico",
+"vars": [
+"R = 0,5 m",
+"T = 1 s",
+"pi = 3"
+],
+"formula": "v = 2πR / T",
+"subst": "v = 2 · 3 · 0,5 / 1",
+"resultado": "v = 3 m/s"
+},
+{
+"key": "calc_m084",
+"alt": "Resolução animada: Um bloco de 4 kg é puxado sobre um piso horizontal por uma força de 30 N. O coeficiente de atrito cinético é 0,5. Com g = 10 m/s², qual é a ",
+"molde": "generico",
+"vars": [
+"m = 4 kg",
+"F = 30 N",
+"mu = 0,5",
+"g = 10 m/s^2"
+],
+"formula": "a = (F − μ · m · g) / m",
+"subst": "a = (30 − 0,5 · 4 · 10) / 4",
+"resultado": "a = 2,5 m/s^2"
+},
+{
+"key": "calc_m085",
+"alt": "Resolução animada: Um livro de 2 kg cai de uma prateleira a 1,5 m do chão. Com g = 10 m/s², qual é o trabalho do peso na queda?",
+"molde": "generico",
+"vars": [
+"m = 2 kg",
+"g = 10 m/s^2",
+"h = 1,5 m"
+],
+"formula": "τ = m · g · h",
+"subst": "τ = 2 · 10 · 1,5",
+"resultado": "τ = 30 J"
+},
+{
+"key": "calc_m086",
+"alt": "Resolução animada: Um motor de 1500 W funciona durante 2 minutos. Quanto trabalho ele realiza nesse tempo?",
+"molde": "generico",
+"vars": [
+"P = 1500 W",
+"t = 2 min"
+],
+"formula": "τ = P · t",
+"subst": "τ = 1500 · 2",
+"resultado": "τ = 1,8·10⁵ J"
+},
+{
+"key": "calc_m087",
+"alt": "Resolução animada: Um carrinho de 3 kg passa de 2 m/s para 8 m/s. Qual é o impulso da força resultante sobre ele?",
+"molde": "generico",
+"vars": [
+"m = 3 kg",
+"v1 = 2 m/s",
+"v2 = 8 m/s"
+],
+"formula": "I = m · (v − v₀)",
+"subst": "I = 3 · (8 − 2)",
+"resultado": "I = 18 N*s"
+},
+{
+"key": "calc_o188",
+"alt": "Resolução animada: Numa corda, os nós vizinhos de uma onda estacionária ficam a 20 cm uns dos outros, e a frequência é 50 Hz. Qual é a velocidade das ondas na ",
+"molde": "generico",
+"vars": [
+"d = 20 cm",
+"f = 50 Hz"
+],
+"formula": "v = 2d · f",
+"subst": "v = 2 · 20 · 50",
+"resultado": "v = 20 m/s"
+},
+{
+"key": "calc_p063",
+"alt": "Resolução animada: Uma lente divergente tem distância focal de −0,25 m. Qual é a sua vergência (o \"grau\" dos óculos)?",
+"molde": "generico",
+"vars": [
+"f = -0,25 m"
+],
+"formula": "V = 1 / f",
+"subst": "V = 1 / −0,25",
+"resultado": "V = −4 1/m"
 }
 ]/*AUTO:END*/;
