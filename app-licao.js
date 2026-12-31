@@ -54,6 +54,7 @@
   /* sai para a rodada de treino sem voltar no histórico (a tela de baixo muda pelo endereço) */
   function sair() {
     try { if (history.state && history.state.licao) history.replaceState(null, "", location.href); } catch (e) {}
+    focoFim = null; /* vai para a rodada: o destino do foco não pode "vazar" para a próxima lição */
     painel().hidden = true; inerte(false); pintarBotao(); if (atual && atual.aoFechar) atual.aoFechar(true);
   }
   function fechar() {

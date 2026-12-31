@@ -31,6 +31,7 @@ with sync_playwright() as p:
     pg.click('#passprox'); pg.wait_for_timeout(200)
     ck(not d.is_visible() and pg.locator('.passeio-alvo').count() == 0, 'fim do passeio some e tira o destaque')
     ck(pg.evaluate("localStorage.getItem('eletriz:passeio')") == '1', 'passeio guardado')
+    ck(pg.evaluate('document.activeElement.id') == 'misir', 'fim do passeio: foco no Começar missão: %r' % pg.evaluate('document.activeElement.id'))
     pg.reload(); pg.wait_for_timeout(1500)
     ck(not pg.locator('#passeio').is_visible(), 'não aparece de novo')
     ck(not errs, 'sem erro: %s' % errs[:2]); pg.close()
@@ -52,6 +53,23 @@ with sync_playwright() as p:
     pg, errs = pagina(b)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ck(not pg.locator('#passeio').is_visible(), 'Esc fecha'); pg.close()
+    # Esc com a lição aberta por cima fecha só a lição; o passeio continua
+    pg, errs = pagina(b)
+    pg.locator('#misir').dispatch_event('click'); pg.wait_for_timeout(500)
+    ck(pg.locator('#licao').is_visible() and pg.locator('#passeio').count() == 1, 'lição aberta sobre o passeio')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    ck(not pg.locator('#licao').is_visible() and pg.locator('#passeio').count() == 1 and pg.evaluate("localStorage.getItem('eletriz:passeio')") is None,
+       'um Esc fecha só a lição')
+    pg.close()
+    # celular baixo (360 x 640): a caixa não cobre o que aponta
+    pg, errs = pagina(b)
+    pg.set_viewport_size({'width': 360, 'height': 640}); pg.reload(); pg.wait_for_timeout(1500)
+    for n in (1, 2, 3):
+        cobre = pg.evaluate("(()=>{const a=document.querySelector('.passeio-alvo').getBoundingClientRect(),c=document.getElementById('passeio').getBoundingClientRect();"
+                            "return [a.bottom>c.top+1 && a.top<c.bottom-1, a.top<0 || a.bottom>innerHeight+1]})()")
+        ck(cobre == [False, False], 'dica %d em 360x640: caixa sobre o destaque ou destaque fora da tela %r' % (n, cobre))
+        pg.click('#passprox'); pg.wait_for_timeout(300)
+    pg.close()
     # aluno antigo (já tem respostas) e Modo projetor: não aparece
     pg, errs = pagina(b, "localStorage.setItem('eletriz:perfil', JSON.stringify({e001: [1, 1]}));")
     ck(not pg.locator('#passeio').is_visible(), 'aluno antigo não vê'); pg.close()

@@ -31,11 +31,27 @@
     function limpar() { if (alvo) alvo.classList.remove("passeio-alvo"); alvo = null; }
     /* saiu da tela do assunto (rodada, lista de assuntos, outra aba): a caixa não pode cobrir a outra tela */
     var vigia = setInterval(function () { if (!visivel(document.getElementById("home"))) fim(); }, 250);
-    function fim() {
+    /* devolver: o aluno encerrou (botão ou Esc) e o foco vai para o começo do estudo */
+    function fim(devolver) {
       clearInterval(vigia); limpar(); caixa.remove(); document.removeEventListener("keydown", tecla, true);
       try { localStorage.setItem(K, "1"); } catch (e) {}
+      var b = devolver && (document.getElementById("misir") || document.getElementById("go"));
+      if (b) b.focus();
     }
-    function tecla(e) { if (e.key === "Escape") { e.preventDefault(); fim(); } }
+    function tecla(e) {
+      var l = document.getElementById("licao");
+      if (e.key !== "Escape" || (l && !l.hidden)) return; /* com a lição por cima, o Esc é só dela */
+      e.preventDefault(); fim(true);
+    }
+    /* celular baixo: a caixa não pode cobrir o que aponta (rola a página ou sobe a caixa) */
+    function ajustar() {
+      caixa.classList.remove("no-alto");
+      var a = alvo.getBoundingClientRect(), c = caixa.getBoundingClientRect();
+      if (a.bottom + 8 <= c.top || a.top >= c.bottom) return;
+      window.scrollBy(0, a.bottom + 12 - c.top);
+      a = alvo.getBoundingClientRect();
+      if (a.top < 0 || (a.bottom + 8 > c.top && a.top < c.bottom)) { caixa.classList.add("no-alto"); alvo.scrollIntoView({ block: "end" }); }
+    }
     function ir(n) {
       k = n; limpar();
       var x = lista[k], ultima = k === lista.length - 1;
@@ -44,9 +60,10 @@
       caixa.innerHTML = '<small>' + (k + 1) + " de " + lista.length + "</small><b>" + esc(x.t) + "</b><p>" + esc(x.d) + '</p><div class="passbt">' +
         '<button type="button" class="btn alt" id="passpular">Pular</button><button type="button" class="btn" id="passprox">' +
         (ultima ? "Entendi" : "Próxima") + "</button></div>";
-      document.getElementById("passpular").onclick = fim;
-      document.getElementById("passprox").onclick = function () { if (ultima) fim(); else ir(k + 1); };
-      document.getElementById("passprox").focus();
+      document.getElementById("passpular").onclick = function () { fim(true); };
+      document.getElementById("passprox").onclick = function () { if (ultima) fim(true); else ir(k + 1); };
+      ajustar();
+      document.getElementById("passprox").focus({ preventScroll: true });
     }
     document.addEventListener("keydown", tecla, true);
     ir(0);

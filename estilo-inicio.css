@@ -79,3 +79,4 @@
 .passbt{display:flex;gap:10px}.passbt .btn{flex:1;min-height:44px;margin:0}
 .passeio-alvo{outline:3px solid var(--ouro);outline-offset:4px;border-radius:16px;position:relative;z-index:1}
 #home .prof summary .cnt{white-space:normal;text-align:right}
+.passeio.no-alto{top:calc(12px + env(safe-area-inset-top));bottom:auto}

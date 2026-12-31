@@ -97,7 +97,7 @@
 
   function montar(botao, quizId, prefixo, praticar, areas) {
     at = { botao: botao, quizId: quizId, prefixo: prefixo, praticar: praticar, areas: areas };
-    Licao.montar(null, quizId, prefixo, praticar, function (treino) { pintar(); if (!treino && botao && !botao.hidden) botao.focus(); });
+    Licao.montar(null, quizId, prefixo, praticar, function (treino) { pintar(); if (window.Missao) Missao.redesenhar(); if (!treino && botao && !botao.hidden) botao.focus(); });
     if (botao) botao.onclick = lista;
     pintar();
   }

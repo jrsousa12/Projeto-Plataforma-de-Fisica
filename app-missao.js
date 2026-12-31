@@ -103,6 +103,8 @@
       if (!q || !q.lista.length) return;
       var l = licaoNova(q.tema), U = window.Licao && Licao.ui;
       if (!l) { lista = q.lista; at.iniciar(lista); return; }
+      /* ao fechar, o foco volta ao botão da missão (redesenhado: procurado na hora) */
+      Licao.focoAoFechar({ focus: function () { var b = at.el.querySelector("#misir"); if (b) b.focus(); } });
       U.mostrar(); U.abrir(l, U.fechar, function () { lista = q.lista; at.iniciar(lista); }); /* tema novo: lição antes */
     };
   }

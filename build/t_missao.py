@@ -66,6 +66,20 @@ with sync_playwright() as p:
     pg.click('#licfechar'); pg.wait_for_timeout(300)
     ck(not pg.locator('#licao').is_visible() and not pg.locator('#quiz').is_visible() and 'Lição +' in c.inner_text(),
        'fechar a lição no meio não começa a missão')
+    ck(pg.evaluate('document.activeElement.id') == 'misir', 'fechar a lição da missão devolve o foco ao Começar missão: %r' % pg.evaluate('document.activeElement.id'))
+    # "Concluir lição": o cartão se atualiza e o foco volta ao botão
+    def ate_o_fim():
+        for _ in range(60):
+            if pg.locator('#licconcluir').count(): return
+            px = pg.locator('#licprox')
+            if px.count() and px.is_enabled(): px.click()
+            else: pg.locator('.lic-alt:not([disabled])').first.click()
+            pg.wait_for_timeout(60)
+    pg.locator('#misir').click(); pg.wait_for_timeout(300); ate_o_fim()
+    pg.click('#licconcluir'); pg.wait_for_timeout(500)
+    ck('Lição +' not in c.inner_text(), 'depois de Concluir lição o cartão atualiza: %r' % c.inner_text())
+    ck(pg.evaluate('document.activeElement.id') == 'misir', 'Concluir lição: foco no Começar missão: %r' % pg.evaluate('document.activeElement.id'))
+    pg.evaluate('localStorage.removeItem(QUIZZES.edin.prefix + "licoes"); Missao.redesenhar()')
     pg.locator('#misir').click(); pg.wait_for_timeout(300)
     for _ in range(60):
         if pg.locator('#licquestoes').count(): break
@@ -77,6 +91,12 @@ with sync_playwright() as p:
     pg.click('#licquestoes'); pg.wait_for_timeout(500)
     ck(pg.locator('#quiz').is_visible() and not pg.locator('#licao').is_visible(), 'Começar as questões abre a rodada da missão')
     ck(tema in (pg.evaluate('JSON.parse(localStorage.getItem(QUIZZES.edin.prefix + "licoes"))') or []), 'lição do tema marcada como feita')
+    # o destino do foco da missão não "vaza" para a próxima lição aberta pelo Temas
+    pg.evaluate('history.back()'); pg.wait_for_timeout(500)  # sai da rodada sem recarregar a página
+    if pg.locator('#exleave').is_visible(): pg.click('#exleave'); pg.wait_for_timeout(500)
+    ck(pg.locator('#home').is_visible(), 'voltou para a tela do assunto')
+    pg.click('#licopen'); pg.wait_for_timeout(200); pg.click('#licfechar'); pg.wait_for_timeout(400)
+    ck(pg.evaluate('document.activeElement.id') == 'licopen', 'Temas: o foco volta ao botão Temas: %r' % pg.evaluate('document.activeElement.id'))
     # fim da rodada: só a da missão marca feita
     pg.evaluate('''() => { var el = document.getElementById("missao");
       Missao.montar(el, "edin", QUIZZES.edin.prefix, function (l) { window.__L = l; }, QUIZZES.edin.areas); }''')
